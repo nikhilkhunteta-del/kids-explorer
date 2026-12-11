@@ -1,5 +1,5 @@
 // Pepe's Quest: keeps every file on the phone so the app works with no signal.
-// Version pepe-a06d2133f0 (this line changes with every build, so phones pick up updates)
+// Version pepe-0a55c821ec (this line changes with every build, so phones pick up updates)
 const LIST='assets.json';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const list=await (await fetch(LIST,{cache:'no-store'})).json();const c=await caches.open(list.cache);
