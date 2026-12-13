@@ -268,6 +268,17 @@ h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;letter-spaci
 .stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;justify-items:center;padding:4px 0}
 .sbtn{width:100%;max-width:104px;aspect-ratio:1;box-sizing:border-box;border:3px dashed #a8946c;background:transparent;color:#7c6a47;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:6px;line-height:1.05;font-family:'Baloo 2',sans-serif}
 .sbtn.round{border-radius:50%}.sbtn.sq{border-radius:14px}
+.sbtn.skipped{opacity:.5}
+.trail{background:#fbf5e6;border:2px solid #e6d9ba;border-radius:16px;padding:8px 6px 2px;margin:4px 0 6px}
+.trail svg{display:block;width:100%;height:auto;font-family:'Baloo 2',system-ui,sans-serif}
+.trail .tnode{cursor:pointer}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font:600 13px/1.2 system-ui,sans-serif;color:#5e523d}
+.tkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tkey .tk{display:inline-block;width:15px;height:15px;border-radius:50%;background:#2c3e8f;color:#fff;font-size:10px;line-height:15px;text-align:center;vertical-align:0}
+.tkey .tk.sk{background:#fffaf0;color:#a49c8c;border:2px dashed #b9b2a3;width:11px;height:11px;line-height:10px}
+.howcount{text-align:center;font:800 20px/1.2 'Baloo 2',sans-serif;margin:10px 0 4px}
+.mini14.howstamps .ms{background:#fffaf0;border-style:dashed}
+.btn.peabtn{margin-top:10px;background:#fffaf0;color:#2b2418;border:3px solid #e0a106;font-size:18px;line-height:1.2;padding:12px 14px;white-space:normal;height:auto}
 .sbtn .n{font:800 28px/1 'Baloo 2',sans-serif}
 .sbtn small{font:700 12px/1.1 'Baloo 2',sans-serif}
 .sbtn.done{border:5px double var(--c);color:var(--c);transform:rotate(var(--r));background:#fffaf0}
@@ -1579,7 +1590,7 @@ const D0=JSON.parse(document.getElementById('lines').textContent);
 D0.site=Object.assign({full:'Real Alcázar de Sevilla',rank:'Royal Explorer',thing:'the palace',secrets:'palace secrets',file:'Alcazar',pz:['🦁','🦚','⛲'],collage:'Royal Alcázar',place:'Real Alcázar, Seville'},D0.site);
 const SITES={alcazar:D0,city:JSON.parse(document.getElementById('lines-city').textContent)};
 const SITE_KEY='pepe-site',keyOf=id=>'pepe-'+id+(id==='alcazar'?'-v4x':'-v1');
-const PROG=['stars','done','seen','snap','asked','spot','walks','at','stops','extras','quizDone','qScore','qN'];
+const PROG=['stars','done','seen','snap','asked','spot','walks','at','stops','extras','quizDone','qScore','qN','skip','ended'];
 let D=D0,M=D0.missions,TR=[],K=keyOf('alcazar');
 const sid=k=>(D.sharedIds||{})[k]||k,shT=k=>({id:sid(k),t:D.shared[k]});
 function loadSite(id){
@@ -1590,21 +1601,21 @@ function loadSite(id){
   if(D.site.id!=='alcazar')M.forEach(m=>{if(!(m.id in HERE)&&m.next)HERE[m.id]=m.next;});
   // answers show in a random order; the right one is always index 0 in the data
   M.forEach(m=>{if(m.opts&&!m.order){const idx=m.opts.map((_,k)=>k);for(let k=idx.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]];}m.order=idx;}});
-  Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,quizDone:false,qScore:0,qN:0,site:D.site.id});
+  Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,quizDone:false,qScore:0,qN:0,skip:{},ended:false,site:D.site.id});
   try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d)PROG.forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});localStorage.setItem(SITE_KEY,D.site.id);}catch(e){}
 }
 const siteDone=id=>{if(id===D.site.id)return nDone();try{const d=JSON.parse(localStorage.getItem(keyOf(id))||'null');return d&&d.done?Object.keys(d.done).filter(k=>SITES[id].missions.some(m=>m.id===k)).length:0;}catch(e){return 0;}};
 const COL=['#b8322a','#1d6f6a','#2c3e8f','#7a3b69'];
 const KP='pepe-explorer';
 const TRANSIENT=()=>({found:0,tab:'story',tries:0,wrong:[],punch:false,peek:false,reset:false,greet:false,justDone:false,gain:0});
-const S={site:'alcazar',met:false,name:'',stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,voice:true,
+const S={site:'alcazar',met:false,name:'',stars:0,skip:{},ended:false,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,voice:true,
   words:false,quizDone:false,qScore:0,qN:0,qList:[],qAns:{},view:'intro',page:0,cur:null,step:0,qi:0,introFull:true,introHow:false,introSite:false,freshAsk:false,said:null,...TRANSIENT()};
 try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p){S.name=p.name||'';S.met=!!p.met;S.voice=p.voice!==false;S.words=!!p.words;}
 }catch(e){}
 {let s0='alcazar';try{const hs=(location.hash||'').slice(1);s0=SITES[hs]?hs:(localStorage.getItem(SITE_KEY)||'alcazar');}catch(e){}loadSite(SITES[s0]?s0:'alcazar');}
 const main=document.getElementById('main'),actEl=document.getElementById('act'),sheetEl=document.getElementById('sheet');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{try{localStorage.setItem(KP,JSON.stringify({name:S.name,met:S.met,voice:S.voice,words:S.words}));localStorage.setItem(K,JSON.stringify({stars:S.stars,done:S.done,seen:S.seen,snap:S.snap,asked:S.asked,spot:S.spot,walks:S.walks,at:S.at,stops:S.stops,extras:S.extras,quizDone:S.quizDone,qScore:S.qScore,qN:S.qN}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KP,JSON.stringify({name:S.name,met:S.met,voice:S.voice,words:S.words}));localStorage.setItem(K,JSON.stringify({stars:S.stars,done:S.done,seen:S.seen,snap:S.snap,asked:S.asked,spot:S.spot,walks:S.walks,at:S.at,stops:S.stops,extras:S.extras,quizDone:S.quizDone,qScore:S.qScore,qN:S.qN,skip:S.skip,ended:S.ended}))}catch(e){}};
 const nDone=()=>M.filter(m=>S.done[m.id]).length;
 const nSpot=()=>M.filter(m=>S.spot[m.id]).length;
 const mIndex=m=>M.indexOf(m);
@@ -1620,9 +1631,19 @@ Object.assign(PLACE_NAME,{churros:'Churro breakfast',triunfo:'Square of the Triu
   crocodile:'Orange Tree Courtyard',torre:'Tower of Gold',orange:'Orange juice lunch',espana:'Square of Spain'});
 const nameOf=m=>PLACE_NAME[m.id]||m.title;
 const isDone=m=>m.type==='story'?!!S.seen[m.id]:!!S.done[m.id];
-const visible=()=>TR;
-function nextStop(fromId){const L=visible();let i=Math.max(0,L.findIndex(x=>x.id===fromId));for(let k=0;k<L.length;k++){const x=L[(i+k)%L.length];if(!isDone(x))return x;}return null;}
+// Peacock Spotting can happen anywhere in the gardens: it waits at the end of the route, and the grown-up can start it early
+// from the gardens onwards ("Spotted a real peacock?").
+const ROAM={alcazar:{id:'peacock',from:'mercury'}};
+const bonus=()=>ROAM[D.site.id]&&TR.find(x=>x.id===ROAM[D.site.id].id);
+const visible=()=>{const b=bonus();return b?[...TR.filter(x=>x!==b),b]:TR;};
+// a stop is passed when it's done or the grown-up skipped it; the route is over when every stop is passed
+const passed=x=>isDone(x)||!!(S.skip&&S.skip[x.id]);
+const routeOver=()=>visible().every(passed);
+const over=()=>routeOver()||!!S.ended;
+function nextStop(fromId){const L=visible();let i=Math.max(0,L.findIndex(x=>x.id===fromId));for(let k=0;k<L.length;k++){const x=L[(i+k)%L.length];if(!passed(x))return x;}return null;}
 function after(id){const L=visible(),i=L.findIndex(x=>x.id===id);return i<0?L[0].id:L[(i+1)%L.length].id;}
+// can the bonus be started now? only in the gardens part of the route, and not done yet
+function bonusOpen(at){const b=bonus();if(!b||isDone(b)||!at||at===b)return false;const L=visible();return L.indexOf(at)>=L.findIndex(x=>x.id===ROAM[D.site.id].from);}
 const named=()=>!!S.name;
 const nameOK=()=>!!NAME_REC&&S.name.trim().toLowerCase()===NAME_REC.toLowerCase();
 const nm=id=>D.named.find(l=>l.id===id).t.replace('{NAME}',S.name||'explorer');
@@ -1808,6 +1829,11 @@ function openGrown(){
     if(m){const where=((S.view==='walk'||S.view==='hand')&&m.dir?m.dir+' ':'')+(m.where.startsWith(m.es)?'':m.es+'. ')+m.where;
     t+=`<h3>${S.view==='walk'||S.view==='hand'?'How to get there':'Where is it?'}</h3><p>${esc(where)}</p>`;
     if(m.note)t+=`<h3>The real history</h3>${m.note.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}`;}
+  if(D.site.id===S.site&&(nDone()||Object.keys(S.seen).length||S.view!=='setup')){
+    t+=`<h3 style="margin-top:14px">The route</h3><p class="grown" style="margin:0 0 4px">Tap a stop to go there next.</p>`+trailMap(true);
+    const cs=m&&m.type!=='story'&&!isDone(m)?m:null;
+    t+=`<h3 style="margin-top:14px">Change of plan</h3>`+(cs?`<button class="btn ghost" data-act="skip" data-id="${cs.id}">Skip this stop: ${esc(nameOf(cs))}</button>`:'')+
+      `<button class="btn ghost" data-act="endday">We're done for today</button><p class="grown" style="margin:4px 0 0">Goes to the certificate with the stamps so far. You can carry on later from Home.</p>`;}
   t+=`<h3 style="margin-top:14px">Another place</h3><button class="btn ghost" data-act="choose">We're somewhere else today</button><p class="grown" style="margin:4px 0 0">Now: ${esc(D.site.full)}. Opens Where are you today? Nothing is wiped: each place keeps its own stamps, stars and photos.</p>`;
   // one restart: this place only. Other places' stamps, stars and photos are kept.
   t+=`<h3 style="margin-top:14px">Start over</h3>`+
@@ -1837,8 +1863,34 @@ const anon=html=>html.replace(pepe(),'').replace('class="voice say','class="voic
 // all three welcome lines: the third ("My peacock cousins live in the gardens here…") is a clue to who's talking, revealed on the next screen
 const welcomeLines=()=>D.welcome;
 // one "how it works" picture: the four steps, then stamps and the certificate
+// The route as a winding board-game trail, for the grown-up. Done stops are ticked, skipped ones greyed, the next one ringed in gold.
+// In the Grown-ups panel (tap=true) a stop can be tapped to go there next.
+function trailMap(tap){
+  const L=visible(),b=bonus(),at=nextStop(S.at||L[0].id),gi=ROAM[D.site.id]?L.findIndex(x=>x.id===ROAM[D.site.id].from):-1;
+  const per=4,W=340,X=[46,128,212,295],RH=96,top=48,rows=Math.ceil((L.length+1)/per);
+  const pos=i=>{const r=Math.floor(i/per),k=i%per;return [r%2?X[per-1-k]:X[k],top+r*RH];};
+  const wrap=t=>{const w=t.split(' '),out=[''];w.forEach(x=>{const l=out[out.length-1];if(l&&(l+' '+x).length>12&&out.length<2)out.push(x);else out[out.length-1]=l?l+' '+x:x;});return out;};
+  // the path: straight along each row, a U-turn at the ends
+  let d='';for(let i=0;i<=L.length;i++){const [x,y]=pos(i);if(!i){d=`M${x-30} ${y}L${x} ${y}`;continue;}const [px,py]=pos(i-1);
+    if(py===y)d+=`L${x} ${y}`;else{const s=Math.floor((i-1)/per)%2?-1:1;d+=`C${px+s*46} ${py} ${px+s*46} ${y} ${px} ${y}L${x} ${y}`;}}
+  let g=`<path d="${d}" fill="none" stroke="#c9b58b" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 11"/>`;
+  g+=`<text x="${pos(0)[0]-40}" y="${pos(0)[1]-12}" font-size="15">🚩</text>`;
+  L.forEach((m,i)=>{const [x,y]=pos(i),dn=isDone(m),sk=!dn&&S.skip&&S.skip[m.id],nx=m===at&&!over(),gard=gi>=0&&i>=gi,bn=m===b;
+    const col=gard?'#2f7d4f':'#2c3e8f',ring=sk?'#b9b2a3':col,lab=wrap(bn?'Peacock spotting':nameOf(m).replace(/^The /,'')),tc=sk?'#a49c8c':'#2b2418';
+    g+=`<g${tap?` class="tnode" data-act="jump" data-id="${m.id}" role="button" aria-label="${esc((i+1)+'. '+nameOf(m)+(dn?', done':sk?', skipped':nx?', next':''))}"`:''}>`+
+      (tap?`<rect x="${x-41}" y="${y-24}" width="82" height="${RH-8}" fill="transparent"/>`:'')+
+      (nx?`<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="#e0a106" stroke-width="4"/>`:'')+
+      `<circle cx="${x}" cy="${y}" r="17" fill="${dn?col:'#fffaf0'}" stroke="${ring}" stroke-width="3"${sk||bn&&!dn?' stroke-dasharray="4 3"':''}/>`+
+      `<text x="${x}" y="${y+6}" text-anchor="middle" font-size="${dn||bn?16:15}" font-weight="800" fill="${dn?'#fff':ring}">${dn?'✓':bn?'🦚':i+1}</text>`+
+      lab.map((t,k)=>`<text x="${x}" y="${y+35+k*13}" text-anchor="middle" font-size="11.5" font-weight="${nx?800:600}" fill="${tc}">${esc(t)}</text>`).join('')+
+      (nx?`<text x="${x}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="800" fill="#b07d00">NEXT</text>`:'')+`</g>`;});
+  const [ex,ey]=pos(L.length);
+  g+=`<text x="${ex}" y="${ey+9}" text-anchor="middle" font-size="26">📜</text><text x="${ex}" y="${ey+35}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6a47">Certificate</text>`;
+  const key=`<div class="tkey"><span><i style="background:#2c3e8f"></i>Palace</span>${gi>=0?'<span><i style="background:#2f7d4f"></i>Gardens</span>':''}<span><b class="tk">✓</b> Done</span><span><b class="tk sk">–</b> Skipped</span>${b?'<span>🦚 Any time in the gardens</span>':''}</div>`;
+  return `<div class="trail">${key}<svg viewBox="0 0 ${W} ${top+(rows-1)*RH+52}" role="img" aria-label="The route: ${L.length} stops">${g}</svg></div>`;
+}
 function howAll(){return `<div class="howpic howall"><div class="steps4">`+[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,l],i)=>`<div class="h4"><span class="n">${i+1}</span><i aria-hidden="true">${e}</i><b>${l}</b></div>`).join('')+
-  `</div><div class="howstrip"><span><i>🏅</i>${M.length} stamps</span><span><i>⭐</i>stars</span><span><i>📜</i>certificate</span></div></div>`;}
+  `</div><p class="howcount">${M.length} secret places to find!</p><div class="mini14 howstamps" aria-hidden="true">${M.map(m=>`<span class="ms" style="--c:${COL[mIndex(m)%4]}"></span>`).join('')}</div><div class="howstrip"><span><i>🏅</i>stamps</span><span><i>⭐</i>stars</span><span><i>📜</i>certificate</span></div></div>`;}
 // pictures for the three "how it works" pages: the four steps, a stamp with stars, the certificate and collage
 function howPic(k){
   if(k===1)return `<div class="howpic steps4">`+[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,l],i)=>`<div class="h4"><span class="n">${i+1}</span><i aria-hidden="true">${e}</i><b>${l}</b></div>`).join('')+`</div>`;
@@ -1910,11 +1962,13 @@ function vSetup(){
   const h=`<div class="thead"><small>For the grown-up</small><h2>${esc(D.site.full)}</h2><p class="es">${n} stops · about ${D.site.id==='alcazar'?'2 to 3 hours':'3 to 4 hours, with food'}</p></div>`+
     `<p class="gsec">How it works</p><ol class="gsteps"><li>${esc(g)} guides your child round ${n} stops</li><li>At each stop: a story, something to spot, a challenge and a photo</li>`+
     `<li>Between stops, you carry the phone and get the directions</li><li>So your child looks at the place, not the screen</li></ol>`+
+    `<p class="gsec">The route</p>`+trailMap(false)+
     `<p class="gsec">Before you start</p><div class="gcards">`+
     card('🔊','Volume up')+
     offlineCard(card)+
     card('🔒','Pin the screen','So your child can\'t open other apps. iPhone: Guided Access (Settings, Accessibility). Android: Screen pinning (Settings, Security).')+
     card('💤','Let the phone lock between stops','It carries on where you left off.')+
+    card('⏭️','Skip a stop, or stop early','Busy room or tired legs? Skip any stop, or tap "We\'re done for today" in Grown-ups. The certificate still comes, with the stamps so far.')+
     card('🙋','"Grown-ups" button at the top','Directions, the real history, voice on or off.')+`</div>`+
     `<p class="gsec">First stop: ${esc(nameOf(first))}</p>`+gDir(first,'Where to go',photoOf(first.id+':walk',{pic:first.spic||first.pic,how:'window'}));
   return {h,a:btn(`We're at ${theName(nameOf(first))}: hand over`,'','handover1')};
@@ -1940,7 +1994,8 @@ function vWalk(){
   const way=(at.dir?at.dir+' ':'')+(at.where||'');
   const h=(ph?hero(ph,{cls:'big',kick,title:nameOf(at),sub:at.es}):`<div class="thead"><small>${esc(kick)}</small><h2>${esc(nameOf(at))}</h2><p class="es">${esc(at.es)}</p></div>`)+
     gDir(at)+gSteps(1,at)+
-    (story?`<div class="links"><button class="link" data-act="skip">Skip this story stop</button></div>`:'');
+    (bonusOpen(at)?`<button class="btn ghost peabtn" data-act="bonusgo">🦚 Spotted a real peacock? Do Peacock Spotting now</button>`:'')+
+    `<div class="links"><button class="link" data-act="skip" data-id="${at.id}">${story?'Skip this story stop':'Busy or closed? Skip this stop'}</button></div>`;
   return {h,a:btn("We're here!",'','arrive')};
 }
 // After "We're here!" the grown-up hands the phone over with Pepe still asleep and silent; the child taps to wake him, and only then does Pepe speak.
@@ -1979,7 +2034,7 @@ function vStop(){
   const num=m.type==='story'?'':(pos||mIndex(m)+1);
   const strip=stripFor(m,steps);
   const head=`<div class="thead"><h2>${esc(nameOf(m))}</h2><p class="es">${esc(m.es)}</p></div>`+strip;
-  const nxt=steps[S.step+1],lastM=M.every(x=>x===m||S.done[x.id]);
+  const nxt=steps[S.step+1],lastM=visible().every(x=>x===m||passed(x));
   const nextLabel=nxt==='photo'?'Next: photo time!':nxt==='joke'?'Next: joke time!':nxt==='q'?'Next':lastM&&m.type!=='story'?'Finish!':'Next stop!';
   const ansBtn=k=>{const w=S.wrong.includes(k),ic=(ANS_PIC[m.id]||[])[k];
     return `<button class="btn ${w?'wrong':'choice'}" data-act="opt" data-k="${k}"${w?' disabled':''}>${ic||w?`<span class="ic" aria-hidden="true">${w?'✗':ic}</span>`:''}${esc(m.opts[k])}</button>`;};
@@ -2046,13 +2101,16 @@ function vQuiz(){
 }
 function vCert(){
   const d=new Date(),date=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  const h=talkSeq([shT('shared-alldone')])+
+  const n=nDone(),all=n===M.length;
+  // every stamp: Pepe's "you found every secret" line; fewer: his plain congratulations (no claim that they found them all)
+  const h=talkSeq([all?shT('shared-alldone'):{id:sid('shared-cert'),t:`Congratulations! You are now an official ${D.site.rank} of the ${D.site.full.replace(/ de Sevilla$/,'')}. ¡Olé!`}])+
     // Pepe sits on top of the certificate like a seal; his 14 real stamps (not 14 identical stars); his totals on one line; Pepe's signature
     `<div class="cert"><div class="cpepe" aria-hidden="true">${pepe()}</div><div class="kicker">${esc(D.site.full)}</div><h2>${esc(D.site.rank)}</h2>
-    <p class="cby">This certifies that</p><div class="who">${esc(S.name||'Our explorer')}</div><p class="cby">found all ${M.length} ${esc(D.site.secrets)}</p>
+    <p class="cby">This certifies that</p><div class="who">${esc(S.name||'Our explorer')}</div><p class="cby">found ${all?'all '+M.length:n} ${esc(D.site.secrets)}</p>
     <div class="mini14 cstamps">${M.map(m=>`<span class="ms" style="--c:${COL[mIndex(m)%4]}" title="${esc(m.title)}">${S.done[m.id]?pic(m):''}</span>`).join('')}</div>
     <p class="cnums"><span>★ ${S.stars} stars</span>${S.qN?`<span>Quiz ${S.qScore}/${S.qN}</span>`:''}</p>
-    <div class="csign"><span>signed,</span><b>Pepe the peacock</b><small>${esc(date)}</small></div></div>`+(S.quizDone?'':btn('Bonus: quiz your grown-up!','ghost','quizintro'));
+    <div class="csign"><span>signed,</span><b>Pepe the peacock</b><small>${esc(date)}</small></div></div>`+(S.quizDone||n<3?'':btn('Bonus: quiz your grown-up!','ghost','quizintro'))+
+    (!routeOver()?btn('Carry on exploring: '+nameOf(nextStop(S.at||visible()[0].id)),'ghost','carry'):'');
   return {h,a:btn('My photo album and collage','','album')};
 }
 // ---- End-of-visit collage: one picture of his photos and stamps, to save to the phone and then share by email or WhatsApp.
@@ -2129,13 +2187,14 @@ function vAlbum(){
   return {h,a:btn('Make my collage','','collage')};
 }
 function vMap(){
-  const V=visible(),at=nextStop(S.at||V[0].id),n=nDone(),all=n===M.length,fresh=!n&&!Object.keys(S.seen).length;
+  const V=visible(),at=nextStop(S.at||V[0].id),n=nDone(),all=over(),fresh=!n&&!Object.keys(S.seen).length;
   let h=`<div class="hhead"><div class="pp">${pepe()}</div><div>${named()?`<div class="hand">${esc(S.name)}'s</div>`:''}<h2 class="big">Explorer Notebook</h2><p class="kicker" style="margin:0">${esc(D.site.full)}${D.site.draft?' · draft':''}</p><p class="grown" style="margin:2px 0 0">${n} of ${M.length} stamps · ${S.stars} stars</p></div></div>`;
   h+=`<div class="kicker">My stamps: tap one to go there</div><div class="stamps">`+V.map((m,i)=>{const d=isDone(m),here=m===at,st=m.type==='story',c=st?'#5e523d':COL[mIndex(m)%4],sh=i%2?'sq':'round',r=[-8,5,-3,7,-5,3][i%6],t=esc(m.title.replace(/^The /,''));
-    return `<button class="sbtn ${sh}${d?' done':''}${here?' here':''}${st?' story':''}" style="--c:${c};--r:${r}deg" data-act="open" data-id="${m.id}" aria-label="${i+1}. ${esc(m.title)}${d?', done':here?', next':''}">`+(d?`<b>${t}</b><i>${pic(m)}</i>`:`<span class="n">${i+1}</span><small>${t}${st?'<br>(story)':''}</small>`)+`</button>`;}).join('')+`</div>`;
+    const sk=!d&&S.skip&&S.skip[m.id],bn=m===bonus();
+    return `<button class="sbtn ${sh}${d?' done':''}${here?' here':''}${st?' story':''}${sk?' skipped':''}" style="--c:${c};--r:${r}deg" data-act="open" data-id="${m.id}" aria-label="${i+1}. ${esc(m.title)}${d?', done':here?', next':''}">`+(d?`<b>${t}</b><i>${pic(m)}</i>`:`<span class="n">${bn?'🦚':i+1}</span><small>${t}${st?'<br>(story)':bn?'<br>(bonus)':sk?'<br>(maybe later)':''}</small>`)+`</button>`;}).join('')+`</div>`;
   h+=btn('My photos','ghost','album');
-  if(all)h+=btn(S.quizDone?'Quiz your grown-up again':'Bonus: quiz your grown-up!','ghost','quizintro');
-
+  if(all&&n>=3)h+=btn(S.quizDone?'Quiz your grown-up again':'Bonus: quiz your grown-up!','ghost','quizintro');
+  if(all&&at)h+=btn('Carry on: '+nameOf(at),'ghost','carry');
   const a=all?btn('My certificate','','cert'):btn(fresh?'Start the hunt!':'Carry on: '+nameOf(at),'','carry');
   return {h,a};
 }
@@ -2183,8 +2242,8 @@ function award(pts){if(!S.done[S.cur]){S.done[S.cur]=1;S.stars+=pts;save();}ding
 function walkTo(id,extra={}){const at=id?TR.find(x=>x.id===id):nextStop(S.at||visible()[0].id);if(!at)return go({view:'cert'});S.at=at.id;save();go({view:'walk',cur:at.id,...extra});}
 function finishStop(m){
   if(m.type==='story'&&!S.seen[m.id]){S.seen[m.id]=1;S.stars++;}
-  S.at=after(m.id);save();
-  if(nDone()===M.length&&m.type!=='story')return go({view:'cert'});
+  if(S.at===m.id||!S.at)S.at=after(m.id);if(S.skip)delete S.skip[m.id];save();
+  if(routeOver()&&m.type!=='story')return go({view:'cert'});
   walkTo(null,{justDone:true,view:'hand'});
 }
 function startQuiz(){
@@ -2232,12 +2291,15 @@ document.addEventListener('click',e=>{
     case 'meetagain':closeSheet();return go({view:'intro',page:0,introFull:true,introHow:false,introSite:false});
     case 'fresh':if(!S.freshAsk){S.freshAsk=true;return openGrown();}
       // this place only; his name is kept and shown ready on the name screen
-      Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',quizDone:false,qScore:0,qN:0,qList:[],qAns:{},freshAsk:false,reset:false});clearPhotos(M.map(x=>x.id));save();stopVoice();closeSheet();
+      Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',skip:{},ended:false,quizDone:false,qScore:0,qN:0,qList:[],qAns:{},freshAsk:false,reset:false});clearPhotos(M.map(x=>x.id));save();stopVoice();closeSheet();
       // back to the grown-up's setup screen; the welcome (and Pepe's voice) starts when the phone is handed over
       stack.length=0;Object.assign(S,TRANSIENT(),{view:'setup',page:0,introFull:true,introHow:false,introSite:false,cur:null,step:0});return render(false);
     case 'where':return openSheet(S.view==='walk'?'How to get there':'Where is it?',(S.view==='walk'&&m.dir?m.dir+'\n':'')+m.es+'. '+m.where);
     case 'note':return openSheet('The real history',m.note);
-    case 'skip':S.at=after(m.id);save();return walkTo(null);
+    case 'skip':{const s=TR.find(x=>x.id===(b.dataset.id||S.cur));if(!s)return;if(s.type!=='story')S.skip[s.id]=1;if(S.at===s.id||!S.at)S.at=after(s.id);save();closeSheet();stopVoice();return walkTo(null);}
+    case 'bonusgo':{const bb=bonus();if(!bb)return;save();return go({view:'knock',cur:bb.id});}
+    case 'endday':S.ended=true;save();closeSheet();stopVoice();return go({view:'cert'});
+    case 'jump':{closeSheet();stopVoice();const j=TR.find(x=>x.id===b.dataset.id);if(!j)return;if(S.skip)delete S.skip[j.id];S.at=j.id;save();return go({view:'walk',cur:j.id});}
     case 'arrive':S.at=m.id;save();return go({view:'knock',cur:m.id});
     case 'wakeup':ding(true);return go({view:'wake',cur:m.id});
     case 'start-stop':return go({view:'stop',cur:m.id,step:0});
@@ -2268,7 +2330,7 @@ document.addEventListener('click',e=>{
     case 'savecollage':return saveCollage();
     case 'stops':S.stops=!S.stops;save();return render(false);
     case 'extras':S.extras=!S.extras;save();return render(false);
-    case 'reset':if(S.reset){Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',quizDone:false,qScore:0,qN:0,reset:false});clearPhotos(M.map(x=>x.id));save();return render(false);}S.reset=true;return render(false);
+    case 'reset':if(S.reset){Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',skip:{},ended:false,quizDone:false,qScore:0,qN:0,reset:false});clearPhotos(M.map(x=>x.id));save();return render(false);}S.reset=true;return render(false);
   }
 });
 async function savePhoto(id,file){const blob=await shrink(file);putPhoto(id,blob);
