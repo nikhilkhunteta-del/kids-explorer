@@ -278,6 +278,7 @@ h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;letter-spaci
 .tkey .tk.sk{background:#fffaf0;color:#a49c8c;border:2px dashed #b9b2a3;width:11px;height:11px;line-height:10px}
 .howcount{text-align:center;font:800 20px/1.2 'Baloo 2',sans-serif;margin:10px 0 4px}
 .mini14.howstamps .ms{background:#fffaf0;border-style:dashed}
+.gdots{display:flex;justify-content:center;gap:8px;margin:18px 0 4px}.gdots i{width:9px;height:9px;border-radius:5px;background:#ffffff40}.gdots i.on{background:#f2b416;width:24px}
 .btn.peabtn{margin-top:10px;background:#fffaf0;color:#2b2418;border:3px solid #e0a106;font-size:18px;line-height:1.2;padding:12px 14px;white-space:normal;height:auto}
 .sbtn .n{font:800 28px/1 'Baloo 2',sans-serif}
 .sbtn small{font:700 12px/1.1 'Baloo 2',sans-serif}
@@ -597,6 +598,19 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
 .tips{margin:4px 0 0;padding-left:20px}.tips li{margin:3px 0;font:500 17px/1.35 Nunito,sans-serif}
 .prize>.rstamp{position:static;width:150px;height:150px;margin:10px auto 0;border-width:7px}
 .prize>.rstamp b{font-size:16px;max-width:104px}.prize>.rstamp i{font-size:34px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:#1d2b2a;border:0;border-radius:16px;padding:10px 14px;margin:0 0 8px;box-shadow:0 3px 0 #0002;cursor:pointer}
+.pick .pi{font-size:30px;flex:none;width:40px;text-align:center}
+.pick .pt{flex:1;min-width:0}.pick b{display:block;font:800 20px/1.15 'Baloo 2',sans-serif}.pick small{display:block;font:500 15px/1.3 Nunito,sans-serif;color:#4c5b59}
+.pick em{font:800 13px 'Baloo 2',sans-serif;font-style:normal;background:#f2b416;color:#3b2a00;border-radius:999px;padding:3px 10px;flex:none}
+.pick.sug{outline:4px solid #f2b416}
+.ghint{margin:-4px 0 8px;font:500 15px/1.35 Nunito,sans-serif;color:#d3ece7}
+.howrule{margin:2px 0 6px;text-align:center;font:800 18px 'Baloo 2',sans-serif;color:#7a4a12}
+.goal{margin:2px 0 0;font:800 16px/1.2 'Baloo 2',sans-serif;color:#7a4a12}
+.cert.gold{background:linear-gradient(160deg,#fff7d6,#f6df8a 55%,#fff3c4);border-color:#c9971a}
+.cert.gold h2{color:#8a6100}
+.goldtag{display:inline-block;margin:4px auto 0;padding:2px 14px;border-radius:999px;background:#c9971a;color:#fff;font:800 16px 'Baloo 2',sans-serif;letter-spacing:.12em}
+.cert .cnext{margin:6px 0 10px;font:800 18px 'Baloo 2',sans-serif;color:#7a4a12}
+.cert.cnearly h2{color:var(--link)}
 </style>
 
 <div class="shell">
@@ -1169,7 +1183,12 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
   "draft": true,
   "collage": "Seville",
   "place": "Seville city centre",
-  "guide": "Pepe the peacock"
+  "guide": "Lagarto the crocodile",
+  "guideShort": "Lagarto",
+  "guideId": "lagarto",
+  "anyOrder": true,
+  "certAt": 6,
+  "goldAt": 9
  },
  "welcome": [
   {
@@ -1178,34 +1197,50 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
   },
   {
    "id": "city-welcome-2",
-   "t": "We'll climb a tower with no stairs, find a crocodile in a church, and visit a tower that glows like gold!"
+   "t": "We'll climb a tower with no stairs, squeeze down the narrowest streets, and eat churros like a real Sevillano!"
   },
   {
    "id": "city-welcome-3",
-   "t": "And we'll do taste missions, with churros and oranges! Between stops, I'll give you walking missions too. Let's go, explorer!"
+   "t": "Psst! Can you guess who's talking? Here's a clue. I've got a long snout, lots and lots of teeth, and I'm very, very friendly!"
   }
  ],
  "how": [
   {
-   "id": "meet-how-1",
+   "id": "city-how-1",
    "t": "At every stop, we do four things! First, I tell you a story. Next, you spot something special. Then comes the big challenge: find my secret! And last, a photo of you!"
   },
   {
    "id": "city-how-2",
-   "t": "Every secret you find wins you a tile stamp and shiny stars. There are nine stamps to collect! And walking missions win extra stars on the way."
+   "t": "Every secret you find wins you a tile stamp and shiny stars. There are ten stamps to collect, and you can find them in any order! Between stops, I'll give you walking missions for extra stars."
   },
   {
    "id": "city-how-3",
-   "t": "At the very end, you become a Seville City Explorer, with your own certificate! And all your photos make a special picture to send to your family."
+   "t": "Collect six stamps, and you become a Seville City Explorer, with your own certificate! Collect nine, and your certificate turns to gold! And all your photos make a special picture to send to your family."
   }
  ],
  "shared": {
-  "shared-alldone": "Wow! You found every secret in the city. You are now an official Seville City Explorer! You climbed a tower with no stairs, found a crocodile in a cathedral, and spoke Spanish like a real Sevillano. ¡Olé! Well done, explorer!",
+  "shared-alldone": "Wow! You found all ten secrets in my city! You climbed a tower with no stairs, squeezed down the narrowest streets, found me in the cathedral, and spoke Spanish like a real Sevillano. You're a Gold Seville City Explorer! ¡Olé!",
+  "shared-cert": "Congratulations! Six stamps! You are now an official Seville City Explorer! Keep exploring: nine stamps turn your certificate to gold!",
+  "shared-gold": "Wow! Nine stamps! Your certificate has turned to gold! You are a Gold Seville City Explorer! ¡Olé!",
+  "shared-nearly": "Great exploring today! Collect six stamps to win your certificate. We can carry on another day!",
   "shared-quiz": "Bonus challenge! Now you be the explorer. Ask your grown-up five questions about Seville. Did they listen to me?"
  },
  "sharedIds": {
   "shared-alldone": "city-alldone",
-  "shared-quiz": "city-quiz"
+  "shared-cert": "city-cert",
+  "shared-gold": "city-gold",
+  "shared-nearly": "city-nearly",
+  "shared-quiz": "city-quiz",
+  "shared-look": "city-look",
+  "shared-wrong": "city-wrong",
+  "shared-photo": "city-photo",
+  "shared-grownup-right": "city-grownup-right",
+  "shared-grownup-wrong": "city-grownup-wrong",
+  "shared-spotted-again": "city-spotted-again",
+  "shared-handover-first": "city-handover-first",
+  "shared-handover-short": "city-handover-short",
+  "shared-wake2": "city-wake2",
+  "meet-nice": "city-nice"
  },
  "missions": [
   {
@@ -1214,10 +1249,10 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "Churro Feast",
    "place": "Churro café",
    "es": "Calentitos con chocolate",
-   "next": "Let's start with breakfast, like a real Sevillano!",
-   "dir": "Start at any café that makes churros with hot chocolate.",
-   "where": "Any café or churrería. One old favourite near the Cathedral is Bar El Comercio, Calle Lineros 9, serving since 1904 (check it's open on the day). From there it's about 8 minutes' walk to Plaza del Triunfo.",
-   "story": "¡Hola, Seville! Before an explorer explores, an explorer needs breakfast! Here in Seville, churros have a special name: calentitos. That means little hot ones! People in Seville love them in the morning, dipped in thick hot chocolate. Some churros are thin and stripy. Others are fried in one giant spiral, like a snail's shell, and then cut into pieces!",
+   "next": "Time for a treat, like a real Sevillano!",
+   "dir": "Any café that makes churros with hot chocolate: breakfast, or an afternoon snack.",
+   "where": "Any café or churrería. One old favourite near the Cathedral is Bar El Comercio, Calle Lineros 9, serving since 1904 (check it's open on the day). From there it's about 8 minutes' walk to the Cathedral.",
+   "story": "¡Hola, explorer! Explorers need fuel! Here in Seville, churros have a special name: calentitos. That means little hot ones! People in Seville love them for breakfast, dipped in thick hot chocolate. Some churros are thin and stripy. Others are fried in one giant spiral, like a snail's shell, and then cut into pieces!",
    "look": "Look at the churros. Are they thin and stripy, or fat and fluffy? Can you spot both kinds?",
    "spotted": "Great spotting! The fat ones are fried as one big wheel. That's why people call them calentitos de rueda: wheel churros!",
    "clue": "Taste mission! Order your breakfast in Spanish. Say: churros con chocolate, por favor! And when they come, say: ¡gracias!",
@@ -1227,7 +1262,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "quiz": "Quiz time! Ask your grown-up: what do people in Seville call churros?",
    "quizA": "Calentitos!",
    "pic": "churros",
-   "note": "In Seville and Huelva churros are traditionally called calentitos. The thick kind is fried as one big spiral wheel and then cut (calentitos de rueda); the thin ridged kind is calentitos de papas. Churros with thick hot chocolate are a classic Seville breakfast, and an afternoon snack too."
+   "note": "In Seville and Huelva churros are traditionally called calentitos. The thick kind is fried as one big spiral wheel and then cut (calentitos de rueda); the thin ridged kind is calentitos de papas. Churros with thick hot chocolate are a classic Seville breakfast, and an afternoon snack too.",
+   "area": "food"
   },
   {
    "id": "triunfo",
@@ -1235,10 +1271,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "The Thank-You Tower",
    "place": "Plaza del Triunfo",
    "es": "Plaza del Triunfo",
-   "next": "Next stop: the Square of the Triumph!",
-   "walk": "Walking mission! On the way, look down. Seville has a secret code: N, O, eight, D, O. Find it on a drain cover or a lamp post!",
-   "walked": "You cracked the code! The eight is a ball of wool: madeja, in Spanish. Say it fast: no, madeja, do. It sounds like no me ha dejado. That means: Seville has not left me! A king said that long ago, because Seville stayed his friend.",
-   "dir": "Walk to Plaza del Triunfo, the square between the Cathedral, the Alcázar's red walls and the Archivo de Indias.",
+   "next": "We're at the Square of the Triumph!",
+   "dir": "Plaza del Triunfo: the square between the Cathedral, the Alcázar's red walls and the Archivo de Indias.",
    "where": "Plaza del Triunfo. The Triunfo monument (Templete del Triunfo) is the white stone one next to the Archivo de Indias, inside a small iron fence with a lamp at each corner. Don't mix it up with the taller Inmaculada column in the middle of the square.",
    "story": "Look around! This square is surrounded by treasures: the giant cathedral with its tall tower, the royal palace with its red walls, and the Merchants' House. Long ago, merchants did their buying and selling on the cathedral steps. When it rained, they went inside the cathedral! The priests were cross. So King Philip built the merchants a house of their own. Today it's full of old maps and explorers' letters.",
    "look": "Look at the very top of the Merchants' House. All along the roof, can you spot stone balls sitting on little towers?",
@@ -1257,7 +1291,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "quizA": "Old maps and explorers' letters!",
    "pic": "triunfo",
    "spic": "archivo",
-   "note": "The Casa Lonja de Mercaderes was designed by Juan de Herrera for Philip II (commissioned 1572, built from 1584) because merchants trading with the Americas did business on the Cathedral steps (the gradas), and even inside in bad weather, to the Cathedral chapter's annoyance. In 1785 Charles III made it the Archivo General de Indias: about 43,000 bundles, some 80 million pages and about 8,000 maps and drawings, on more than 9 km of shelving. It is part of the UNESCO World Heritage Site with the Cathedral and the Alcázar (1987). The Templete del Triunfo (José Tomás Zambrano, built 1756) gives thanks that Seville came through the Lisbon earthquake of 1 November 1755; the Virgin and Child on top is the Virgen del Patrocinio.\nNO8DO, Seville's motto, is on drain covers, lamp posts, buses and the city flag. Legend says Alfonso X gave it to the city for staying loyal when his son Sancho tried to take the throne: NO + madeja (skein of wool, drawn as an 8) + DO = \"no me ha dejado\"."
+   "note": "The Casa Lonja de Mercaderes was designed by Juan de Herrera for Philip II (commissioned 1572, built from 1584) because merchants trading with the Americas did business on the Cathedral steps (the gradas), and even inside in bad weather, to the Cathedral chapter's annoyance. In 1785 Charles III made it the Archivo General de Indias: about 43,000 bundles, some 80 million pages and about 8,000 maps and drawings, on more than 9 km of shelving. It is part of the UNESCO World Heritage Site with the Cathedral and the Alcázar (1987). The Templete del Triunfo (José Tomás Zambrano, built 1756) gives thanks that Seville came through the Lisbon earthquake of 1 November 1755; the Virgin and Child on top is the Virgen del Patrocinio.\nNO8DO, Seville's motto, is on drain covers, lamp posts, buses and the city flag. Legend says Alfonso X gave it to the city for staying loyal when his son Sancho tried to take the throne: NO + madeja (skein of wool, drawn as an 8) + DO = \"no me ha dejado\".",
+   "area": "cath"
   },
   {
    "id": "giraldillo",
@@ -1265,8 +1300,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "The Spinning Lady",
    "place": "Cathedral south door",
    "es": "Puerta del Príncipe",
-   "next": "Next stop: the cathedral door, right next door!",
-   "dir": "Cross Plaza del Triunfo to the Cathedral's south side, where the visitor entrance is.",
+   "next": "We're at the cathedral door!",
+   "dir": "The Cathedral's south side on Plaza del Triunfo, where the visitor entrance is.",
    "where": "Puerta del Príncipe (also called Puerta de San Cristóbal), the Cathedral's south door on Plaza del Triunfo, opposite the Alcázar. The full-size copy of the Giraldillo stands in front of it, behind the railings. The ticket queue is usually here, so you can do this one while you wait.",
    "story": "Look up, up, up! That tall tower is the Giralda. It was built more than eight hundred years ago, as the tower of a big mosque. Later, the cathedral was built here, and the tower got bells and a new top. And at the very, very top stands a bronze lady. When the wind blows, she turns round and round! In Spanish, to turn is girar. That's how the Giralda got its name!",
    "look": "Look at the very top of the Giralda tower. Can you spot a tiny lady standing on the tip?",
@@ -1285,7 +1320,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "quizA": "Because the lady on top turns in the wind! Girar means to turn.",
    "pic": "giraldillo",
    "spic": "giralda",
-   "note": "The Giralda was built as the minaret of the Almohad great mosque (begun 1184, finished 1198). After Ferdinand III took Seville in 1248 it became the Cathedral's bell tower, and Hernán Ruiz the Younger added the Renaissance belfry, finished in 1568. On top is the Giraldillo, a bronze figure of Faith (officially the Triumph of Faith), about 3.5 to 4 m tall, cast by Bartolomé Morel in 1566–68. She holds a palm and a shield and turns as a weathervane, which gave the tower its name (girar, to turn). The full-size copy by the Puerta del Príncipe was made when the original was restored at the end of the 1990s; it topped the tower in the meantime and has stood by the door since 2011."
+   "note": "The Giralda was built as the minaret of the Almohad great mosque (begun 1184, finished 1198). After Ferdinand III took Seville in 1248 it became the Cathedral's bell tower, and Hernán Ruiz the Younger added the Renaissance belfry, finished in 1568. On top is the Giraldillo, a bronze figure of Faith (officially the Triumph of Faith), about 3.5 to 4 m tall, cast by Bartolomé Morel in 1566–68. She holds a palm and a shield and turns as a weathervane, which gave the tower its name (girar, to turn). The full-size copy by the Puerta del Príncipe was made when the original was restored at the end of the 1990s; it topped the tower in the meantime and has stood by the door since 2011.",
+   "area": "cath"
   },
   {
    "id": "columbus",
@@ -1293,10 +1329,10 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "The Four Kings",
    "place": "Columbus's tomb",
    "es": "Sepulcro de Colón",
-   "next": "Next stop: inside the giant cathedral!",
+   "next": "We're inside the giant cathedral! This is my home!",
    "dir": "Go in through the visitor entrance. The tomb is just inside, in front of the Puerta del Príncipe.",
    "where": "Inside the Cathedral, facing the south door (Puerta del Príncipe), close to the visitor entrance. The cultural-visit ticket covers the Cathedral, the Giralda and the Church of El Salvador; booking a time slot online saves queuing.",
-   "story": "Wow! This is one of the biggest churches in the whole world! And here is the tomb of a famous explorer: Christopher Columbus. In 1492, he sailed from Spain across the big ocean, looking for a new way to Asia. Instead, he found islands nobody in Europe knew about! After he died, his bones went on a long journey: to Seville, across the sea to Santo Domingo and Cuba, and at last back here!",
+   "story": "Welcome to my home! This is one of the biggest churches in the whole world! And here is the tomb of a famous explorer: Christopher Columbus. In 1492, he sailed from Spain across the big ocean, looking for a new way to Asia. Instead, he found islands nobody in Europe knew about! After he died, his bones went on a long journey: to Seville, across the sea to Santo Domingo and Cuba, and at last back here!",
    "look": "Look at the four kings carrying the coffin. Now look at the two at the back. Can you spot a bat on one king's clothes?",
    "spotted": "You found the bat! It's on the king of Aragon. Each king stands for one of the old kingdoms of Spain: Castile, León, Aragon and Navarre.",
    "clue": "Now look at the two kings at the front. One has a lion on his clothes. He holds a long pole. Look all along his pole: it's poking a fruit!",
@@ -1312,7 +1348,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "quiz": "Quiz time! Ask your grown-up: how many kings are carrying the coffin?",
    "quizA": "Four! One for each old kingdom of Spain.",
    "pic": "columbus",
-   "note": "Columbus died in Valladolid in 1506. His remains went to the Cartuja monastery in Seville, then to Santo Domingo, then to Havana, and came back to Seville after Spain lost Cuba in 1898. The monument by Arturo Mélida was made for Havana in 1891 and set up in Seville Cathedral in 1899 (some sources say 1902). The four bearers are heralds of Castile (castle), León (lion), Aragon and Navarre; León's cross-topped lance pierces a pomegranate, for the conquest of Granada in 1492. A 2006 DNA study concluded the Seville bones are very probably his; the Dominican Republic also claims his remains. Seville Cathedral is the largest Gothic cathedral in the world and the third-largest church."
+   "note": "Columbus died in Valladolid in 1506. His remains went to the Cartuja monastery in Seville, then to Santo Domingo, then to Havana, and came back to Seville after Spain lost Cuba in 1898. The monument by Arturo Mélida was made for Havana in 1891 and set up in Seville Cathedral in 1899 (some sources say 1902). The four bearers are heralds of Castile (castle), León (lion), Aragon and Navarre; León's cross-topped lance pierces a pomegranate, for the conquest of Granada in 1492. A 2006 DNA study concluded the Seville bones are very probably his; the Dominican Republic also claims his remains. Seville Cathedral is the largest Gothic cathedral in the world and the third-largest church.",
+   "area": "cathin"
   },
   {
    "id": "giralda",
@@ -1320,7 +1357,7 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "The Horse Ramps",
    "place": "Up the Giralda",
    "es": "La Giralda",
-   "next": "Next stop: up the Giralda tower!",
+   "next": "Time to climb the Giralda tower!",
    "dir": "Inside the Cathedral, follow the signs to the Giralda, in the north-east corner.",
    "where": "The Giralda entrance is inside the Cathedral, in its north-east corner, and the climb is included in the ticket. It's 35 gentle ramps and then a short flight of steps to the bells.",
    "story": "This tower has a big secret. Inside, there are no stairs! Instead, there are thirty-five ramps, going round and round. They were built wide enough for someone riding a horse! Long ago, a man climbed up here to call people to prayer. Today, the top is full of bells. Ready? Let's climb all the way up!",
@@ -1340,35 +1377,81 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "quizA": "Thirty-five!",
    "pic": "giralda-bells",
    "spic": "giralda-ramp",
-   "note": "The tower has 35 ramps, wide enough for a rider (a chronicler of the time said they were for beasts of burden, people and custodians; there's no record of anyone actually riding up), then a final short flight of steps. The viewing level is about 70 m up. The belfry has 24 bells, the most of any cathedral in Spain; the largest, Santa María Mayor, is about 2 m tall and weighs about 5 tonnes. The Giralda is one of only three Almohad great minarets still standing, with the Koutoubia in Marrakech and the Hassan Tower in Rabat."
+   "note": "The tower has 35 ramps, wide enough for a rider (a chronicler of the time said they were for beasts of burden, people and custodians; there's no record of anyone actually riding up), then a final short flight of steps. The viewing level is about 70 m up. The belfry has 24 bells, the most of any cathedral in Spain; the largest, Santa María Mayor, is about 2 m tall and weighs about 5 tonnes. The Giralda is one of only three Almohad great minarets still standing, with the Koutoubia in Marrakech and the Hassan Tower in Rabat.",
+   "area": "cathin"
   },
   {
    "id": "crocodile",
    "type": "find",
-   "title": "The Cathedral Crocodile",
+   "title": "Lagarto's Hideout",
    "place": "Orange Tree Courtyard",
    "es": "Patio de los Naranjos",
-   "next": "Next stop: the Orange Tree Courtyard!",
-   "dir": "Head for the way out: the visit ends in the Patio de los Naranjos.",
+   "next": "We're at the Orange Tree Courtyard. Come and find me!",
+   "dir": "The Cathedral visit ends in the Patio de los Naranjos: head for the way out.",
    "where": "The Patio de los Naranjos, on the Cathedral's north side; the visit leaves through it by the Puerta del Perdón. The crocodile hangs from the ceiling of the covered walk by the Puerta del Lagarto (Lizard Door), on the side of the courtyard nearest the Giralda.",
-   "story": "Breathe in! This courtyard is older than the cathedral. It was the courtyard of the big mosque that stood here, and people washed at the fountain before they prayed. Here's a secret: under your feet are two old water tanks, hidden underground, that filled the fountain! Today, orange trees grow here in neat rows. But something much stranger is hiding nearby...",
+   "story": "Breathe in! This courtyard is older than the cathedral. It was the courtyard of the big mosque that stood here, and people washed at the fountain before they prayed. Here's a secret: under your feet are two old water tanks, hidden underground! And very close by, someone very special is hiding. Guess who? Me!",
    "look": "Count the orange trees in one row. How many can you count?",
    "spotted": "Great counting! Orange trees have grown in this courtyard for hundreds and hundreds of years.",
-   "clue": "Walk along the covered side of the courtyard, near the tall tower. Look up at the ceiling. Something with big teeth is hanging there!",
-   "q": "What is hanging next to the crocodile?",
+   "clue": "Now come and find me! Walk along the covered side of the courtyard, near the tall tower. Look up at the ceiling. I'm hanging up there, with my mouth wide open!",
+   "q": "What is hanging up there next to me?",
    "opts": [
     "An elephant's tusk",
     "A dragon's egg",
     "A pirate's hat"
    ],
-   "fact": "Brilliant! Long ago, the Sultan of Egypt sent King Alfonso amazing presents: a real crocodile, an elephant's tusk, and even a tame giraffe! He wanted his son to marry the king's daughter. The king said no thank you to the wedding, but he kept the presents! Today's crocodile is made of wood.",
+   "fact": "You found me! Long ago, the Sultan of Egypt sent King Alfonso amazing presents: a real crocodile, an elephant's tusk, and even a tame giraffe! When the real crocodile got old and worn out, people carved a new one out of wood. That's me! Hello!",
    "more": "",
-   "photo": "Photo time! Do your best crocodile snap, under the crocodile!",
-   "quiz": "Quiz time! Ask your grown-up: which tall animal with a very long neck came with the crocodile?",
+   "photo": "Photo time! Stand under me and do your best crocodile snap!",
+   "quiz": "Quiz time! Ask your grown-up: which tall animal with a very long neck came to Seville with me?",
    "quizA": "A giraffe!",
    "pic": "crocodile",
    "spic": "naranjos",
-   "note": "The Patio de los Naranjos was the courtyard (sahn) of the 12th-century Almohad mosque; two cisterns under its paving once fed the ablution fountain. The exit, the Puerta del Perdón, keeps its Almohad horseshoe arch. In the Nave del Lagarto hang a crocodile (lagarto), an elephant tusk, a bridle and a staff. Tradition links them to an embassy from the Mamluk sultan of Egypt to Alfonso X around 1260, asking for the hand of his daughter Berenguela, with a live Nile crocodile, an elephant tusk and a tame giraffe. Alfonso declined the marriage but kept the gifts. The crocodile there today is a wooden replica."
+   "note": "The Patio de los Naranjos was the courtyard (sahn) of the 12th-century Almohad mosque; two cisterns under its paving once fed the ablution fountain. The exit, the Puerta del Perdón, keeps its Almohad horseshoe arch. In the Nave del Lagarto hang a crocodile (lagarto), an elephant tusk, a bridle and a staff. Tradition links them to an embassy from the Mamluk sultan of Egypt to Alfonso X around 1260, asking for the hand of his daughter Berenguela, with a live Nile crocodile, an elephant tusk and a tame giraffe. Alfonso declined the marriage but kept the gifts. The crocodile there today is a wooden replica.\nLagarto is the city trail's guide: the people of Seville call the crocodile \"el Lagarto\" (the lizard). The one hanging today is carved in wood (16th century, per the Universidad Pablo de Olavide); tradition says the original was the Sultan's live crocodile, stuffed after it died.",
+   "area": "cathin"
+  },
+  {
+   "id": "santacruz",
+   "type": "family",
+   "area": "sc",
+   "title": "The Squeeze Street",
+   "place": "Barrio Santa Cruz",
+   "es": "Callejón del Agua",
+   "next": "We're in Santa Cruz, the twisty-turny old part of town!",
+   "dir": "From Plaza del Triunfo, go through the arch into the Patio de Banderas, then the little passage (Calle Judería) out to Calle Vida. The Callejón del Agua runs from there along the palace wall to Plaza de Alfaro.",
+   "where": "Callejón del Agua (officially Calle Agua) runs about 140 m along the Alcázar's garden wall, from Calle Vida to Plaza de Alfaro. For the challenge, Calle Lope de Rueda leaves Plaza de Alfaro: at about 102 cm it's the second-narrowest street in Seville. Calle Mariscal (about 101 cm, off Plaza de los Refinadores) is the narrowest, and Calle Reinoso (about 106 cm) is close by. Check the narrow bit before he tries, and let people coming the other way pass.",
+   "story": "Welcome to Santa Cruz! This is one of the oldest parts of Seville. Long ago, it was the city's Jewish quarter. The streets twist and turn like a maze, and some are so narrow that the sun hardly gets in. That keeps them nice and cool in the hot summer! This lane runs right along the wall of the royal palace. Hidden inside that wall were water pipes, carrying water to the palace gardens. That's why it's called the Water Lane!",
+   "look": "Look along the tall, old palace wall. Can you spot a square tower poking up above it?",
+   "spotted": "You found it! That's a lookout tower. Long ago, soldiers climbed up towers like this to keep watch over the city!",
+   "clue": "Squeeze mission! With your grown-up, find a super narrow street. Stretch your arms out wide. Can your fingertips touch both walls at the same time?",
+   "fact": "¡Muy bien! The narrowest streets here are only about one metre wide. That's about as wide as you are tall! Two people can't even walk side by side!",
+   "more": "",
+   "photo": "Photo time! Stretch your arms out and touch both walls!",
+   "quiz": "Quiz time! Ask your grown-up: why are the streets in Santa Cruz so narrow?",
+   "quizA": "To make shade and keep cool in the hot summer!",
+   "pic": "santacruz",
+   "note": "The Barrio de Santa Cruz is the heart of Seville's medieval Jewish quarter (judería); after the expulsion of the Jews in the 15th century it declined, and much of its look today comes from a romantic makeover in the early 20th century, ahead of the 1929 Exposition. The Callejón del Agua (formerly the Muro del Agua) is an adarve, a lane running along the wall: the city wall here carried pipes from the Almohad aqueduct, restored in 1172, that supplied the Alcázar and its gardens, and remains of a pipe survive in this stretch. The narrow streets give shade all day. Widths at the narrowest point: Calle Mariscal about 101 cm, Calle Lope de Rueda about 102 cm, Calle Reinoso (\"street of kisses\", where balconies almost meet) about 106 cm. A six-year-old's arm span is roughly his height, about 110 to 120 cm."
+  },
+  {
+   "id": "orange",
+   "type": "family",
+   "title": "The Bitter Orange",
+   "place": "Lunch stop",
+   "es": "Naranjas de Sevilla",
+   "next": "Taste mission time!",
+   "dir": "Anywhere that does fresh orange juice, at lunch or a snack stop. Santa Cruz and the Arenal streets have plenty.",
+   "where": "Any café or restaurant with fresh orange juice (zumo de naranja natural). Most of Seville's streets and squares have bitter orange trees for the Spot it.",
+   "story": "Seville is the city of orange trees! Thousands of them line the streets and squares. But shh, here's a secret: Seville oranges are super sour! People here don't eat them. Instead, lots of them go on a trip to Britain, where people make them into marmalade!",
+   "look": "Find an orange tree near you. Can you spot a real orange hiding in the leaves?",
+   "spotted": "Great spotting! These oranges grow in winter. Don't pick them, and don't bite one: they're super sour!",
+   "clue": "Taste mission! Order a fresh orange juice in Spanish. Say: un zumo de naranja, por favor! Then take a sip. Is it sweet or sour?",
+   "fact": "¡Muy bien! Your juice is made from sweet oranges. The oranges on the street trees are bitter ones, perfect for marmalade. That's why Seville oranges are famous in Britain!",
+   "more": "",
+   "photo": "Photo time! Hold up your orange juice and say: ¡salud! That means cheers!",
+   "quiz": "Quiz time! Ask your grown-up: what do people in Britain make with Seville oranges?",
+   "quizA": "Marmalade!",
+   "pic": "orange",
+   "note": "Seville's street trees are bitter (Seville) oranges, Citrus aurantium, planted as evergreen shade trees; the city has many thousands (figures from 14,000 to over 40,000 are quoted). The fruit ripens from December to February and is too bitter to eat raw; much of it is exported to Britain for marmalade, as bitter oranges have more pectin than sweet ones. Fresh juice in cafés is made from sweet oranges.",
+   "area": "food"
   },
   {
    "id": "torre",
@@ -1376,9 +1459,7 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "The Golden Tower",
    "place": "Tower of Gold",
    "es": "Torre del Oro",
-   "next": "Next stop: the Tower of Gold, by the river!",
-   "walk": "Walking mission! Listen for clip-clop! Count the horse carriages you see on the way to the river.",
-   "walked": "Great counting! Horse carriages wait near the cathedral, ready to take visitors around the city.",
+   "next": "We're at the Tower of Gold, by the river!",
    "dir": "From the Cathedral, walk down Avenida de la Constitución and turn right towards the river: about 10 minutes.",
    "where": "Torre del Oro, Paseo de Cristóbal Colón, on the river Guadalquivir near the Maestranza bullring. Inside is a small naval museum with a terrace at the top (check opening hours).",
    "story": "This tower has guarded the river for more than eight hundred years! It was built in 1220, when big ships sailed up the river, right to the city. Soldiers kept watch from the top. Later, ships came back from across the ocean, full of treasure. Today, inside the tower, there's a little museum full of old ship models and maps!",
@@ -1397,30 +1478,8 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "quiz": "Quiz time! Ask your grown-up: was the Tower of Gold ever covered in real gold?",
    "quizA": "No! Lime and straw made it shine like gold.",
    "pic": "torre",
-   "note": "Built in 1220–21 by the Almohad governor Abu l-Ula as a twelve-sided tower at the end of a wall running from the Alcázar to the river, to guard the river and the port. The second twelve-sided tier is 14th-century (Pedro I); the top tier with its small dome was added in the 18th century after the 1755 earthquake damaged the tower (demolition was even proposed). Restoration in 2005 showed the golden shimmer came from a mortar of lime and pressed straw, ending the legends of golden tiles or hidden royal treasure. The story of a chain across the river from the tower is disputed. Since 1944 it has housed the Navy's maritime museum."
-  },
-  {
-   "id": "orange",
-   "type": "family",
-   "title": "The Bitter Orange",
-   "place": "Lunch stop",
-   "es": "Naranjas de Sevilla",
-   "next": "Next up: lunch, and a taste mission!",
-   "walk": "Walking mission! Find a sign made of painted tiles. Seville has lots of them, on walls, shops and street corners!",
-   "walked": "You found one! Painted tiles are called azulejos. For hundreds of years, Seville's tiles have been made in Triana, just across the river.",
-   "dir": "Anywhere for lunch that does fresh orange juice. The Arenal streets between the river and the Cathedral have plenty.",
-   "where": "Any café or restaurant with fresh orange juice (zumo de naranja natural). Most of Seville's streets and squares have bitter orange trees for the Spot it.",
-   "story": "Seville is the city of orange trees! Thousands of them line the streets and squares. But shh, here's a secret: Seville oranges are super sour! People here don't eat them. Instead, lots of them go on a trip to Britain, where people make them into marmalade!",
-   "look": "Find an orange tree near you. Can you spot a real orange hiding in the leaves?",
-   "spotted": "Great spotting! These oranges grow in winter. Don't pick them, and don't bite one: they're super sour!",
-   "clue": "Taste mission! Order a fresh orange juice in Spanish. Say: un zumo de naranja, por favor! Then take a sip. Is it sweet or sour?",
-   "fact": "¡Muy bien! Your juice is made from sweet oranges. The oranges on the street trees are bitter ones, perfect for marmalade. That's why Seville oranges are famous in Britain!",
-   "more": "",
-   "photo": "Photo time! Hold up your orange juice and say: ¡salud! That means cheers!",
-   "quiz": "Quiz time! Ask your grown-up: what do people in Britain make with Seville oranges?",
-   "quizA": "Marmalade!",
-   "pic": "orange",
-   "note": "Seville's street trees are bitter (Seville) oranges, Citrus aurantium, planted as evergreen shade trees; the city has many thousands (figures from 14,000 to over 40,000 are quoted). The fruit ripens from December to February and is too bitter to eat raw; much of it is exported to Britain for marmalade, as bitter oranges have more pectin than sweet ones. Fresh juice in cafés is made from sweet oranges."
+   "note": "Built in 1220–21 by the Almohad governor Abu l-Ula as a twelve-sided tower at the end of a wall running from the Alcázar to the river, to guard the river and the port. The second twelve-sided tier is 14th-century (Pedro I); the top tier with its small dome was added in the 18th century after the 1755 earthquake damaged the tower (demolition was even proposed). Restoration in 2005 showed the golden shimmer came from a mortar of lime and pressed straw, ending the legends of golden tiles or hidden royal treasure. The story of a chain across the river from the tower is disputed. Since 1944 it has housed the Navy's maritime museum.",
+   "area": "river"
   },
   {
    "id": "espana",
@@ -1428,12 +1487,10 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
    "title": "The Tile Benches",
    "place": "Plaza de España",
    "es": "Plaza de España",
-   "next": "Last stop: the Plaza de España!",
-   "walk": "Walking mission! Count the orange trees on the way. Can you get all the way to twenty?",
-   "walked": "Twenty orange trees! Well done. They stay green all year, and give lovely shade in the hot summer.",
-   "dir": "About 15 to 20 minutes' walk south-east from the Torre del Oro or the Cathedral, at the edge of María Luisa Park. A taxi is an option if legs are tired.",
+   "next": "We're at the Square of Spain!",
+   "dir": "About 15 to 20 minutes' walk south from the Cathedral or the Torre del Oro, at the edge of María Luisa Park. A taxi is an option if legs are tired.",
    "where": "Plaza de España, in Parque de María Luisa. The tiled province alcoves run along the curved wall by the canal, in alphabetical order. Rowing boats can be hired on the canal.",
-   "story": "Wow! This giant half circle was built for a big world fair in 1929. Look at all the painted tiles! There's a canal, like a little river, with boats you can row. Four bridges cross the water. Each one stands for an old kingdom of Spain. Remember the four kings carrying Columbus? It's the same four kingdoms: Castile, León, Aragon and Navarre!",
+   "story": "Wow! This giant half circle was built for a big world fair in 1929. Look at all the painted tiles! There's a canal, like a little river, with boats you can row. Four bridges cross the water. Each one stands for an old kingdom of Spain: Castile, León, Aragon and Navarre. If you've been inside the cathedral, you've met them already: they're the four kings carrying Columbus!",
    "look": "Look at the bridges over the canal. Can you spot the painted tiles all over them?",
    "spotted": "Beautiful! Every tile was painted, then baked in a very hot oven to make it shiny and strong.",
    "clue": "Walk along the wall by the canal. There's a tile bench for every part of Spain, in A B C order! Find the bench for Granada.",
@@ -1443,14 +1500,15 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
     "Banana",
     "Grapes"
    ],
-   "fact": "Yes! Granada means pomegranate, just like the fruit on the king's pole at Columbus's tomb! There are forty-eight tile benches here, one for each part of Spain. People from all over Spain come to sit on the bench for their home.",
+   "fact": "Yes! Granada means pomegranate, and the city of Granada has a pomegranate on its badge! There are forty-eight tile benches here, one for each part of Spain. People from all over Spain come to sit on the bench for their home.",
    "more": "",
    "photo": "Photo time! Sit on the Granada bench and wave!",
    "quiz": "Quiz time! Ask your grown-up: what do the four bridges stand for?",
    "quizA": "The four old kingdoms of Spain!",
    "pic": "espana-bench",
    "spic": "espana",
-   "note": "Built by the architect Aníbal González for the 1929 Ibero-American Exposition. The half-circle building has a canal of about 500 m crossed by four bridges for the old kingdoms of Castile, León, Aragon and Navarre. Along the wall are 48 tiled alcoves with benches, one per province, in alphabetical order, each with a map and a historical scene in azulejos. Boats can be hired on the canal. This is the stop to drop if you're short of time or legs: it also works as its own outing."
+   "note": "Built by the architect Aníbal González for the 1929 Ibero-American Exposition. The half-circle building has a canal of about 500 m crossed by four bridges for the old kingdoms of Castile, León, Aragon and Navarre. Along the wall are 48 tiled alcoves with benches, one per province, in alphabetical order, each with a map and a historical scene in azulejos. Boats can be hired on the canal. This is the stop to drop if you're short of time or legs: it also works as its own outing.",
+   "area": "park"
   }
  ],
  "trail": [
@@ -1460,15 +1518,79 @@ input[type=text]{border-color:#1d6f6a;border-radius:12px}
   "columbus",
   "giralda",
   "crocodile",
-  "torre",
+  "santacruz",
   "orange",
+  "torre",
   "espana"
  ],
  "extras": [],
  "hello": {
-  "id": "meet-1",
-  "t": "¡Hola! I'm Pepe the peacock. I'm an explorer, and I love old palaces, castles and churches!"
- }
+  "id": "city-hello",
+  "t": "Who's talking? It's me, Lagarto the crocodile! I came to Seville more than seven hundred years ago, as a present for a king. Now I live in the big cathedral, and I know all the city's secrets!"
+ },
+ "ask": {
+  "id": "city-name",
+  "t": "Are you ready to explore with me? First, what's your name?"
+ },
+ "walks": [
+  {
+   "id": "walk-no8do",
+   "walk": "Walking mission! Look down as you walk. Seville has a secret code: N, O, eight, D, O. Find it on a drain cover or a lamp post!",
+   "walked": "You cracked the code! The eight is a ball of wool: madeja, in Spanish. Say it fast: no, madeja, do. It sounds like no me ha dejado. That means: Seville has not left me! A king said that long ago, because Seville stayed his friend."
+  },
+  {
+   "id": "walk-giralda",
+   "walk": "Walking mission! Every time you spot the Giralda tower peeking over the roofs, shout: ¡Giralda! How many times can you see it?",
+   "walked": "Brilliant! The Giralda is almost one hundred metres tall. That's why you can spot it from all over the city!"
+  },
+  {
+   "id": "walk-carriage",
+   "walk": "Walking mission! Listen for clip-clop! Can you spot a horse and carriage?",
+   "walked": "Great spotting! Horse carriages wait near the cathedral, ready to take visitors around the city. In Spanish, a horse is a caballo!"
+  },
+  {
+   "id": "walk-tiles",
+   "walk": "Walking mission! Find a sign made of painted tiles. Seville has lots of them, on walls, shops and street corners!",
+   "walked": "You found one! Painted tiles are called azulejos. For hundreds of years, Seville's tiles have been made in Triana, just across the river."
+  },
+  {
+   "id": "walk-oranges",
+   "walk": "Walking mission! Count the orange trees with real oranges on them. Can you get all the way to twenty?",
+   "walked": "Twenty! Well done. Seville has thousands of orange trees. They stay green all year, and give lovely shade in the hot summer."
+  }
+ ],
+ "areas": [
+  {
+   "id": "cath",
+   "name": "Cathedral square",
+   "hint": "Free, outside the Cathedral on Plaza del Triunfo"
+  },
+  {
+   "id": "cathin",
+   "name": "Inside the Cathedral",
+   "hint": "Ticket: book a time slot. Inside, the tomb comes first, then the tower, and the visit ends in the courtyard"
+  },
+  {
+   "id": "sc",
+   "name": "Santa Cruz",
+   "hint": "Free, 5 to 10 minutes from Plaza del Triunfo"
+  },
+  {
+   "id": "river",
+   "name": "By the river",
+   "hint": "Free, about 10 minutes from the Cathedral"
+  },
+  {
+   "id": "park",
+   "name": "María Luisa Park",
+   "hint": "Free, 15 to 20 minutes' walk, or a short taxi"
+  },
+  {
+   "id": "food",
+   "name": "Taste missions",
+   "hint": "At any café, whenever you stop to eat"
+  }
+ ]
 }
 </script>
 
@@ -1581,16 +1703,20 @@ const ANS_PIC={lion:['✝️','🗡️','🍦'],yeso:['📏','⚽','⭐'],almira
   dome:['⭐','🐟','🏎️'],gothic:['🌊','🌙','🏴‍☠️'],baths:['🪞','🐊','🏴‍☠️'],mercury:['🪄','🎣','☂️'],organ:['💧','🐱','🤖'],cenador:['⛲','🛏️','👑']};
 
 // ---- adventures: the Real Alcázar, and the Seville city centre trail (first draft). One is loaded at a time; each keeps its own stamps.
-Object.assign(STAMP_PIC,{churros:'🍫',triunfo:'🏛️',giraldillo:'🌬️',columbus:'⛵',giralda:'🔔',crocodile:'🐊',torre:'🏰',orange:'🍊',espana:'🚣'});
+Object.assign(STAMP_PIC,{santacruz:'🤸',churros:'🍫',triunfo:'🏛️',giraldillo:'🌬️',columbus:'⛵',giralda:'🔔',crocodile:'🐊',torre:'🏰',orange:'🍊',espana:'🚣'});
 Object.assign(ANS_PIC,{triunfo:['🙏','🎂','☁️'],giraldillo:['🛡️','⚔️','🐟'],giralda:['🐴','🚗','⛵'],crocodile:['🐘','🥚','🏴‍☠️'],torre:['1️⃣2️⃣','4️⃣','3️⃣']});
 // no city photos yet: the first welcome page shows Pepe, the others none
-Object.assign(PLAN,{'intro:city-welcome-1':{how:'pepe'},'intro:city-welcome-2':{how:'none'},'intro:city-welcome-3':{how:'none'}});
+
+// Seville city centre photos (Wikimedia Commons, picked 13 Dec; spoiler-safe: the Find photo never shows the answer)
+Object.entries({"city-archivo": {"credit": "Unnamed2 - panoramio (288), by skymuss, CC BY-SA 3.0, via Wikimedia Commons"}, "city-callejon": {"credit": "Callejon del agua 2023An002, by Anual, CC BY-SA 4.0, via Wikimedia Commons"}, "city-churros": {"credit": "Chocolate con churros 20180604 094957, by Jorge Castro Ruso, CC BY-SA 2.0, via Wikimedia Commons", "pos": "58% 50%"}, "city-columbus-far": {"credit": "Sevilla cathedral - tomb of christopher columbus, by Pom², CC BY-SA 3.0, via Wikimedia Commons"}, "city-columbus-tomb": {"credit": "Tumba de Colon-Sevilla, by Sevilla_cathedral_-_tomb_of_christopher_columbus.jpg: Pom² derivative work: Migu, CC BY-SA 3.0, via Wikimedia Commons"}, "city-espana": {"credit": "Plaza de Sevilla, by Noeliapavon29, CC BY-SA 4.0, via Wikimedia Commons"}, "city-giralda": {"credit": "Cathedral de Sevilla-La Giralda-Plaza del Triunfo-20110914, by Daniel VILLAFRUELA, CC BY-SA 4.0, via Wikimedia Commons"}, "city-giralda-bells": {"credit": "La Giralda bells, Sevilla (40958363460), by FlyingCrimsonPig, CC BY 2.0, via Wikimedia Commons"}, "city-giralda-ramp": {"credit": "Giralda IMG 7500, by R Prazeres, CC BY-SA 4.0, via Wikimedia Commons"}, "city-giraldillo-copy": {"credit": "Catedral de Sevilla - Giraldillo, by o_andras, CC BY-SA 4.0, via Wikimedia Commons"}, "city-granada": {"credit": "Granada bench (Plaza de España, Sevilla) 2017, by Gzzz, CC BY-SA 4.0, via Wikimedia Commons"}, "city-lagarto": {"credit": "Cocodrilo y colmillo de elefante, by CarlosVdeHabsburgo, CC BY-SA 4.0, via Wikimedia Commons"}, "city-orange-tree": {"credit": "Orange trees in Alcazar, by Jarrod Zenjiro, CC BY 2.0, via Wikimedia Commons"}, "city-patio": {"credit": "Orange trees courtyard fountain cathedral Puerta del Perdon Seville Spain, by Jebulon, CC0, via Wikimedia Commons"}, "city-patio-arcade": {"credit": "Patio de los Naranjos. Catedral de Sevilla, by José Luis Filpo Cabana, CC BY 3.0, via Wikimedia Commons"}, "city-patio-rows": {"credit": "3 Patio de los Naranjos de la Catedral de Sevilla. Sevilla.(1), by Roberto Chamoso G, CC BY-SA 3.0 es, via Wikimedia Commons"}, "city-plaza-triunfo": {"credit": "Plaza del Triunfo y Triunfo, by CarlosVdeHabsburgo, CC BY-SA 4.0, via Wikimedia Commons"}, "city-puerta-principe": {"credit": "Catedral de Sevilla - Puerta de San Cristóbal o del Príncipe, by José Luis Filpo Cabana, CC BY 3.0, via Wikimedia Commons"}, "city-reinoso": {"credit": "Calle de los besos 1, by Mx. Granger, CC0, via Wikimedia Commons"}, "city-templete": {"credit": "Templete del Triunfo de Nuestra Señora del Patrocinio, by Alberto-g-rovi, CC BY 4.0, via Wikimedia Commons"}, "city-torre": {"credit": "Torre del Oro flag Seville Spain, by Jebulon, CC0, via Wikimedia Commons"}, "city-torre-river": {"credit": "Guadalquivir, Torre del Oro, Puente de San Telmo. Sevilla, Spanien, by Ввласенко, CC BY 4.0, via Wikimedia Commons"}}).forEach(([k,o])=>{PHOTOS[k]=PH_(k,o);});
+Object.assign(PLAN,{"churros:walk": {"pic": "city-churros", "how": "window"}, "churros:story": {"pic": "city-churros", "how": "window"}, "churros:look": {"pic": "city-churros", "how": "window"}, "churros:find": {"pic": "city-churros", "how": "window"}, "churros:stamp": {"pic": "city-churros", "how": "polaroid"}, "triunfo:walk": {"pic": "city-plaza-triunfo", "how": "window"}, "triunfo:story": {"pic": "city-plaza-triunfo", "how": "window"}, "triunfo:look": {"pic": "city-archivo", "how": "window"}, "triunfo:find": {"pic": "city-templete", "how": "window"}, "triunfo:stamp": {"pic": "city-templete", "how": "polaroid"}, "giraldillo:walk": {"pic": "city-giralda", "how": "window"}, "giraldillo:story": {"pic": "city-giralda", "how": "window"}, "giraldillo:look": {"pic": "city-giralda", "how": "window"}, "giraldillo:find": {"pic": "city-puerta-principe", "how": "window"}, "giraldillo:stamp": {"pic": "city-giraldillo-copy", "how": "polaroid"}, "columbus:walk": {"pic": "city-columbus-far", "how": "window"}, "columbus:story": {"pic": "city-columbus-tomb", "how": "window"}, "columbus:look": {"pic": "city-columbus-tomb", "how": "window"}, "columbus:find": {"pic": "city-columbus-far", "how": "window"}, "columbus:stamp": {"pic": "city-columbus-tomb", "how": "polaroid"}, "giralda:walk": {"pic": "city-giralda-ramp", "how": "window"}, "giralda:story": {"pic": "city-giralda-ramp", "how": "window"}, "giralda:look": {"pic": "city-giralda", "how": "window"}, "giralda:find": {"pic": "city-giralda-bells", "how": "window"}, "giralda:stamp": {"pic": "city-giralda-bells", "how": "polaroid"}, "crocodile:walk": {"pic": "city-patio", "how": "window"}, "crocodile:story": {"pic": "city-patio", "how": "window"}, "crocodile:look": {"pic": "city-patio-rows", "how": "window"}, "crocodile:find": {"pic": "city-patio-arcade", "how": "window"}, "crocodile:stamp": {"pic": "city-lagarto", "how": "polaroid"}, "santacruz:walk": {"pic": "city-callejon", "how": "window"}, "santacruz:story": {"pic": "city-callejon", "how": "window"}, "santacruz:look": {"pic": "city-callejon", "how": "window"}, "santacruz:find": {"pic": "city-reinoso", "how": "window"}, "santacruz:stamp": {"pic": "city-reinoso", "how": "polaroid"}, "orange:walk": {"pic": "city-orange-tree", "how": "window"}, "orange:story": {"pic": "city-orange-tree", "how": "window"}, "orange:look": {"pic": "city-orange-tree", "how": "window"}, "orange:find": {"pic": "city-orange-tree", "how": "window"}, "orange:stamp": {"pic": "city-orange-tree", "how": "polaroid"}, "torre:walk": {"pic": "city-torre-river", "how": "window"}, "torre:story": {"pic": "city-torre", "how": "window"}, "torre:look": {"pic": "city-torre", "how": "window"}, "torre:find": {"pic": "city-torre", "how": "window"}, "torre:stamp": {"pic": "city-torre", "how": "polaroid"}, "espana:walk": {"pic": "city-espana", "how": "window"}, "espana:story": {"pic": "city-espana", "how": "window"}, "espana:look": {"pic": "city-espana", "how": "window"}, "espana:find": {"pic": "city-granada", "how": "window"}, "espana:stamp": {"pic": "city-granada", "how": "polaroid"}});
+Object.assign(PLAN,{'intro:city-welcome-1':{how:'none'},'intro:city-welcome-2':{how:'none'},'intro:city-welcome-3':{how:'none'}});
 const CHOOSE_T="Where shall we explore today? Tap a picture to choose!";
 const D0=JSON.parse(document.getElementById('lines').textContent);
 D0.site=Object.assign({full:'Real Alcázar de Sevilla',rank:'Royal Explorer',thing:'the palace',secrets:'palace secrets',file:'Alcazar',pz:['🦁','🦚','⛲'],collage:'Royal Alcázar',place:'Real Alcázar, Seville'},D0.site);
 const SITES={alcazar:D0,city:JSON.parse(document.getElementById('lines-city').textContent)};
-const SITE_KEY='pepe-site',keyOf=id=>'pepe-'+id+(id==='alcazar'?'-v4x':'-v1');
-const PROG=['stars','done','seen','snap','asked','spot','walks','at','stops','extras','quizDone','qScore','qN','skip','ended'];
+const SITE_KEY='pepe-site',keyOf=id=>'pepe-'+id+(id==='alcazar'?'-v4x':'-v2');
+const PROG=['stars','done','seen','snap','asked','spot','walks','at','stops','extras','quizDone','qScore','qN','skip','ended','wnow','cseen'];
 let D=D0,M=D0.missions,TR=[],K=keyOf('alcazar');
 const sid=k=>(D.sharedIds||{})[k]||k,shT=k=>({id:sid(k),t:D.shared[k]});
 function loadSite(id){
@@ -1601,21 +1727,21 @@ function loadSite(id){
   if(D.site.id!=='alcazar')M.forEach(m=>{if(!(m.id in HERE)&&m.next)HERE[m.id]=m.next;});
   // answers show in a random order; the right one is always index 0 in the data
   M.forEach(m=>{if(m.opts&&!m.order){const idx=m.opts.map((_,k)=>k);for(let k=idx.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]];}m.order=idx;}});
-  Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,quizDone:false,qScore:0,qN:0,skip:{},ended:false,site:D.site.id});
+  Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,quizDone:false,qScore:0,qN:0,skip:{},ended:false,wnow:'',cseen:{},site:D.site.id});
   try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d)PROG.forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});localStorage.setItem(SITE_KEY,D.site.id);}catch(e){}
 }
 const siteDone=id=>{if(id===D.site.id)return nDone();try{const d=JSON.parse(localStorage.getItem(keyOf(id))||'null');return d&&d.done?Object.keys(d.done).filter(k=>SITES[id].missions.some(m=>m.id===k)).length:0;}catch(e){return 0;}};
 const COL=['#b8322a','#1d6f6a','#2c3e8f','#7a3b69'];
 const KP='pepe-explorer';
-const TRANSIENT=()=>({found:0,tab:'story',tries:0,wrong:[],punch:false,peek:false,reset:false,greet:false,justDone:false,gain:0});
-const S={site:'alcazar',met:false,name:'',stars:0,skip:{},ended:false,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,voice:true,
+const TRANSIENT=()=>({first:0,found:0,tab:'story',tries:0,wrong:[],punch:false,peek:false,reset:false,greet:false,justDone:false,gain:0});
+const S={site:'alcazar',met:false,metG:{},name:'',stars:0,skip:{},ended:false,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',stops:false,extras:false,voice:true,
   words:false,quizDone:false,qScore:0,qN:0,qList:[],qAns:{},view:'intro',page:0,cur:null,step:0,qi:0,introFull:true,introHow:false,introSite:false,freshAsk:false,said:null,...TRANSIENT()};
-try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p){S.name=p.name||'';S.met=!!p.met;S.voice=p.voice!==false;S.words=!!p.words;}
+try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p){S.name=p.name||'';S.met=!!p.met;S.metG=p.metG||(p.met?{pepe:1}:{});S.voice=p.voice!==false;S.words=!!p.words;}
 }catch(e){}
 {let s0='alcazar';try{const hs=(location.hash||'').slice(1);s0=SITES[hs]?hs:(localStorage.getItem(SITE_KEY)||'alcazar');}catch(e){}loadSite(SITES[s0]?s0:'alcazar');}
 const main=document.getElementById('main'),actEl=document.getElementById('act'),sheetEl=document.getElementById('sheet');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{try{localStorage.setItem(KP,JSON.stringify({name:S.name,met:S.met,voice:S.voice,words:S.words}));localStorage.setItem(K,JSON.stringify({stars:S.stars,done:S.done,seen:S.seen,snap:S.snap,asked:S.asked,spot:S.spot,walks:S.walks,at:S.at,stops:S.stops,extras:S.extras,quizDone:S.quizDone,qScore:S.qScore,qN:S.qN,skip:S.skip,ended:S.ended}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KP,JSON.stringify({name:S.name,met:S.met,metG:S.metG,voice:S.voice,words:S.words}));localStorage.setItem(K,JSON.stringify({stars:S.stars,done:S.done,seen:S.seen,snap:S.snap,asked:S.asked,spot:S.spot,walks:S.walks,at:S.at,stops:S.stops,extras:S.extras,quizDone:S.quizDone,qScore:S.qScore,qN:S.qN,skip:S.skip,ended:S.ended,wnow:S.wnow,cseen:S.cseen}))}catch(e){}};
 const nDone=()=>M.filter(m=>S.done[m.id]).length;
 const nSpot=()=>M.filter(m=>S.spot[m.id]).length;
 const mIndex=m=>M.indexOf(m);
@@ -1627,8 +1753,8 @@ const pic=m=>STAMP_PIC[m.id]||'★';
 const PLACE_NAME={lion:'Lion Gate',yeso:'Plaster Courtyard',portrait:'Hunting Courtyard',almirante:"Admiral's Hall",garden:'Courtyard of the Maidens',
   dolls:'Courtyard of the Dolls',dome:'Hall of Ambassadors',gothic:'Tapestry Hall',baths:'Baths of María de Padilla',mercury:"Mercury's Pond",
   organ:'Fountain of Fame',cenador:'Charles V Pavilion',peacock:'The Gardens',maze:'Hedge Maze'};
-Object.assign(PLACE_NAME,{churros:'Churro breakfast',triunfo:'Square of the Triumph',giraldillo:'The Giraldillo',columbus:"Columbus's Tomb",giralda:'The Giralda Tower',
-  crocodile:'Orange Tree Courtyard',torre:'Tower of Gold',orange:'Orange juice lunch',espana:'Square of Spain'});
+Object.assign(PLACE_NAME,{churros:'Churro café',triunfo:'Square of the Triumph',giraldillo:'The Giraldillo',columbus:"Columbus's Tomb",giralda:'The Giralda Tower',
+  crocodile:'Orange Tree Courtyard',santacruz:'Santa Cruz lanes',torre:'Tower of Gold',orange:'Orange juice stop',espana:'Square of Spain'});
 const nameOf=m=>PLACE_NAME[m.id]||m.title;
 const isDone=m=>m.type==='story'?!!S.seen[m.id]:!!S.done[m.id];
 // Peacock Spotting can happen anywhere in the gardens: it waits at the end of the route, and the grown-up can start it early
@@ -1645,9 +1771,21 @@ function after(id){const L=visible(),i=L.findIndex(x=>x.id===id);return i<0?L[0]
 // can the bonus be started now? only in the gardens part of the route, and not done yet
 function bonusOpen(at){const b=bonus();if(!b||isDone(b)||!at||at===b)return false;const L=visible();return L.indexOf(at)>=L.findIndex(x=>x.id===ROAM[D.site.id].from);}
 const named=()=>!!S.name;
+const gid=()=>D.site.guideId||'pepe';
+const metGuide=()=>!!(S.metG&&S.metG[gid()]);
+const markMet=()=>{S.met=true;S.metG=S.metG||{};S.metG[gid()]=1;};
 const nameOK=()=>!!NAME_REC&&S.name.trim().toLowerCase()===NAME_REC.toLowerCase();
 const nm=id=>D.named.find(l=>l.id===id).t.replace('{NAME}',S.name||'explorer');
 const hasQ=m=>m.type==='find'&&!!(m.opts&&m.opts.length);
+const ANY=()=>!!D.site.anyOrder;
+const CA=()=>D.site.certAt||M.length,GA=()=>D.site.goldAt||M.length;
+const freshSite=()=>!nDone()&&!Object.keys(S.seen).length;
+// the first stop: the grown-up can pick it in an any-order trail
+const firstStop=()=>(ANY()&&S.at&&TR.find(x=>x.id===S.at))||visible()[0];
+// walking missions from a pool (city): the next one not done yet, given at the hand-over and ticked off on arrival
+function curWalk(){if(!D.walks)return null;let w=D.walks.find(x=>x.id===S.wnow&&!S.walks[x.id]);
+  if(!w){w=D.walks.find(x=>!S.walks[x.id])||null;S.wnow=w?w.id:'';save();}return w;}
+const areaOf=m=>(D.areas||[]).find(a=>a.id===m.area);
 function stepsFor(m){
   return ['story','find','stamp','photo'];
 }
@@ -1678,11 +1816,13 @@ const estDur=t=>Math.max(1.2,t.trim().split(/\s+/).length/2.1+((t.match(/[.!?]+/
 // own voice won't speak inside the artifact viewer. Each one is tied to its words: if the words change, it isn't used.
 const TEMP_VOICE={"shared-handover": "a61d868d", "shared-wake": "848b5fc", "meet-how-1": "93552b17", "meet-how-2": "70483c1", "meet-how-3": "d08d2e93", "alcazar-welcome-2": "e638f776", "shared-alldone": "e525dbeb", "shared-quiz": "54a2c042", "shared-cert": "fb5847c0", "shared-spotted-again": "6761fcf7", "lion-spotted": "8a9f4af7", "lion-fact": "9c3f27f3", "yeso-story": "a8b30adc", "yeso-spotted": "21398e76", "yeso-clue": "7f91348f", "yeso-q": "e42c7838", "yeso-fact": "205d1eb1", "yeso-photo": "49e683a6", "yeso-quiz": "cd3c9cb2", "portrait-spotted": "fa5858bf", "portrait-clue": "26e25194", "portrait-fact": "f547517d", "portrait-photo": "1073e6da", "portrait-quiz": "e3ef3616", "almirante-look": "a677aefc", "almirante-spotted": "e3eaf41", "almirante-clue": "fc93eada", "almirante-q": "f28b600b", "almirante-fact": "bee4f6ad", "almirante-photo": "1c24f738", "almirante-quiz": "44f1cad4", "garden-look": "ef66ed28", "garden-spotted": "89d68f29", "dolls-look": "b7282847", "dolls-spotted": "40e1a324", "dolls-clue": "7b320c9e", "dolls-q": "fed38531", "dolls-fact": "4d16d230", "dolls-quiz": "eed051b9", "dome-look": "d5776c8c", "dome-spotted": "37e10318", "dome-clue": "c056ad76", "dome-q": "1e5aae8b", "gothic-look": "adf994a3", "gothic-spotted": "4c080069", "gothic-clue": "b8026dc5", "gothic-q": "6edfe14a", "gothic-fact": "ba214a44", "gothic-photo": "127ad4d8", "gothic-quiz": "de63d908", "baths-look": "50539ed4", "baths-spotted": "c6aa60ec", "baths-clue": "bac4af8", "baths-fact": "3f57b694", "mercury-spotted": "b3aaa15e", "mercury-clue": "9f18801d", "mercury-q": "c7c7d642", "mercury-fact": "288cce5f", "mercury-photo": "a14d8306", "organ-story": "3730d4a5", "organ-look": "e16208c8", "organ-spotted": "2f3e830f", "organ-clue": "76cbcce9", "organ-q": "c6a4d687", "cenador-spotted": "ee158d3", "cenador-clue": "c6d617d8", "cenador-q": "381392d1", "cenador-fact": "bc150b4a", "cenador-photo": "c0078487", "cenador-quiz": "69edaa61", "peacock-look": "9a98077f", "peacock-spotted": "35a3a392", "peacock-clue": "c05b60a5", "peacock-fact": "6fb64501", "maze-story": "a114a99f", "maze-look": "242d4e68", "maze-spotted": "f1dbdbef", "maze-clue": "ca48f0ae", "maze-more": "4d85ded2", "lion-look": "a908d155", "dolls-story": "e7060da5", "dome-story": "150564db", "mercury-next": "421b7088", "mercury-story": "29470a2f", "mercury-look": "904d686d", "organ-next": "f92743b", "cenador-look": "9fb63af1", "cenador-story": "b9985dc2"};
 const tHash=t=>{let x=5381;for(const ch of t){x=(Math.imul(x,33)^ch.codePointAt(0))>>>0;}return x.toString(16);};
-const tempOK=p=>!p.name&&TEMP_VOICE[p.id]===tHash(p.t);
-const clipSrc=p=>(AUDIO.has(p.id)?'audio/':'audio-temp/')+p.id+'.mp3';
-const recOK=p=>(AUDIO.has(p.id)&&(!p.name||nameOK()))||tempOK(p);
+const tempOK=p=>D.site.id==='alcazar'&&!p.name&&TEMP_VOICE[p.id]===tHash(p.t);
+const CITY_AUDIO=new Set([]);  // Lagarto's recorded clips (audio/<id>.mp3), none yet
+const AUD=()=>D.site.id==='alcazar'?AUDIO:CITY_AUDIO;
+const clipSrc=p=>(AUD().has(p.id)?'audio/':'audio-temp/')+p.id+'.mp3';
+const recOK=p=>(AUD().has(p.id)&&(!p.name||nameOK()))||tempOK(p);
 const partDur=p=>recOK(p)&&DUR[p.id]?DUR[p.id]:estDur(p.t);
-function seqParts(parts){return (parts||[]).filter((p,i)=>{if(!p.t)return false;if(!p.name)return true;if(nameOK()&&AUDIO.has(p.id))return true;const nx=parts[i+1];return !(nx&&AUDIO.has(nx.id));});}
+function seqParts(parts){return (parts||[]).filter((p,i)=>{if(!p.t)return false;if(!p.name)return true;if(nameOK()&&AUD().has(p.id))return true;const nx=parts[i+1];return !(nx&&AUD().has(nx.id));});}
 const seqKey=L=>L.map(p=>p.id+':'+p.t.length).join('|');
 function prepDur(L){L.forEach(p=>{if(recOK(p)&&!(p.id in DUR)){DUR[p.id]=0;try{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>{if(isFinite(a.duration))DUR[p.id]=a.duration;drawPlayer();};a.src=clipSrc(p);}catch(e){}}});}
 function elapsed(){if(!SEQ)return 0;let e=0;for(let k=0;k<SEQ.i;k++)e+=partDur(SEQ.L[k]);const p=SEQ.L[SEQ.i];if(!p)return e;
@@ -1691,7 +1831,7 @@ function elapsed(){if(!SEQ)return 0;let e=0;for(let k=0;k<SEQ.i;k++)e+=partDur(S
 const fmt=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
 // the player: play/pause button, a line that fills up as Pepe speaks, and the seconds left
 function drawPlayer(){const L=SEQ?SEQ.L:seqParts(S.said);const tot=L.reduce((a,p)=>a+partDur(p),0),e=SEQ?elapsed():0,on=talking&&!paused;
-  document.querySelectorAll('.voice').forEach(el=>{const f=el.querySelector('.track i'),t=el.querySelector('.tleft'),b=el.querySelector('.pp'),pb=el.querySelector('.pepebtn');if(pb&&S.voice)pb.setAttribute('aria-label',on?'Pause Pepe':SEQ?'Carry on':'Hear Pepe');
+  document.querySelectorAll('.voice').forEach(el=>{const f=el.querySelector('.track i'),t=el.querySelector('.tleft'),b=el.querySelector('.pp'),pb=el.querySelector('.pepebtn');if(pb&&S.voice)pb.setAttribute('aria-label',on?'Pause '+GN():SEQ?'Carry on':'Hear '+GN());
     if(f)f.style.width=(tot?Math.min(100,e/tot*100):0)+'%';if(t)t.textContent=fmt(tot-e);
     if(b)b.innerHTML=on?PAUSE:PLAY;});}
 function setTalking(v){talking=v;document.querySelectorAll('.voice').forEach(el=>el.classList.toggle('on',v&&!paused));clearInterval(tick);tick=null;if(v&&!paused)tick=setInterval(drawPlayer,200);drawPlayer();}
@@ -1763,6 +1903,35 @@ function pepe(){
   <circle cx="55" cy="59" r="4.4" fill="#fff"/><circle cx="65" cy="59" r="4.4" fill="#fff"/><circle cx="56" cy="60" r="2.2" fill="#101b33"/><circle cx="66" cy="60" r="2.2" fill="#101b33"/>
   <path d="M56.5 64h7L60 70z" fill="#f2b416"/><circle cx="50" cy="66" r="2.6" fill="#ff8fa3" opacity=".7"/><circle cx="70" cy="66" r="2.6" fill="#ff8fa3" opacity=".7"/></svg>`;
 }
+function lagarto(){
+  // Lagarto the crocodile: a chubby green croc sitting up, long smiley snout to the left, eyes on top, explorer satchel (like Pepe's)
+  const sc=[[78,66],[84,74],[88,83],[90,93]].map(([x,y])=>`<path d="M${x-4} ${y+3}l4-7 4 7z" fill="#2c7a3a"/>`).join('');
+  return `<svg viewBox="-6 -2 132 124" role="img" aria-label="Lagarto the crocodile"><ellipse cx="62" cy="117" rx="30" ry="4" fill="#000" opacity=".13"/>
+  <path d="M74 104c14 6 30 4 38-6 4-5 2-11-3-9-6 3-10 9-22 9-6 0-10-2-13-3z" fill="#3f9a4a"/>
+  <path d="M96 100l3-6 3 6M104 96l3-6 3 5" fill="#2c7a3a"/>
+  ${sc}
+  <path d="M50 109c-1 4-6 6-9 5M70 109c1 4 6 6 9 5" stroke="#2c7a3a" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <ellipse cx="60" cy="88" rx="22" ry="24" fill="#3f9a4a"/>
+  <ellipse cx="58" cy="91" rx="13" ry="18" fill="#d9ec9c"/>
+  <path d="M47 82h22M46 89h24M47 96h22M49 103h18" stroke="#b9d57a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M40 84c-6 2-9 7-8 11M80 84c6 2 9 7 8 11" stroke="#3f9a4a" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M42 66L76 101" stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"/><rect x="68" y="95" width="17" height="13" rx="3" fill="#b07638"/><path d="M68 98.5h17" stroke="#8a5a2b" stroke-width="2.4"/><circle cx="76.5" cy="101" r="1.6" fill="#f2b416"/>
+  <path d="M78 52c0-13-9-20-22-20-10 0-17 5-19 12H12c-7 0-10 5-10 10s3 9 10 9h28c4 6 11 9 18 9 12 0 20-8 20-20z" fill="#3f9a4a"/>
+  <path d="M4 63c3 3 6 4 9 4h29c4 5 10 8 16 8" stroke="#2c7a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M10 63l2.5 4 2.5-4M19 63l2.5 4 2.5-4M28 63l2.5 4 2.5-4" fill="#fff" stroke="#2c7a3a" stroke-width=".8" stroke-linejoin="round"/>
+  <circle cx="8" cy="51" r="2" fill="#1d4f27"/><circle cx="14" cy="50" r="2" fill="#1d4f27"/>
+  <path d="M2 58c2-4 6-4 8-2" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>
+  <circle cx="48" cy="33" r="9" fill="#3f9a4a"/><circle cx="64" cy="31" r="9" fill="#3f9a4a"/>
+  <circle cx="48" cy="33" r="6.2" fill="#fff"/><circle cx="64" cy="31" r="6.2" fill="#fff"/>
+  <circle cx="46.5" cy="34" r="3" fill="#101b33"/><circle cx="62.5" cy="32" r="3" fill="#101b33"/><circle cx="45.5" cy="32.8" r="1" fill="#fff"/><circle cx="61.5" cy="30.8" r="1" fill="#fff"/>
+  <path d="M42 26c3-3 8-3 11 0M58 24c3-3 8-3 11 0" stroke="#2c7a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="64" cy="56" r="3.2" fill="#ff8fa3" opacity=".7"/>
+  <path d="M30 45c6-3 14-3 20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/></svg>`;
+}
+
+const guide=()=>D.site.guideId==='lagarto'?lagarto():pepe();
+const GN=()=>D.site.guideShort||'Pepe';
+const GFULL=()=>D.site.guide||'Pepe the peacock';
 // Pepe speaks one or more lines; "Hear Pepe again" replays them
 // a short version of a line for the bubble: skip a one- or two-word cheer ("Brilliant!"), then whole sentences up to about nine words
 function brief(t){const s=(t.match(/[^.!?]+[.!?]+['"”]?|[^.!?]+$/g)||[t]).map(x=>x.trim()).filter(Boolean);
@@ -1774,7 +1943,7 @@ function talkSeq(parts,force){parts=parts.filter(p=>p.t);S.said=parts;
   const shown=parts.filter(p=>!p.hide&&(all||p.b!=='words')).map(p=>all||p.b==='full'?p.t:brief(p.t)).join(' ');
   const show=!!shown;
   const on=talking&&!paused;
-  return `<div class="voice say${on?' on':''}"><button class="pepebtn" data-act="hear" aria-label="${S.voice?(on?'Pause Pepe':'Hear Pepe'):'Pepe'}">${pepe()}`+
+  return `<div class="voice say${on?' on':''}"><button class="pepebtn" data-act="hear" aria-label="${S.voice?(on?'Pause '+GN():'Hear '+GN()):GN()}">${guide()}`+
     (S.voice?`<span class="pp" aria-hidden="true">${on?PAUSE:PLAY}</span>`:'')+`<span class="waves" aria-hidden="true"><i></i><i></i><i></i></span></button>`+
     `<div class="saytxt${shown.length>90?' long':''}">${show?`<p>${esc(shown)}</p>`:''}`+
     (S.voice?`<div class="player"><div class="track" aria-hidden="true"><i></i></div><span class="tleft" aria-label="seconds left"></span></div>`:'')+`</div></div>`;}
@@ -1793,7 +1962,7 @@ const photoOf=(key,def)=>{const c=Object.assign({},def,PLAN[key]||{});return c.h
 const win=(p,badge='')=>`<div class="win" data-act="zoom" data-src="${esc(p.src)}" role="button" aria-label="Show the photo full screen"><img src="${esc(p.src)}" alt="">${badge?`<span class="badge">${badge}</span>`:''}<span class="zoom">${ZOOM}</span></div>`;
 function shot(key,def,badge=''){
   const c=Object.assign({},def,PLAN[key]||{}),p=PHOTOS[c.pic];
-  if(c.how==='pepe')return {top:'',inline:`<div class="ph blank" style="background:transparent;box-shadow:none"><div style="width:min(60%,240px)">${pepe()}</div></div>`,any:1};
+  if(c.how==='pepe')return {top:'',inline:`<div class="ph blank" style="background:transparent;box-shadow:none"><div style="width:min(60%,240px)">${guide()}</div></div>`,any:1};
   if(!p||c.how==='none')return {top:'',inline:'',any:0};
   if(c.how==='full'){S.bg=p;return {top:'',inline:'<div class="grow" aria-hidden="true"></div>',any:1};}
   if(c.how==='window')return {top:win(p,badge),inline:'',any:1};
@@ -1809,7 +1978,7 @@ const BULB=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a9 9 0 0 0
 
 // ---- moving between screens: every step is a page in the history, so Back (and the phone's back) works ----
 const stack=[];
-const snapNav=()=>({view:S.view,cur:S.cur,step:S.step,tab:S.tab,page:S.page,qi:S.qi,introFull:S.introFull,introHow:S.introHow,introSite:S.introSite,site:D.site.id});
+const snapNav=()=>({first:S.first,view:S.view,cur:S.cur,step:S.step,tab:S.tab,page:S.page,qi:S.qi,introFull:S.introFull,introHow:S.introHow,introSite:S.introSite,site:D.site.id});
 function go(ch){
   stopVoice();
   const e=snapNav();try{history.pushState({pepe:stack.length+1},'');e.h=1;}catch(x){e.h=0;}
@@ -1824,13 +1993,13 @@ function closeSheet(){sheetEl.hidden=true;sheetEl.innerHTML='';}
 function openGrown(){
   const m=(S.view==='walk'||S.view==='hand'||S.view==='wake'||S.view==='stop')?TR.find(x=>x.id===S.cur):null;
   let t='';
-  t+=`<button class="toggle" data-act="voice" aria-pressed="${S.voice}">Pepe's voice${S.voice?'':' (off: all his words show on screen)'}<i></i></button>`;
-  if(S.voice)t+=`<button class="toggle" data-act="words" aria-pressed="${S.words}">Read along: show all of Pepe's words<i></i></button><p class="grown" style="margin:4px 0 0">Off: the bubble shows a short version, and every instruction in full.</p>`;
+  t+=`<button class="toggle" data-act="voice" aria-pressed="${S.voice}">${GN()}'s voice${S.voice?'':' (off: all his words show on screen)'}<i></i></button>`;
+  if(S.voice)t+=`<button class="toggle" data-act="words" aria-pressed="${S.words}">Read along: show all of ${GN()}'s words<i></i></button><p class="grown" style="margin:4px 0 0">Off: the bubble shows a short version, and every instruction in full.</p>`;
     if(m){const where=((S.view==='walk'||S.view==='hand')&&m.dir?m.dir+' ':'')+(m.where.startsWith(m.es)?'':m.es+'. ')+m.where;
     t+=`<h3>${S.view==='walk'||S.view==='hand'?'How to get there':'Where is it?'}</h3><p>${esc(where)}</p>`;
     if(m.note)t+=`<h3>The real history</h3>${m.note.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}`;}
   if(D.site.id===S.site&&(nDone()||Object.keys(S.seen).length||S.view!=='setup')){
-    t+=`<h3 style="margin-top:14px">The route</h3><p class="grown" style="margin:0 0 4px">Tap a stop to go there next.</p>`+trailMap(true);
+    t+=`<h3 style="margin-top:14px">The route</h3><p class="grown" style="margin:0 0 4px">Tap a stop to go there next${ANY()?' (any order)':''}.</p>`+trailMap(true);
     const cs=m&&m.type!=='story'&&!isDone(m)?m:null;
     t+=`<h3 style="margin-top:14px">Change of plan</h3>`+(cs?`<button class="btn ghost" data-act="skip" data-id="${cs.id}">Skip this stop: ${esc(nameOf(cs))}</button>`:'')+
       `<button class="btn ghost" data-act="endday">We're done for today</button><p class="grown" style="margin:4px 0 0">Goes to the certificate with the stamps so far. You can carry on later from Home.</p>`;}
@@ -1858,7 +2027,7 @@ const pages=()=>{const hello={kind:'hello'},how={kind:'how'},wel={kind:'welcome'
   return S.introFull?[wel,hello,how]:S.introHow?[how]:S.introSite?[wel,how]:[wel];};
 // the welcome is said by a mystery voice: Pepe only appears on the next screen ("Who's talking? It's me, Pepe!")
 const MYSTERY=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#1f4fbf"/><text x="60" y="82" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="70" fill="#f2b416">?</text></svg>`;
-const anon=html=>html.replace(pepe(),'').replace('class="voice say','class="voice say nopic');
+const anon=html=>html.replace(guide(),'').replace('class="voice say','class="voice say nopic');
 // the Alcázar welcome is two lines and two photos (the peacock-cousins line is no longer used)
 // all three welcome lines: the third ("My peacock cousins live in the gardens here…") is a clue to who's talking, revealed on the next screen
 const welcomeLines=()=>D.welcome;
@@ -1883,14 +2052,14 @@ function trailMap(tap){
       `<circle cx="${x}" cy="${y}" r="17" fill="${dn?col:'#fffaf0'}" stroke="${ring}" stroke-width="3"${sk||bn&&!dn?' stroke-dasharray="4 3"':''}/>`+
       `<text x="${x}" y="${y+6}" text-anchor="middle" font-size="${dn||bn?16:15}" font-weight="800" fill="${dn?'#fff':ring}">${dn?'✓':bn?'🦚':i+1}</text>`+
       lab.map((t,k)=>`<text x="${x}" y="${y+35+k*13}" text-anchor="middle" font-size="11.5" font-weight="${nx?800:600}" fill="${tc}">${esc(t)}</text>`).join('')+
-      (nx?`<text x="${x}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="800" fill="#b07d00">NEXT</text>`:'')+`</g>`;});
+      (nx&&!ANY()?`<text x="${x}" y="${y-28}" text-anchor="middle" font-size="11" font-weight="800" fill="#b07d00">NEXT</text>`:'')+`</g>`;});
   const [ex,ey]=pos(L.length);
   g+=`<text x="${ex}" y="${ey+9}" text-anchor="middle" font-size="26">📜</text><text x="${ex}" y="${ey+35}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c6a47">Certificate</text>`;
-  const key=`<div class="tkey"><span><i style="background:#2c3e8f"></i>Palace</span>${gi>=0?'<span><i style="background:#2f7d4f"></i>Gardens</span>':''}<span><b class="tk">✓</b> Done</span><span><b class="tk sk">–</b> Skipped</span>${b?'<span>🦚 Any time in the gardens</span>':''}</div>`;
+  const key=`<div class="tkey"><span><i style="background:#2c3e8f"></i>${D.site.id==='alcazar'?'Palace':'Stop'}</span>${gi>=0?'<span><i style="background:#2f7d4f"></i>Gardens</span>':''}<span><b class="tk">✓</b> Done</span><span><b class="tk sk">–</b> Skipped</span>${b?'<span>🦚 Any time in the gardens</span>':''}</div>`;
   return `<div class="trail">${key}<svg viewBox="0 0 ${W} ${top+(rows-1)*RH+52}" role="img" aria-label="The route: ${L.length} stops">${g}</svg></div>`;
 }
 function howAll(){return `<div class="howpic howall"><div class="steps4">`+[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,l],i)=>`<div class="h4"><span class="n">${i+1}</span><i aria-hidden="true">${e}</i><b>${l}</b></div>`).join('')+
-  `</div><p class="howcount">${M.length} secret places to find!</p><div class="mini14 howstamps" aria-hidden="true">${M.map(m=>`<span class="ms" style="--c:${COL[mIndex(m)%4]}"></span>`).join('')}</div><div class="howstrip"><span><i>🏅</i>stamps</span><span><i>⭐</i>stars</span><span><i>📜</i>certificate</span></div></div>`;}
+  `</div><p class="howcount">${M.length} secret places to find${ANY()?', in any order':''}!</p>${D.site.certAt?`<p class="howrule">📜 ${CA()} stamps = certificate · 🥇 ${GA()} = gold</p>`:''}<div class="mini14 howstamps" aria-hidden="true">${M.map(m=>`<span class="ms" style="--c:${COL[mIndex(m)%4]}"></span>`).join('')}</div><div class="howstrip"><span><i>🏅</i>stamps</span><span><i>⭐</i>stars</span><span><i>📜</i>certificate</span></div></div>`;}
 // pictures for the three "how it works" pages: the four steps, a stamp with stars, the certificate and collage
 function howPic(k){
   if(k===1)return `<div class="howpic steps4">`+[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,l],i)=>`<div class="h4"><span class="n">${i+1}</span><i aria-hidden="true">${e}</i><b>${l}</b></div>`).join('')+`</div>`;
@@ -1904,14 +2073,14 @@ function vIntro(){
   const dots=P.length>1?`<div class="dots">${P.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`:'';
   let h='',a;
   if(pg.kind==='hello'){
-    const hi=D.hello||HELLO_A,ask=D.meet.find(l=>l.id==='meet-3');
-    h=`<div class="reveal">${pepe()}</div>`+talkSeq([hi,{id:ask.id,t:ask.t}])+dots+
+    const hi=D.hello||HELLO_A,ask=D.ask||D.meet.find(l=>l.id==='meet-3');
+    h=`<div class="reveal">${guide()}</div>`+talkSeq([hi,{id:ask.id,t:ask.t}])+dots+
       `<label class="kicker" for="nm">My name is</label><input type="text" id="nm" maxlength="20" autocomplete="off" value="${esc(S.name)}" placeholder="Type your name">`;
     a=btn("That's me!",'','named');
   }else if(pg.kind==='how'){
     const how=D.meet.filter(l=>l.how).sort((x,y)=>x.how-y.how);
     // straight after he gives his name, Pepe greets him before explaining the game (no name in the recording)
-    if(P.some(p=>p.kind==='hello'))how.unshift({id:'meet-nice',t:"What a great name! It's so nice to meet you.",hide:true});
+    if(P.some(p=>p.kind==='hello'))how.unshift({id:sid('meet-nice'),t:"What a great name! It's so nice to meet you.",hide:true});
     h=(S.name?`<p class="kicker" style="margin:0">¡Hola, ${esc(S.name)}!</p>`:'')+``+howAll()+talkSeq(how.map(l=>({id:l.id,t:l.t,hide:l.hide})))+dots;
     a=last?btn(named()?`Let's explore, ${S.name}!`:"Let's explore!",'','start'):btn('Next','','next');
   }else{
@@ -1919,7 +2088,7 @@ function vIntro(){
     let pics='';
     welcomeLines().forEach((L,k)=>{const sh=shot('intro:'+L.id,k===0?{pic:'hero',how:'polaroid'}:{how:'none'});
       const top=(sh.top||'').replace('class="win"',`data-seqi="${k}" class="seqpic win hero big${k?'':' on'}"`);if(top.includes('data-seqi'))pics+=top;});
-    if(!pics)pics=`<div class="ph blank" style="background:transparent;box-shadow:none"><div style="width:min(55%,220px)">${pepe()}</div></div>`;
+    if(!pics)pics=`<div class="ph blank" style="background:transparent;box-shadow:none"><div style="width:min(45%,180px);margin:0 auto">${MYSTERY.replace('<svg ','<svg style="width:100%;height:auto;display:block" ')}</div></div>`;
     h=pics+anon(talkSeq(welcomeLines().map(L=>({id:L.id,t:L.t}))))+dots;
     a=last?btn(named()?`Let's explore, ${S.name}!`:"Let's explore!",'','start'):btn('Next','','next');
   }
@@ -1931,7 +2100,7 @@ function vIntro(){
 const theName=n=>/^Mercury's/.test(n)?n:/^The /.test(n)?n.replace(/^The /,'the '):'the '+n;
 // the hand-over in four steps; the step you're on is highlighted
 function gSteps(on,nx){const who=named()?esc(S.name):'your child';
-  const L=[`Take the phone from ${who}`,`Walk to ${esc(theName(nameOf(nx)))}`,`Tap "We're here!"`,`Hand the phone to ${who}`];
+  const L=[`Take the phone from ${who}`,nx?`Walk to ${esc(theName(nameOf(nx)))}`:'Choose the next stop and walk there',`Tap "We're here!"`,`Hand the phone to ${who}`];
   return `<ol class="gsteps">${L.map((t,i)=>`<li class="${i<on?'done':i===on?'on':''}">${t}</li>`).join('')}</ol>`;}
 // where to go: the short direction as the headline, the detail behind "More help"
 function gDir(at,label,ph){return `<div class="gdir">`+(ph?`<button class="gthumb" data-act="zoom" data-src="${esc(ph.src)}" aria-label="Show the photo of ${esc(nameOf(at))} full screen"><img src="${esc(ph.src)}" alt=""><i aria-hidden="true">⤢</i></button>`:'')+
@@ -1957,32 +2126,35 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW)newer=true;hadSW=true;});
   setInterval(()=>{if(newer&&['choose','setup','map','album'].includes(S.view)){newer=false;location.reload();}},2000);}
 function vSetup(){
-  const first=visible()[0],n=M.length,g=D.site.guide||'Pepe the peacock',g1=g.split(' ')[0];
+  const first=firstStop(),n=M.length,g=GFULL(),g1=g.split(' ')[0];
   const card=(i,b,s)=>`<div class="gcard"><i aria-hidden="true">${i}</i><div><b>${b}</b>${s?`<span>${s}</span>`:''}</div></div>`;
-  const h=`<div class="thead"><small>For the grown-up</small><h2>${esc(D.site.full)}</h2><p class="es">${n} stops · about ${D.site.id==='alcazar'?'2 to 3 hours':'3 to 4 hours, with food'}</p></div>`+
-    `<p class="gsec">How it works</p><ol class="gsteps"><li>${esc(g)} guides your child round ${n} stops</li><li>At each stop: a story, something to spot, a challenge and a photo</li>`+
-    `<li>Between stops, you carry the phone and get the directions</li><li>So your child looks at the place, not the screen</li></ol>`+
-    `<p class="gsec">The route</p>`+trailMap(false)+
-    `<p class="gsec">Before you start</p><div class="gcards">`+
+  // three short screens: what happens, the route, before you start (the last one ends with the hand-over)
+  const pg=Math.min(2,Math.max(0,S.page|0)),dots=`<div class="gdots" aria-label="Page ${pg+1} of 3">${[0,1,2].map(k=>`<i class="${k===pg?'on':''}"></i>`).join('')}</div>`;
+  const head=`<div class="thead"><small>For the grown-up · ${pg+1} of 3</small><h2>${esc(D.site.full)}</h2><p class="es">${n} stops · about ${D.site.id==='alcazar'?'2 to 3 hours':'3 to 4 hours, with food'}</p></div>`;
+  const P0=head+`<p class="gsec">How it works</p><ol class="gsteps"><li>${esc(g)} guides your child round ${n} stops${ANY()?', in any order':''}</li>${ANY()?`<li>${CA()} stamps win the certificate, ${GA()} turn it gold</li>`:''}<li>At each stop: a story, something to spot, a challenge and a photo</li>`+
+    `<li>Between stops, you carry the phone and get the directions</li><li>So your child looks at the place, not the screen</li></ol>`+dots;
+  const P1=head+`<p class="gsec">${ANY()?'A suggested route (any order works)':'The route'}</p>`+trailMap(false)+`<div class="gcards">`+(ANY()?card('🗺️','Any order','After each stop you choose where next from a list. Skip anything: '+CA()+' stamps still win the certificate. Done early? "We\'re done for today" in Grown-ups; you can carry on another day.'):card('⏭️','Skip a stop, or stop early','Busy room or tired legs? Skip any stop, or tap "We\'re done for today" in Grown-ups. The certificate still comes, with the stamps so far.'))+`</div>`+dots;
+  const P2=head+`<p class="gsec">Before you start</p><div class="gcards">`+
     card('🔊','Volume up')+
     offlineCard(card)+
     card('🔒','Pin the screen','So your child can\'t open other apps. iPhone: Guided Access (Settings, Accessibility). Android: Screen pinning (Settings, Security).')+
     card('💤','Let the phone lock between stops','It carries on where you left off.')+
-    card('⏭️','Skip a stop, or stop early','Busy room or tired legs? Skip any stop, or tap "We\'re done for today" in Grown-ups. The certificate still comes, with the stamps so far.')+
     card('🙋','"Grown-ups" button at the top','Directions, the real history, voice on or off.')+`</div>`+
-    `<p class="gsec">First stop: ${esc(nameOf(first))}</p>`+gDir(first,'Where to go',photoOf(first.id+':walk',{pic:first.spic||first.pic,how:'window'}));
-  return {h,a:btn(`We're at ${theName(nameOf(first))}: hand over`,'','handover1')};
+    `<p class="gsec">First stop: ${esc(nameOf(first))}</p>`+gDir(first,'Where to go',photoOf(first.id+':walk',{pic:first.spic||first.pic,how:'window'}))+(ANY()?`<div class="links"><button class="link" data-act="pickfirst">Start somewhere else</button></div>`:'');
+  const h=[P0,P1,P2][pg];
+  if(pg<2)return {h,a:btn(pg?'Next: before you start':'Next: the route','','spage',` data-p="${pg+1}"`)};
+  return {h:h+dots,a:btn(`We're at ${theName(nameOf(first))}: hand over`,'','handover1')};
 }
 // Between stops: Pepe asks to be handed to the grown-up and goes to sleep. Dim screen, nothing to tap but the grown-up's button.
 // The app never keeps the screen awake, so the phone's own auto-lock switches it off after a short while.
 function vHand(){
   const nx=TR.find(x=>x.id===S.cur);
-  return {h:`<div class="rest"><div class="zz" aria-hidden="true">${pepe()}<b>z</b></div><h2>Hand me to your grown-up!</h2>`+
-    (nx?gSteps(0,nx):'')+`</div>`+
+  return {h:`<div class="rest"><div class="zz" aria-hidden="true">${guide()}<b>z</b></div><h2>Hand me to your grown-up!</h2>`+
+    (nx?gSteps(0,ANY()?null:nx):'')+`</div>`+
     talkSeq([(Object.keys(S.done).length<=1
       // the first hand-over explains why; after that, a short version
-      ?{id:'shared-handover-first',t:"Great work, explorer! Now give me to your grown-up. I'm going to have a little rest, and you can have a screen break! Real explorers look up and all around. You'll get me back at the next stop!",b:'words'}
-      :{id:'shared-handover-short',t:"Great work! Now give me to your grown-up, and take a screen break. You'll get me back at the next stop!",b:'words'}),...(nx&&nx.walk&&!S.walks[nx.id]?[{id:nx.id+'-walk',t:nx.walk,b:'full'}]:[])]),
+      ?{id:sid('shared-handover-first'),t:"Great work, explorer! Now give me to your grown-up. I'm going to have a little rest, and you can have a screen break! Real explorers look up and all around. You'll get me back at the next stop!",b:'words'}
+      :{id:sid('shared-handover-short'),t:"Great work! Now give me to your grown-up, and take a screen break. You'll get me back at the next stop!",b:'words'}),...(D.walks?(w=>w?[{id:w.id,t:w.walk,b:'full'}]:[])(curWalk()):nx&&nx.walk&&!S.walks[nx.id]?[{id:nx.id+'-walk',t:nx.walk,b:'full'}]:[])]),
     a:btn('Grown-up: show me the way','blue','way')};
 }
 // The "Follow me" card is for the grown-up: the next place, its photo and how to get there. Pepe stays quiet here.
@@ -1990,37 +2162,38 @@ function vWalk(){
   const at=TR.find(x=>x.id===S.cur),V=visible(),pos=V.indexOf(at)+1,story=at.type==='story';
   const first=!nDone()&&!Object.keys(S.seen).length;
   const ph=photoOf(at.id+':walk',{pic:at.spic||at.pic,how:'window'});
-  const kick=(first?'Our adventure begins':story?'Story time':'Next stop')+(pos?` · ${pos} of ${V.length}`:'');
+  const kick=(first?'Our adventure begins':story?'Story time':'Next stop')+(pos&&!ANY()?` · ${pos} of ${V.length}`:'');
   const way=(at.dir?at.dir+' ':'')+(at.where||'');
   const h=(ph?hero(ph,{cls:'big',kick,title:nameOf(at),sub:at.es}):`<div class="thead"><small>${esc(kick)}</small><h2>${esc(nameOf(at))}</h2><p class="es">${esc(at.es)}</p></div>`)+
     gDir(at)+gSteps(1,at)+
     (bonusOpen(at)?`<button class="btn ghost peabtn" data-act="bonusgo">🦚 Spotted a real peacock? Do Peacock Spotting now</button>`:'')+
-    `<div class="links"><button class="link" data-act="skip" data-id="${at.id}">${story?'Skip this story stop':'Busy or closed? Skip this stop'}</button></div>`;
+    `<div class="links">${ANY()&&!first?'<button class="link" data-act="way">Choose a different stop</button>':''}<button class="link" data-act="skip" data-id="${at.id}">${story?'Skip this story stop':'Busy or closed? Skip this stop'}</button></div>`;
   return {h,a:btn("We're here!",'','arrive')};
 }
 // After "We're here!" the grown-up hands the phone over with Pepe still asleep and silent; the child taps to wake him, and only then does Pepe speak.
 function vKnock(){
   const who=named()?esc(S.name):'your child';
-  return {h:`<div class="rest"><div class="zz" aria-hidden="true">${pepe()}<b>z</b></div><h2>Shh… Pepe is asleep!</h2>`+
+  return {h:`<div class="rest"><div class="zz" aria-hidden="true">${guide()}<b>z</b></div><h2>Shh… ${GN()} is asleep!</h2>`+
     gSteps(3,TR.find(x=>x.id===S.cur))+`</div>`,
-    a:btn(named()?`${S.name}, wake Pepe up!`:'Wake up, Pepe!','','wakeup')};
+    a:btn(named()?`${S.name}, wake ${GN()} up!`:`Wake up, ${GN()}!`,'','wakeup')};
 }
 // "We're here!": a chime, and Pepe wakes up calling for the explorer. He taps to start the stop.
 function vWake(){
   const at=TR.find(x=>x.id===S.cur);
   const ph=photoOf(at.id+':walk',{pic:at.spic||at.pic,how:'window'});
-  const firstStop=!nDone()&&!Object.keys(S.seen).length&&at===visible()[0];
-  const parts=firstStop?[]:[{id:'shared-wake2',t:`${named()?S.name:'Hey'}! I'm back!`,b:'full'}];
+  const firstStop_=freshSite()&&at===firstStop();
+  const parts=firstStop_?[]:[{id:sid('shared-wake2'),t:`${named()?S.name:'Hey'}! I'm back!`,b:'full'}];
   if(NAME_SAY[at.id]&&D.site.id==='alcazar')parts.push({id:at.id+'-name',t:NAME_SAY[at.id],b:'full'});
   else if(HERE[at.id])parts.push({id:at.id+'-here',t:HERE[at.id],b:'full'});
-  const top=ph?hero(ph,{cls:'big',kick:firstStop?'Our adventure begins':"We're here!",title:nameOf(at),sub:at.es}):`<div class="wake"><div class="big" aria-hidden="true">${pepe()}</div><h2>${esc(nameOf(at))}</h2><p class="es">${esc(at.es)}</p></div>`;
+  const top=ph?hero(ph,{cls:'big',kick:firstStop_?'Our adventure begins':"We're here!",title:nameOf(at),sub:at.es}):`<div class="wake"><div class="big" aria-hidden="true">${guide()}</div><h2>${esc(nameOf(at))}</h2><p class="es">${esc(at.es)}</p></div>`;
   // walking mission from the way here: he ticks it off for a star, and Pepe tells him the secret behind it
   let wm='';
-  if(at.walk){const got=!!S.walks[at.id];
-    if(got&&S.gain){parts.length=0;parts.push({id:at.id+'-walked',t:at.walked,b:'full'});}
-    wm=`<div class="card walkm"><small>🚶 Walking mission</small><p>${esc(at.walk.replace(/^Walking mission! /,''))}</p>`+
+  const W=D.walks?(D.walks.find(x=>x.id===S.wnow)||null):at.walk?{id:at.id,walk:at.walk,walked:at.walked}:null;
+  if(W&&!firstStop_&&(!S.walks[W.id]||S.gain)){const got=!!S.walks[W.id];
+    if(got&&S.gain){parts.length=0;parts.push({id:W.id+(D.walks?'-done':'-walked'),t:W.walked,b:'full'});}
+    wm=`<div class="card walkm"><small>🚶 Walking mission</small><p>${esc(W.walk.replace(/^Walking mission! /,''))}</p>`+
       (got?`<p class="done">✓ Done!${S.gain?' ★ +1 star':''}</p>`:btn('We did it! ★ +1','green','walked'))+`</div>`;}
-  return {h:top+talkSeq(parts)+wm,a:btn(firstStop?"Let's go!":"Let's explore!",'','start-stop')};
+  return {h:top+talkSeq(parts)+wm,a:btn(firstStop_?"Let's go!":"Let's explore!",'','start-stop')};
 }
 function stripFor(m,steps){
   const st=steps[S.step],pos=st==='story'?(S.tab==='look'?1:0):st==='photo'?3:2,id=m.id;
@@ -2035,7 +2208,8 @@ function vStop(){
   const strip=stripFor(m,steps);
   const head=`<div class="thead"><h2>${esc(nameOf(m))}</h2><p class="es">${esc(m.es)}</p></div>`+strip;
   const nxt=steps[S.step+1],lastM=visible().every(x=>x===m||passed(x));
-  const nextLabel=nxt==='photo'?'Next: photo time!':nxt==='joke'?'Next: joke time!':nxt==='q'?'Next':lastM&&m.type!=='story'?'Finish!':'Next stop!';
+  const certNow=D.site.certAt&&m.type!=='story'&&((nDone()>=GA()&&!(S.cseen||{}).g)||(nDone()>=CA()&&!(S.cseen||{}).c));
+  const nextLabel=nxt==='photo'?'Next: photo time!':nxt==='joke'?'Next: joke time!':nxt==='q'?'Next':lastM&&m.type!=='story'?'Finish!':certNow?'My certificate!':'Next stop!';
   const ansBtn=k=>{const w=S.wrong.includes(k),ic=(ANS_PIC[m.id]||[])[k];
     return `<button class="btn ${w?'wrong':'choice'}" data-act="opt" data-k="${k}"${w?' disabled':''}>${ic||w?`<span class="ic" aria-hidden="true">${w?'✗':ic}</span>`:''}${esc(m.opts[k])}</button>`;};
   const answers=()=>{const order=m.order||m.opts.map((_,k)=>k);
@@ -2056,8 +2230,8 @@ function vStop(){
     const top=ph?hero(ph,{cls:asking?'big ask':'big',strip,kick:nameOf(m),title:asking?'You found it!':fam?'Your mission!':'Find this!'}):head+`<div class="ph blank">${icon(m)}</div>`;
     if(asking){
       // the question slides up from the bottom; Pepe asks it (or says "not quite" after a wrong answer)
-      talkSeq(S.tries?[{id:'shared-wrong',t:D.shared['shared-wrong']}]:[{id:m.id+'-q',t:m.q}]);
-      return {h:top,a:`<div class="qsheet${S.tries?'':' up'}"><div class="qtop"><button class="qhear" data-act="hear" aria-label="Hear Pepe ask again">${pepe()}</button>${answers()}</div></div>`};
+      talkSeq(S.tries?[shT('shared-wrong')]:[{id:m.id+'-q',t:m.q}]);
+      return {h:top,a:`<div class="qsheet${S.tries?'':' up'}"><div class="qtop"><button class="qhear" data-act="hear" aria-label="Hear ${GN()} ask again">${guide()}</button>${answers()}</div></div>`};
     }
     const voice=talk(m.id+'-clue',m.clue,false,'full');
     const h=top+voice+
@@ -2065,7 +2239,7 @@ function vStop(){
     if(q)return {h,a:btn('I found it!','','foundq')};
     return {h,a:fam?btn('We did it!','','found'):btn('I found it!','','found')};
   }
-  if(st==='q')return {h:head+(S.tries?talk('shared-wrong',D.shared['shared-wrong'],false,'full'):talk(m.id+'-q',m.q,false,'words')),a:answers()};
+  if(st==='q')return {h:head+(S.tries?talk(sid('shared-wrong'),D.shared['shared-wrong'],false,'full'):talk(m.id+'-q',m.q,false,'words')),a:answers()};
   if(st==='stamp'){const parts=[{id:m.id+'-fact',t:m.fact},{id:m.id+'-more',t:m.more,b:'words'}];
     const c=Object.assign({pic:m.pic},PLAN[m.id+':stamp']||{}),sp=PHOTOS[c.pic]||p;
     const stamp=`<div class="rstamp" style="--c:${COL[mIndex(m)%4]}"><b>${esc(m.title.replace(/^The /,''))}</b><i>${pic(m)}</i></div>`;
@@ -2087,19 +2261,35 @@ function vStop(){
     a:S.punch?btn(nextLabel,'','step'):''};
 }
 function vQuizIntro(){
-  return {h:talkSeq([shT('shared-quiz')])+`<div class="card" style="text-align:center"><h3 style="font-size:28px">Bonus challenge!</h3><p style="margin:4px 0 0;font:500 22px/1.3 'Baloo 2',sans-serif">Now you be the explorer. Ask your grown-up ${QUIZ_N} questions about ${esc(D.site.thing)}. Did they listen to Pepe?</p></div>`+
+  return {h:talkSeq([shT('shared-quiz')])+`<div class="card" style="text-align:center"><h3 style="font-size:28px">Bonus challenge!</h3><p style="margin:4px 0 0;font:500 22px/1.3 'Baloo 2',sans-serif">Now you be the explorer. Ask your grown-up ${QUIZ_N} questions about ${esc(D.site.thing)}. Did they listen to ${GN()}?</p></div>`+
     `<div class="links"><button class="link" data-act="cert">Back to my certificate</button></div>`,a:btn('Start the quiz!','','quizgo')};
 }
 function vQuiz(){
   const m=M.find(x=>x.id===S.qList[S.qi]),r=S.qAns[S.qi],last=S.qi===S.qList.length-1;
   let h=`<div class="kicker">Grown-up quiz · ${S.qi+1} of ${S.qList.length}</div><div class="steps">${S.qList.map((_,k)=>`<i class="${k<=S.qi?'on':''}"></i>`).join('')}</div>`;
   const tease=r&&S.qSaid&&S.qSaid[r]===S.qi;  // Pepe's "clever grown-up" / "you know more" line, only where it was first said
-  h+=tease?talkSeq([{id:r==='right'?'shared-grownup-right':'shared-grownup-wrong',t:D.shared[r==='right'?'shared-grownup-right':'shared-grownup-wrong']}]):talk(m.id+'-quiz',m.quiz);
+  h+=tease?talkSeq([{id:sid(r==='right'?'shared-grownup-right':'shared-grownup-wrong'),t:D.shared[r==='right'?'shared-grownup-right':'shared-grownup-wrong']}]):talk(m.id+'-quiz',m.quiz);
   h+=`<div class="card"><h3>The answer, just for you</h3>${S.peek||r?`<p class="answer">${esc(m.quizA)}</p>`:btn("Peek (don't let them see!)",'ghost','peek')}</div>`;
   h+=`<div class="row2">${btn('They got it!',r==='right'?'green':r?'ghost':'green','grown',' data-r="right"')}${btn('They got it wrong!',r==='wrong'?'red':r?'ghost':'red','grown',' data-r="wrong"')}</div>`;
   return {h,a:r?btn(last?'See my certificate!':'Next question','',last?'quizdone':'qnext'):''};
 }
+function vCertCity(){
+  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),n=nDone(),all=n===M.length,gold=n>=GA(),ok=n>=CA();
+  const stamps=`<div class="mini14 cstamps">${M.map(m=>`<span class="ms" style="--c:${COL[mIndex(m)%4]}" title="${esc(m.title)}">${S.done[m.id]?pic(m):''}</span>`).join('')}</div>`;
+  const carry=!routeOver()?btn('Carry on exploring','ghost','carry'):'';
+  if(!ok)return {h:talkSeq([shT('shared-nearly')])+`<div class="cert cnearly"><div class="cpepe" aria-hidden="true">${guide()}</div><div class="kicker">${esc(D.site.full)}</div><h2>${n} stamp${n===1?'':'s'}!</h2>
+    <p class="cby">${CA()-n} more for your certificate</p>${stamps}<p class="cnums"><span>★ ${S.stars} stars</span></p></div>`+carry,a:btn('My photo album and collage','','album')};
+  const line=all?shT('shared-alldone'):gold?shT('shared-gold'):shT('shared-cert');
+  const h=talkSeq([line])+
+    `<div class="cert${gold?' gold':''}"><div class="cpepe" aria-hidden="true">${guide()}</div><div class="kicker">${esc(D.site.full)}</div>${gold?'<div class="goldtag">★ GOLD ★</div>':''}<h2>${esc(D.site.rank)}</h2>
+    <p class="cby">This certifies that</p><div class="who">${esc(S.name||'Our explorer')}</div><p class="cby">found ${all?'all '+M.length:n} ${esc(D.site.secrets)}</p>
+    ${stamps}<p class="cnums"><span>★ ${S.stars} stars</span>${S.qN?`<span>Quiz ${S.qScore}/${S.qN}</span>`:''}</p>
+    ${gold?'':`<p class="cnext">${GA()-n} more stamp${GA()-n===1?'':'s'} turn this certificate gold!</p>`}
+    <div class="csign"><span>signed,</span><b>${esc(GFULL())}</b><small>${esc(date)}</small></div></div>`+(S.quizDone?'':btn('Bonus: quiz your grown-up!','ghost','quizintro'))+carry;
+  return {h,a:btn('My photo album and collage','','album')};
+}
 function vCert(){
+  if(D.site.certAt)return vCertCity();
   const d=new Date(),date=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const n=nDone(),all=n===M.length;
   // every stamp: Pepe's "you found every secret" line; fewer: his plain congratulations (no claim that they found them all)
@@ -2129,7 +2319,7 @@ async function makeCollage(){
   c.fillStyle='#fbf4e6';c.fillRect(0,0,W,H);
   const cols4=['#2c4f9e','#2f7d4f','#e08a1e'];for(let x=0,i=0;x<W;x+=75,i++){c.fillStyle=cols4[i%3];c.fillRect(x,0,70,16);c.fillRect(x,H-16,70,16);}
   // Pepe and the title
-  try{let svg=pepe();if(!/xmlns=/.test(svg))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  try{let svg=guide();if(!/xmlns=/.test(svg))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
     const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const pi=await loadImg(u);c.drawImage(pi,pad-10,40,170,170);URL.revokeObjectURL(u);}catch(e){}
   const who=named()?S.name+"'s":'My';
   c.fillStyle='#2b2118';c.font="800 60px 'Baloo 2', sans-serif";c.fillText(who+' '+D.site.collage,pad+175,110);
@@ -2155,7 +2345,7 @@ async function makeCollage(){
     c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#2b2118';});
   c.fillStyle='#2b2118';c.font="800 34px 'Baloo 2', sans-serif";
   c.fillText(`★ ${S.stars} stars`,pad,H-70);
-  c.fillStyle='#5e523d';c.font="700 34px Caveat, cursive";c.textAlign='right';c.fillText('explored with Pepe the peacock',W-pad,H-70);c.textAlign='left';
+  c.fillStyle='#5e523d';c.font="700 34px Caveat, cursive";c.textAlign='right';c.fillText('explored with '+GFULL(),W-pad,H-70);c.textAlign='left';
   return await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));
 }
 function showCollage(note){
@@ -2181,21 +2371,33 @@ function saveCollage(){const out=document.getElementById('colres'),say=t=>{if(ou
     .catch(e=>{const k=e&&e.code;say(k==='declined'?'Not saved. Tap Save to my phone to try again.':k==='rate_limited'?'One moment, then try again.':k==='host_unavailable'?'This app can\'t save files. Open the app in Chrome to save it, or: '+hold:hold);});}
 function vAlbum(){
   const shots=M.filter(m=>PH[m.id]);
-  const h=`<h2 class="big">My photo album</h2><p class="kicker" style="margin:0">${esc(D.site.name)} · ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}</p><div class="card"><h3>${nDone()} of ${M.length} stamps · ${S.stars} stars</h3><p class="grown" style="margin:0">${nDone()===M.length?'You are a Royal Explorer!':`Find all ${M.length} stamps to get the Royal Explorer certificate.`}</p></div>`+
+  const h=`<h2 class="big">My photo album</h2><p class="kicker" style="margin:0">${esc(D.site.name)} · ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}</p><div class="card"><h3>${nDone()} of ${M.length} stamps · ${S.stars} stars</h3><p class="grown" style="margin:0">${D.site.certAt?(nDone()>=GA()?'Gold certificate!':nDone()>=CA()?`Certificate won! ${GA()-nDone()} more for gold.`:`${CA()-nDone()} more stamps for your certificate.`):nDone()===M.length?'You are a Royal Explorer!':`Find all ${M.length} stamps to get the Royal Explorer certificate.`}</p></div>`+
     (shots.length?`<div class="album">${shots.map(m=>`<figure data-act="zoom" data-src="${PH[m.id]}"><img src="${PH[m.id]}" alt=""><figcaption>${esc(nameOf(m))}</figcaption></figure>`).join('')}</div>`:`<p class="grown">Photos you take on the trail appear here.</p>`)+
     (nDone()===M.length&&!S.quizDone?btn('Bonus: quiz your grown-up!','ghost','quizintro'):'');
   return {h,a:btn('Make my collage','','collage')};
 }
+// Any-order trail: the grown-up picks the next stop. Grouped by area, the suggestion first; done stops are left out.
+function vPick(){
+  const sug=nextStop(S.at||visible()[0].id),left=visible().filter(x=>!isDone(x)),first=!!S.first;
+  const item=m=>{const sk=S.skip&&S.skip[m.id];return `<button class="pick${m===sug&&!first?' sug':''}" data-act="pickgo" data-id="${m.id}"><span class="pi" aria-hidden="true">${pic(m)}</span><span class="pt"><b>${esc(nameOf(m))}</b><small>${esc(m.es)}${sk?' · skipped earlier':''}</small></span>${m===sug&&!first?'<em>Suggested</em>':''}</button>`;};
+  let h=`<div class="thead"><small>For the grown-up</small><h2>${first?'Where do you start?':'Where next?'}</h2><p class="es">${nDone()} of ${M.length} stamps · certificate at ${CA()}, gold at ${GA()}</p></div>`;
+  if(sug&&!first)h+=`<p class="gsec">Suggested</p>`+item(sug);
+  (D.areas||[]).forEach(a=>{const L=left.filter(m=>m.area===a.id&&(first||m!==sug));if(!L.length)return;
+    h+=`<p class="gsec">${esc(a.name)}</p><p class="ghint">${esc(a.hint)}</p>`+L.map(item).join('');});
+  if(!first)h+=`<div class="links"><button class="link" data-act="endday">We're done for today</button></div>`;
+  return {h,a:''};
+}
 function vMap(){
   const V=visible(),at=nextStop(S.at||V[0].id),n=nDone(),all=over(),fresh=!n&&!Object.keys(S.seen).length;
-  let h=`<div class="hhead"><div class="pp">${pepe()}</div><div>${named()?`<div class="hand">${esc(S.name)}'s</div>`:''}<h2 class="big">Explorer Notebook</h2><p class="kicker" style="margin:0">${esc(D.site.full)}${D.site.draft?' · draft':''}</p><p class="grown" style="margin:2px 0 0">${n} of ${M.length} stamps · ${S.stars} stars</p></div></div>`;
+  let h=`<div class="hhead"><div class="pp">${guide()}</div><div>${named()?`<div class="hand">${esc(S.name)}'s</div>`:''}<h2 class="big">Explorer Notebook</h2><p class="kicker" style="margin:0">${esc(D.site.full)}${D.site.draft?' · draft':''}</p><p class="grown" style="margin:2px 0 0">${n} of ${M.length} stamps · ${S.stars} stars</p>${D.site.certAt?`<p class="goal">${n>=GA()?'🥇 Gold certificate!':n>=CA()?`📜 Certificate won! ${GA()-n} more for 🥇 gold`:`📜 ${CA()-n} more for your certificate`}</p>`:''}</div></div>`;
   h+=`<div class="kicker">My stamps: tap one to go there</div><div class="stamps">`+V.map((m,i)=>{const d=isDone(m),here=m===at,st=m.type==='story',c=st?'#5e523d':COL[mIndex(m)%4],sh=i%2?'sq':'round',r=[-8,5,-3,7,-5,3][i%6],t=esc(m.title.replace(/^The /,''));
     const sk=!d&&S.skip&&S.skip[m.id],bn=m===bonus();
     return `<button class="sbtn ${sh}${d?' done':''}${here?' here':''}${st?' story':''}${sk?' skipped':''}" style="--c:${c};--r:${r}deg" data-act="open" data-id="${m.id}" aria-label="${i+1}. ${esc(m.title)}${d?', done':here?', next':''}">`+(d?`<b>${t}</b><i>${pic(m)}</i>`:`<span class="n">${bn?'🦚':i+1}</span><small>${t}${st?'<br>(story)':bn?'<br>(bonus)':sk?'<br>(maybe later)':''}</small>`)+`</button>`;}).join('')+`</div>`;
   h+=btn('My photos','ghost','album');
-  if(all&&n>=3)h+=btn(S.quizDone?'Quiz your grown-up again':'Bonus: quiz your grown-up!','ghost','quizintro');
-  if(all&&at)h+=btn('Carry on: '+nameOf(at),'ghost','carry');
-  const a=all?btn('My certificate','','cert'):btn(fresh?'Start the hunt!':'Carry on: '+nameOf(at),'','carry');
+  if((all||D.site.certAt&&n>=CA())&&n>=3)h+=btn(S.quizDone?'Quiz your grown-up again':'Bonus: quiz your grown-up!','ghost','quizintro');
+  if(D.site.certAt&&n>=CA()&&!all)h+=btn('My certificate','ghost','cert');
+  if(all&&at)h+=btn(ANY()?'Carry on exploring':'Carry on: '+nameOf(at),'ghost','carry');
+  const a=all?btn('My certificate','','cert'):btn(fresh?'Start the hunt!':ANY()?'Carry on exploring':'Carry on: '+nameOf(at),'','carry');
   return {h,a};
 }
 function drawPath(){
@@ -2212,10 +2414,10 @@ function vChoose(){
     return `<button class="site${id===D.site.id&&!S.introFull?' cur':''}" data-act="site" data-id="${id}">${picH}<span class="st"><b>${esc(title)}</b><small>${esc(sub)}</small><em>${got?`${got} of ${n} stamps`:`${n} stamps to find`}${s.site.draft?' · first draft':''}</em></span></button>`;};
   const h=`<div class="thead"><small>For the grown-up</small><h2>Where are you today?</h2></div>`+`<div class="sites">`+
     card('alcazar','Real Alcázar','The royal palace and its gardens',PHOTOS.hero?`<img src="${esc(PHOTOS.hero.src)}" alt="">`:`<span class="tiles" aria-hidden="true">🦁🦚⛲</span>`)+
-    card('city','Seville city centre','Cathedral, Giralda tower, churros and more',`<span class="tiles" aria-hidden="true">🔔🐊🍊</span>`)+`</div>`;
+    card('city','Seville city centre','With Lagarto the crocodile: Cathedral, Giralda, Santa Cruz, churros and more',PHOTOS['city-giralda']?`<img src="${esc(PHOTOS['city-giralda'].src)}" alt="">`:`<span class="tiles" aria-hidden="true">🔔🐊🍊</span>`)+`</div>`;
   return {h,a:''};
 }
-const VIEWS={choose:vChoose,setup:vSetup,intro:vIntro,hand:vHand,wake:vWake,knock:vKnock,walk:vWalk,stop:vStop,quizintro:vQuizIntro,quiz:vQuiz,cert:vCert,album:vAlbum,map:vMap};
+const VIEWS={pick:vPick,choose:vChoose,setup:vSetup,intro:vIntro,hand:vHand,wake:vWake,knock:vKnock,walk:vWalk,stop:vStop,quizintro:vQuizIntro,quiz:vQuiz,cert:vCert,album:vAlbum,map:vMap};
 let lastScreen='';
 function render(speak){
   // moving to another screen (or another step of a stop) always stops Pepe mid-sentence
@@ -2230,7 +2432,7 @@ function render(speak){
   const v=(VIEWS[S.view]||vMap)();
   {const sh=document.querySelector('.shell'),bg=document.getElementById('bgph');sh.classList.toggle('full',!!S.bg);bg.hidden=!S.bg;
    if(S.bg){const im=bg.querySelector('img');if(im.getAttribute('src')!==S.bg.src)im.setAttribute('src',S.bg.src);}}
-  document.querySelector('.shell').classList.toggle('night',S.view==='hand'||S.view==='knock');document.querySelector('.shell').classList.toggle('adult',S.view==='setup'||S.view==='walk'||S.view==='choose');
+  document.querySelector('.shell').classList.toggle('night',S.view==='hand'||S.view==='knock');document.querySelector('.shell').classList.toggle('adult',S.view==='setup'||S.view==='walk'||S.view==='choose'||S.view==='pick');
   main.innerHTML=v.h;actEl.innerHTML=v.a;actEl.hidden=!v.a;
   S.justDone=false;S.greet=false;
   pathObs.disconnect();const b=document.querySelector('.board');if(b){pathObs.observe(b);drawPath();}
@@ -2239,11 +2441,16 @@ function render(speak){
   if(S.said)prepDur(seqParts(S.said));drawPlayer();
 }
 function award(pts){if(!S.done[S.cur]){S.done[S.cur]=1;S.stars+=pts;save();}ding(true);}
-function walkTo(id,extra={}){const at=id?TR.find(x=>x.id===id):nextStop(S.at||visible()[0].id);if(!at)return go({view:'cert'});S.at=at.id;save();go({view:'walk',cur:at.id,...extra});}
+function walkTo(id,extra={}){const at=id?TR.find(x=>x.id===id):nextStop(S.at||visible()[0].id);if(!at)return go({view:'cert'});
+  if(ANY()&&!id&&extra.view!=='hand')return go({view:'pick',...extra});
+  S.at=at.id;save();go({view:'walk',cur:at.id,...extra});}
 function finishStop(m){
   if(m.type==='story'&&!S.seen[m.id]){S.seen[m.id]=1;S.stars++;}
   if(S.at===m.id||!S.at)S.at=after(m.id);if(S.skip)delete S.skip[m.id];save();
   if(routeOver()&&m.type!=='story')return go({view:'cert'});
+  if(D.site.certAt&&m.type!=='story'){const n=nDone();S.cseen=S.cseen||{};
+    if(n>=GA()&&!S.cseen.g){S.cseen.g=1;S.cseen.c=1;save();return go({view:'cert'});}
+    if(n>=CA()&&!S.cseen.c){S.cseen.c=1;save();return go({view:'cert'});}}
   walkTo(null,{justDone:true,view:'hand'});
 }
 function startQuiz(){
@@ -2272,26 +2479,27 @@ document.addEventListener('click',e=>{
     case 'grownups':return openGrown();
     case 'ttstest':return testSpeech();
     case 'map':return go({view:'map'});
-    case 'carry':return walkTo(null);
+    case 'carry':if(ANY()&&!freshSite()&&!routeOver()){const s=nextStop(S.at||visible()[0].id);return go({view:'hand',cur:s?s.id:null});}return walkTo(null);
     case 'next':return go({view:'intro',page:S.page+1});
-    case 'named':{const v=document.getElementById('nm');S.name=(v?v.value:'').trim().slice(0,20);S.met=true;save();return go({view:'intro',page:S.page+1,greet:true});}
-    case 'start':{S.met=true;save();const ex={introFull:false,introHow:false,introSite:false};
+    case 'named':{const v=document.getElementById('nm');S.name=(v?v.value:'').trim().slice(0,20);markMet();save();return go({view:'intro',page:S.page+1,greet:true});}
+    case 'start':{markMet();save();const ex={introFull:false,introHow:false,introSite:false};
       // a fresh adventure: the child is already at the first stop, so it opens on its landing screen
-      if(!nDone()&&!Object.keys(S.seen).length){const at=visible()[0];S.at=at.id;save();return go({view:'wake',cur:at.id,...ex});}
+      if(freshSite()){const at=firstStop();S.at=at.id;save();return go({view:'wake',cur:at.id,...ex});}
       return walkTo(null,ex);}
-    case 'handover1':return go(S.met&&!S.introFull?{view:'intro',page:0,introFull:false,introHow:false,introSite:true}:{view:'intro',page:0,introFull:true,introHow:false,introSite:false});
+    case 'handover1':return go(metGuide()&&!S.introFull?{view:'intro',page:0,introFull:false,introHow:false,introSite:true}:{view:'intro',page:0,introFull:true,introHow:false,introSite:false});
+    case 'spage':return go({view:'setup',page:+b.dataset.p});
     case 'choose':closeSheet();return go({view:'choose'});
     case 'site':{const id=b.dataset.id,same=id===D.site.id;
       if(!same){stopVoice();loadSite(id);}
       const fresh=!nDone()&&!Object.keys(S.seen).length;
-      return go(fresh?{view:'setup'}:{view:'map'});}
-    case 'walked':if(!S.walks[m.id]){S.walks[m.id]=1;S.stars++;save();S.gain=1;}ding(true);return render(true);
+      return go(fresh?{view:'setup',page:0}:{view:'map'});}
+    case 'walked':{const wid=D.walks?S.wnow:m.id;if(wid&&!S.walks[wid]){S.walks[wid]=1;S.stars++;save();S.gain=1;}ding(true);return render(true);}
     case 'welcome':return go({view:'intro',page:0,introFull:false,introHow:false,introSite:false});
     case 'howto':return go({view:'intro',page:0,introFull:false,introHow:true,introSite:false});
     case 'meetagain':closeSheet();return go({view:'intro',page:0,introFull:true,introHow:false,introSite:false});
     case 'fresh':if(!S.freshAsk){S.freshAsk=true;return openGrown();}
       // this place only; his name is kept and shown ready on the name screen
-      Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',skip:{},ended:false,quizDone:false,qScore:0,qN:0,qList:[],qAns:{},freshAsk:false,reset:false});clearPhotos(M.map(x=>x.id));save();stopVoice();closeSheet();
+      Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',skip:{},ended:false,wnow:'',cseen:{},quizDone:false,qScore:0,qN:0,qList:[],qAns:{},freshAsk:false,reset:false});clearPhotos(M.map(x=>x.id));save();stopVoice();closeSheet();
       // back to the grown-up's setup screen; the welcome (and Pepe's voice) starts when the phone is handed over
       stack.length=0;Object.assign(S,TRANSIENT(),{view:'setup',page:0,introFull:true,introHow:false,introSite:false,cur:null,step:0});return render(false);
     case 'where':return openSheet(S.view==='walk'?'How to get there':'Where is it?',(S.view==='walk'&&m.dir?m.dir+'\n':'')+m.es+'. '+m.where);
@@ -2303,7 +2511,11 @@ document.addEventListener('click',e=>{
     case 'arrive':S.at=m.id;save();return go({view:'knock',cur:m.id});
     case 'wakeup':ding(true);return go({view:'wake',cur:m.id});
     case 'start-stop':return go({view:'stop',cur:m.id,step:0});
-    case 'way':return go({view:'walk',cur:S.cur});
+    case 'way':return ANY()?go({view:'pick'}):go({view:'walk',cur:S.cur});
+    case 'pickfirst':return go({view:'pick',first:1});
+    case 'pickgo':{const j=TR.find(x=>x.id===b.dataset.id);if(!j)return;S.at=j.id;if(S.skip)delete S.skip[j.id];save();
+      if(S.first)return back();
+      return go({view:'walk',cur:j.id});}
     case 'open':S.at=b.dataset.id;save();return go({view:'walk',cur:b.dataset.id});
     case 'tab':S.tab=b.dataset.k;return render(true);
     case 'spotted':if(!S.spot[m.id]){S.spot[m.id]=1;S.stars++;save();S.gain=1;}ding(true);return render(true);
@@ -2330,12 +2542,12 @@ document.addEventListener('click',e=>{
     case 'savecollage':return saveCollage();
     case 'stops':S.stops=!S.stops;save();return render(false);
     case 'extras':S.extras=!S.extras;save();return render(false);
-    case 'reset':if(S.reset){Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',skip:{},ended:false,quizDone:false,qScore:0,qN:0,reset:false});clearPhotos(M.map(x=>x.id));save();return render(false);}S.reset=true;return render(false);
+    case 'reset':if(S.reset){Object.assign(S,{stars:0,done:{},seen:{},snap:{},asked:{},spot:{},walks:{},at:'',skip:{},ended:false,wnow:'',cseen:{},quizDone:false,qScore:0,qN:0,reset:false});clearPhotos(M.map(x=>x.id));save();return render(false);}S.reset=true;return render(false);
   }
 });
 async function savePhoto(id,file){const blob=await shrink(file);putPhoto(id,blob);
   if(!S.snap[id]){S.snap[id]=1;S.stars++;save();}ding(true);render(false);
-  S.said=[{id:'shared-photo',t:D.shared['shared-photo']}];play('shared-photo',D.shared['shared-photo']);}
+  S.said=[shT('shared-photo')];play(sid('shared-photo'),D.shared['shared-photo']);}
 document.addEventListener('change',e=>{
   const inp=e.target;if(!inp.matches('input[data-photo]')||!inp.files||!inp.files[0])return;
   savePhoto(inp.dataset.photo,inp.files[0]);inp.value='';
