@@ -1483,12 +1483,18 @@ const locOn=()=>LOCST==='ok'&&LOC&&Date.now()-LOC.t<15*60000;
 const locNear=()=>{if(!locOn())return false;const L=(typeof M!=='undefined'?M:[]).filter(m=>m.ll);return L.some(m=>distM(m)<3000);};
 function locGet(then){if(!navigator.geolocation){LOCST='no';return then&&then();}
   try{navigator.geolocation.getCurrentPosition(p=>{LOC={lat:p.coords.latitude,lng:p.coords.longitude,t:Date.now()};LOCST='ok';try{localStorage.setItem('pepe-loc','ok');}catch(e){}then&&then();},
-    ()=>{LOCST='no';try{localStorage.setItem('pepe-loc','no');}catch(e){}then&&then();},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});}catch(e){LOCST='no';then&&then();}}
+    e=>{if(e&&e.code===1){LOCST='no';try{localStorage.setItem('pepe-loc','no');}catch(x){}}else{locFresh.fail=Date.now();if(LOCST!=='ok')LOCST='';}then&&then();},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});}catch(e){LOCST='no';then&&then();}}
 const nearFirst=()=>{if(D.site.anyOrder&&freshSite()&&!PICKED&&locNear()){const n=nearest(visible().filter(x=>!passed(x)));if(n&&S.at!==n.id){S.at=n.id;save();}}};
 function locAsk(){LOCST='asking';render(false);locGet(()=>{if(!PICKED&&D.site.anyOrder&&freshSite()&&locNear()){const n=nearest(visible().filter(x=>!passed(x)));if(n){S.at=n.id;save();}}const y=main.scrollTop;render(false);main.scrollTop=y;});}
 // on the grown-up screens: refresh the position now and then, if location was allowed
-function locFresh(){if(LOCST==='ok'&&D.site.anyOrder&&(!LOC||Date.now()-LOC.t>45000)&&!locFresh.busy){locFresh.busy=1;
-  locGet(()=>{locFresh.busy=0;if(S.view==='setup'){nearFirst();const y=main.scrollTop;render(false);main.scrollTop=y;}if(S.view==='pick'){const y=main.scrollTop;render(false);main.scrollTop=y;}});}}
+function locFresh(){if(LOCST==='ok'&&D.site.anyOrder&&(!LOC||Date.now()-LOC.t>45000)&&!locFresh.busy&&!(locFresh.fail&&Date.now()-locFresh.fail<60000)){locFresh.busy=1;
+  locGet(()=>{locFresh.busy=0;if(S.view==='setup')nearFirst();if(['setup','pick','walk'].includes(S.view)){const y=main.scrollTop;render(false);main.scrollTop=y;}});}}
+// ask the phone whether location is allowed: if it is, use it without the button; follows changes made in the phone's settings
+try{if(navigator.permissions&&GEO_OK)navigator.permissions.query({name:'geolocation'}).then(p=>{const f=()=>{
+  if(p.state==='granted'){if(LOCST!=='ok'){LOCST='ok';try{localStorage.setItem('pepe-loc','ok');}catch(e){}}locFresh.fail=0;locFresh();}
+  else if(p.state==='denied'){LOCST='no';try{localStorage.setItem('pepe-loc','no');}catch(e){}}
+  else if(LOCST==='no'||LOCST==='ok'){LOCST='';try{localStorage.removeItem('pepe-loc');}catch(e){}}
+  if(['setup','pick','walk'].includes(S.view)){const y=main.scrollTop;render(false);main.scrollTop=y;}};f();p.onchange=f;}).catch(()=>{});}catch(e){}
 const distM=m=>{if(!LOC||!m.ll)return null;const R=6371000,r=Math.PI/180,a=(m.ll[0]-LOC.lat)*r,b=(m.ll[1]-LOC.lng)*r*Math.cos(LOC.lat*r);return R*Math.sqrt(a*a+b*b);};
 const walkMin=m=>{const d=locNear()?distM(m):null;return d==null?null:Math.max(1,Math.round(d*1.3/75));};
 const minTxt=m=>{const w=walkMin(m);return w==null?'':w>40?`about ${w} min walk, or a taxi`:`about ${w} min walk`;};
@@ -2200,7 +2206,7 @@ function vAlbum(){
   return {h,a:btn('Make my collage','','collage')};
 }
 // Any-order trail: the grown-up picks the next stop. Grouped by area, the suggestion first; done stops are left out.
-const locBtn=lbl=>!GEO_OK||locOn()?'':`<button class="btn ghost locbtn" data-act="locask">📍 ${LOCST==='asking'?'Finding where you are…':esc(lbl)}</button>`+(LOCHELP&&LOCST==='no'?`<div class="gnote"><p><b>Location is blocked for this app.</b> In Chrome: tap the icon to the left of the address, then Permissions → Location → Allow. Then come back and tap the button again. (Safari: Settings → Safari → Location → Allow.)</p></div>`:'');
+const locBtn=lbl=>!GEO_OK||locOn()?'':`<button class="btn ghost locbtn" data-act="locask">📍 ${LOCST==='asking'||locFresh.busy?'Finding where you are…':esc(lbl)}</button>`+(LOCHELP&&LOCST==='no'?`<div class="gnote"><p><b>Location is blocked for this app.</b> In Chrome: tap the icon to the left of the address, then Permissions → Location → Allow. Then come back and tap the button again. (Safari: Settings → Safari → Location → Allow.)</p></div>`:'');
 function vPick(){
   locFresh();
   const sug=sugStop(),left=visible().filter(x=>!isDone(x)),first=!!S.first;
