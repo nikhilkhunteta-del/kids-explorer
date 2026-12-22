@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mishmish's Marrakesh</title>
+<meta name="claude:search" content="A children's exploring trail around Marrakesh for ages 5 to 8, with Mishmish the ginger cat. Eight stops, each with a story, something to spot, a challenge and a photo, plus stamps and a certificate. Grown-ups get directions, distances and a check that they have reached the right place.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a8452c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:B2;font-weight:500;src:url(fonts/baloo-2-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:B2;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:B2;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#33201a;--cream:#fdf3e1;--sand:#f0dcb8;--terra:#a8452c;--terra2:#c96a4a;--teal:#137c7b;--teal2:#0d5c5e;--saff:#f3b02c;--saffd:#b97a10;--ok:#1f7a4d;--mid:#8a5a00;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{overflow-x:clip}body{margin:0;background:var(--sand);color:var(--ink);font:500 18px/1.35 B2,system-ui,sans-serif;overflow-x:clip}
+button,a{font:inherit;color:inherit}label.b{color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:4px solid #2b7de0;outline-offset:2px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--cream);position:relative}
+#app.g{background:var(--terra);color:#fff}#app.n{background:#1b2346;color:#fff}
+.zel{height:12px;flex:none;background:conic-gradient(from 45deg at 50% 50%,var(--teal) 25%,#fff 0 50%,var(--saff) 0 75%,#fff 0) 0 0/24px 24px}
+.top{display:flex;align-items:center;gap:8px;padding:8px 14px}.sp{flex:1}
+.pill{white-space:nowrap;background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:4px;border:2px solid var(--sand)}
+.g .pill{border-color:transparent}
+.main{flex:1;padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
+.act{position:sticky;bottom:0;z-index:3;padding:14px 14px max(14px,env(safe-area-inset-bottom));display:grid;gap:6px;background:linear-gradient(transparent,var(--cream) 22%)}
+.g .act{background:linear-gradient(transparent,var(--terra) 22%)}.n .act{background:none}
+.big{display:grid;place-content:center;text-align:center;background:var(--saff);color:var(--ink);font-weight:800;font-size:22px;line-height:1.12;border-radius:20px;min-height:64px;padding:8px 16px;width:100%;box-shadow:0 5px 0 var(--saffd);text-decoration:none}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--saffd)}.big:disabled{opacity:.45}
+.big.w{background:#fff;box-shadow:inset 0 0 0 3px var(--saff);font-size:19px;min-height:54px}
+.lnk{color:var(--teal2);text-decoration:underline;font-weight:700;font-size:17px;min-height:44px}.g .lnk{color:#ffe6b0}.g .card:not(.d) .lnk{color:var(--teal2)}
+.two{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+h1{font-size:30px;line-height:1.05;margin:4px 0 0;font-weight:800;text-wrap:balance}h2{font-size:21px;margin:0 0 4px;line-height:1.15;font-weight:800}p{margin:0 0 6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 14px 8px}
+.steps span{font-weight:700;font-size:14px;text-align:center;border-radius:99px;background:var(--sand);padding:3px 2px;color:#6b5140;white-space:nowrap}
+.steps .on{background:var(--teal);color:#fff}.steps .ok{background:#cfe8dc;color:#14513a}
+/* photo card */
+.pc{position:relative;border-radius:22px;overflow:hidden;background:#cbb08a;margin:0}
+.pc img{display:block;width:100%;height:min(82vw,38vh);object-fit:cover}
+.pc.full img{height:auto;max-height:44vh;object-fit:contain;background:#2a1a14}
+.pc figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 10px;color:#fff;background:linear-gradient(transparent,#1b0e08d9);font-weight:800;font-size:23px;line-height:1.05}
+.pc figcaption small{display:block;font-weight:500;font-size:15px;opacity:.95}
+.pc.low img{height:25vh}.pc .stamp{position:absolute;right:10px;bottom:10px;width:142px;font-size:15px;padding:10px;border-width:6px}.pc .stamp i{font-size:34px}
+.pc .tag{position:absolute;top:10px;right:10px;background:var(--saff);color:var(--ink);border-radius:12px;padding:4px 12px;font-weight:800;transform:rotate(5deg)}
+.ring{position:absolute;border:5px solid var(--saff);border-radius:50%;box-shadow:0 0 0 3px #0006,inset 0 0 0 2px #0005}
+/* Mishmish and her words */
+.talkrow.st{align-items:start}.talkrow.st .say{font-size:18px}.talkrow.st .say::before{bottom:auto;top:44px}
+.talkrow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px;align-items:end}
+.cat{display:block;width:100%}.cat img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;object-position:bottom}
+.catbig{margin:0 auto;width:min(66vw,280px)}.catbig img{max-height:36vh}
+.talk .cat img{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
+.say{position:relative;background:#fff;border:2px solid var(--sand);border-radius:22px;padding:12px 16px 6px;font-size:19px;font-weight:700;line-height:1.27}
+.talkrow .say::before{content:'';position:absolute;left:-9px;bottom:34px;width:16px;height:16px;background:#fff;border-left:2px solid var(--sand);border-bottom:2px solid var(--sand);transform:rotate(45deg)}
+.hear{display:inline-flex;align-items:center;gap:6px;color:var(--teal2);font-weight:800;font-size:16px;min-height:44px}
+/* choices */
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o{background:#fff;border:3px solid var(--sand);border-radius:20px;padding:8px 6px;font-weight:800;font-size:17px;line-height:1.1;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.o i{font-style:normal;font-size:34px;line-height:1.05}.o.on{border-color:var(--teal);background:#d6efe9}
+canvas.dr{width:min(100%,calc(100dvh - 405px));min-width:260px;margin:0 auto;aspect-ratio:1;background:#fff;border-radius:22px;touch-action:none;display:block;border:4px solid var(--teal)}
+.cd{font-size:120px;line-height:1;font-weight:800;text-align:center;color:var(--teal)}
+.stamp{width:min(44vw,176px);aspect-ratio:1;margin:0 auto;border-radius:50%;border:7px double var(--terra);color:var(--terra);display:grid;place-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.05;transform:rotate(-9deg);background:#fff;padding:14px;animation:th .5s cubic-bezier(.2,1.6,.4,1)}
+.stamp i{font-style:normal;font-size:44px;line-height:1.1}@keyframes th{from{transform:rotate(12deg) scale(1.5);opacity:0}}
+/* grown-up cards */
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;font-size:17px}.card.d{background:#8a3520;color:#fff}
+.card ul{margin:4px 0;padding-left:20px}.card li{margin-bottom:4px}details summary{font-weight:800;min-height:40px;cursor:pointer;display:flex;align-items:center}details summary::before{content:'▸';margin-right:8px}details[open] summary::before{content:'▾'}
+.ask{background:#ffe9b8;color:var(--ink);border-radius:18px;padding:12px 16px;font-size:19px;font-weight:700}
+.gps{border-radius:18px;padding:12px 14px;background:#fff;color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;border:4px solid #fff}
+.gps.ok{border-color:#3fbf83;background:#e9f9f0}.gps.mid{border-color:#f0b13a;background:#fff7e2}.gps.bad{border-color:#e4776e;background:#fff0ee}
+.gps b{font-size:22px;line-height:1.1;display:block}.gps small{font-size:15px;display:block;margin-top:2px}.gps .ar{width:58px;height:58px;display:grid;place-content:center;font-size:34px;border-radius:50%;background:#f4e4c9}
+.gps .ar svg{width:38px;height:38px;transition:transform .25s}.gps .full{grid-column:1/-1}
+.mapb{display:grid;place-content:center;text-align:center;min-height:50px;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;text-decoration:none;padding:4px 12px}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#8a3520;border-radius:16px;padding:8px 12px;min-height:64px;font-size:18px;font-weight:700;line-height:1.1}
+.row img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}.row small{display:block;font-weight:500;font-size:15px;opacity:.95;margin-top:3px}.row .km{margin-left:auto;font-size:15px;white-space:nowrap}.row.done{opacity:.72}
+.tk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--ink);border-radius:16px;border:3px solid #fff;padding:8px 12px;font-weight:700;min-height:56px;line-height:1.15}.tk i{font-style:normal;width:30px;height:30px;border-radius:9px;border:3px solid var(--teal);display:grid;place-content:center;flex:none;font-size:18px}.tk.on{border-color:#3fbf83}.tk.on i{background:var(--teal);color:#fff}
+input[type=text]{font:inherit;font-size:22px;width:100%;padding:8px 14px;border:3px solid var(--sand);border-radius:14px;background:#fff;color:var(--ink);min-height:54px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{border:3px solid #ffffff66;border-radius:16px;padding:6px;font-weight:700;font-size:17px;min-height:54px}
+.dots{display:flex;gap:4px;padding:0 4px}.dots i{width:20px;height:20px;background:var(--sand);clip-path:polygon(50% 0,63% 20%,85% 15%,80% 37%,100% 50%,80% 63%,85% 85%,63% 80%,50% 100%,37% 80%,15% 85%,20% 63%,0 50%,20% 37%,15% 15%,37% 20%)}.dots i.on{background:var(--terra2)}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.conf i{position:absolute;top:-20px;width:12px;height:18px;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#cert{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px #0003}
+.cr{font-size:14px;opacity:.95}.cr a{color:inherit}.note{font-size:16px;font-weight:700;background:#ffe9b8;border-radius:14px;padding:8px 14px}
+@media (max-height:700px){.say{font-size:17px}.talkrow.st .say{font-size:16.5px}.pc.low img{height:16vh}.pc img{height:min(82vw,33vh)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="main"><h1>Mishmish's Marrakesh</h1><p>Loading…</p></div></div>
+<script src="content.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
