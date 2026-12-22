@@ -10,7 +10,7 @@ STOPS.forEach(s=>{LINES[s.id+'-story']=s.story;LINES[s.id+'-spot']=s.spot.say;LI
 const CREDITS=[['Koutoubia','Misa.stefanovic.07','CC BY-SA 4.0'],['Koutoubia, the top','JasmineartGallery','CC BY-SA 4.0'],['Giralda','Benjamin Smith','CC BY-SA 4.0'],['Jemaa el-Fna','Jakub Hałun','CC BY 4.0'],['Juice cart, El Badi Palace','Draceane','CC BY-SA 4.0'],['Tea on a tray','Munfarid1','CC BY-SA 4.0'],['Glass of mint tea','Adam Harangozó','CC BY-SA 4.0'],['Bahia Palace garden','Dahbi fatima zahrae','CC BY-SA 4.0'],['Bahia Palace ceilings','Vassia Atanassova (Spiritia)','CC BY-SA 4.0'],['Storks on the nest','Jakub Hałun','CC BY 4.0'],['Storks on the wall','Elgaard','CC BY-SA 4.0'],['Dyers\' souk','Laurenz','CC BY-SA 2.5'],['Red wool','Urbain J. Kinet','no known restrictions'],['Ben Youssef courtyard','Ymblanter','CC BY-SA 4.0'],['Ben Youssef tiles','Elena Tatiana Chis','CC BY-SA 4.0'],['Majorelle blue house','FriedrichFrisch','CC BY-SA 4.0'],['Majorelle cactuses','Thibdx','CC BY 4.0'],['Majorelle pots','Luc Viatour','CC BY-SA 3.0']];
 /* ---------- saved state ---------- */
 const KEY='mishmish-marrakesh-v1';
-let S={name:'',voice:true,loc:null,done:{},skip:{},met:false,certseen:false,goldseen:false,v:'setup',cur:null,ph:0,ui:{},n:0,at:0};
+let S={name:'',voice:true,loc:null,done:{},skip:{},met:false,certseen:false,goldseen:false,words:false,heard:{},v:'setup',cur:null,ph:0,ui:{},n:0,at:0};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j);}catch(e){}
 const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const stop=()=>STOPS.find(s=>s.id===S.cur);
@@ -21,12 +21,14 @@ const isA=()=>/^ar+ma+n$/i.test(S.name.trim());
 const AU=new Audio();let QUEUE=[],LAST=[],TOK=0,VO=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));VO=v.find(x=>/en.GB/i.test(x.lang)&&/female|libby|sonia|hazel|kate|serena/i.test(x.name))||v.find(x=>/en.GB/i.test(x.lang))||v[0]||null;}catch(e){}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-function talking(on){app.classList.toggle('talk',on);const h=$('#hear');if(h)h.textContent=on?'⏸ Stop':'🔊 Hear it again';}
-function hush(){TOK++;QUEUE=[];try{AU.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}talking(false);}
+let PAUSED=false;
+const IC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'};
+function talking(on){app.classList.toggle('talk',on);const h=$('#hear');if(h){h.innerHTML=on?IC.pause:IC.play;h.setAttribute('aria-label',on?'Pause Mishmish':'Hear Mishmish');}}
+function hush(){TOK++;QUEUE=[];PAUSED=false;try{AU.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}talking(false);}
 // name-* lines are recorded for one name, so they only play for that name
 const nameLine=id=>id.startsWith('name-')&&!isA();
 function play(ids){hush();LAST=ids;const q=ids.filter(id=>LINES[id]&&!nameLine(id));if(!S.voice||!q.length)return;QUEUE=q;next(++TOK);}
-function next(t){if(t!==TOK)return;const id=QUEUE.shift();if(!id)return talking(false);talking(true);
+function next(t){if(t!==TOK)return;const id=QUEUE.shift();if(!id){talking(false);return unlock();}talking(true);
   if(!AUDIO.has(id))return phone(id,t);
   let over=false;const end=()=>{if(over)return;over=true;setTimeout(()=>next(t),220);};
   AU.onended=end;AU.onerror=()=>{if(over)return;over=true;phone(id,t);};AU.src=`audio/${id}.mp3`;
@@ -81,7 +83,7 @@ function gpsBox(s,arrive){if(!s.ll)return '';
 function live(force){ // refresh only the GPS parts, so nothing jumps while someone is reading
   const g=$('#gps');if(g){const s=stop(),h=gpsBox(s,S.v==='check');if(force||g.dataset.h!==h){g.dataset.h=h;g.innerHTML=h;}turn();if(S.v==='check')checkBtn();}
   if(S.v==='map'){document.querySelectorAll('[data-km]').forEach(el=>{const s=STOPS.find(x=>x.id===el.dataset.km);el.textContent=s.ll&&near()?(el.tagName==='B'?'· ':'')+mtxt(dist(POS.ll,s.ll)):'';});
-    const n=suggest();const q=$('#sug');if(n&&q&&(q.dataset.id!==n.id||q.dataset.near!==(near()?'1':'0'))&&scrollY<200)render();}
+    const n=suggest();const q=$('#sug');if(n&&q&&(q.dataset.id!==n.id||q.dataset.near!==(near()?'1':'0'))&&$('.main').scrollTop<200)render();}
   const w=$('#where');if(w)w.innerHTML=whereTxt();}
 const near=()=>fresh()&&STOPS.some(s=>s.ll&&dist(POS.ll,s.ll)<15000);
 function whereTxt(){if(GERR==='denied')return '❌ Location is blocked for this page. Tap the icon left of the web address → Permissions → Location → Allow, then try again.';if(GERR==='none')return PREVIEW?'GPS is blocked in this preview inside Claude. It works on the real web page.':'❌ This browser can\'t share a location.';if(!S.loc)return 'Not switched on yet.';if(!fresh())return '📡 Finding where you are…';
@@ -102,21 +104,61 @@ async function keep(id,file){const im=new Image(),u=URL.createObjectURL(file);aw
   if(im.width){const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))||file;}await put(id,b);}
 /* ---------- building blocks ---------- */
 let AUTO=[];
-function draw(cls,top,main,act){hush();app.className=cls;app.innerHTML=`<div class="zel"></div>${top}<div class="main">${main}</div>${act?`<div class="act">${act}</div>`:''}`;}
+const MORE='<button class="more" id="more" data-a="more" aria-label="Scroll down to see more" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+function draw(cls,top,main,act){hush();app.className=cls;app.innerHTML=`<div class="zel"></div>${top}<div class="mid"><div class="main">${main}</div>${MORE}</div>${act?`<div class="act">${act}</div>`:''}`;
+  $('.main').addEventListener('scroll',more,{passive:true});more();setTimeout(more,80);}
+// the bouncing arrow: there is more to see further down
+function more(){const m=$('.main'),b=$('#more');if(m&&b)b.hidden=m.scrollHeight-m.clientHeight-m.scrollTop<=24;}
+addEventListener('resize',more);document.addEventListener('load',()=>setTimeout(more,30),true);document.addEventListener('toggle',()=>setTimeout(more,30),true);
+const words=(full,box)=>S.words||!S.voice||!box?full:box;
 const big=(t,a,x='')=>`<button class="big" data-a="${a}" ${x}>${t}</button>`;
 const lnk=(t,a,x='')=>`<button class="lnk" data-a="${a}" ${x}>${t}</button>`;
 const cat=(p,c='')=>`<button class="cat ${c}" data-a="hear" aria-label="Hear Mishmish again"><img src="chars/${p}.webp" alt=""></button>`;
-const bubble=t=>`<div class="say">${esc(t)}<br><button class="hear" id="hear" data-a="hear">🔊 Hear it again</button></div>`;
+const bubble=t=>`<div class="say">${esc(t)} <button class="hear" id="hear" data-a="hear" aria-label="Hear Mishmish">${IC.play}</button></div>`;
 const says=(p,t,c='')=>`<div class="talkrow ${c}">${cat(p)}${bubble(t)}</div>`;
-const card=(p,s,o={})=>`<figure class="pc ${o.full?'full':''} ${o.low?'low':''}"><img src="photos/${p}.jpg" alt="${esc(o.cap||s.name)}" style="object-position:${o.fx||(p===s.photo?s.fx:'50% 40%')}">${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.stamp?stampH(s):''}${o.plain?'':`<figcaption>${esc(o.cap||s.name)}${o.cap?'':`<small>${loc(s)}</small>`}</figcaption>`}</figure>`;
+const ZOOM='<i class="zi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>';
+const zoomB=(src,cap)=>`<button class="zm" data-a="zoom" data-src="${esc(src)}" data-cap="${esc(cap||'')}" aria-label="See the whole photo">${ZOOM}</button>`;
+const card=(p,s,o={})=>`<figure class="pc"><img src="photos/${p}.jpg" alt="${esc(o.cap||s.name)}" style="object-position:${FX[p]||'50% 50%'}">${o.tag?`<span class="tag">${o.tag}</span>`:''}${o.stamp?stampH(s):''}${o.plain?'':`<figcaption>${esc(o.cap||s.name)}${o.cap?'':`<small>${loc(s)}</small>`}</figcaption>`}${zoomB(`photos/${p}.jpg`,o.cap||s.name)}</figure>`;
 const stampH=s=>`<div class="stamp"><i>${s.icon}</i>${esc(s.stamp)}</div>`;
-const childTop=back=>`<div class="top">${back?'<button class="pill" data-a="back" aria-label="Back">‹</button>':''}<div class="dots" role="img" aria-label="${nDone()} stamps">${[...Array(GOLD)].map((_,i)=>`<i class="${i<nDone()?'on':''}"></i>`).join('')}</div><span class="sp"></span><button class="pill" data-a="map">Grown-up</button></div>`;
+const childTop=back=>`<div class="top">${back?'<button class="pill" data-a="back" aria-label="Back">‹</button>':''}<div class="dots" role="img" aria-label="${nDone()} stamps">${[...Array(GOLD)].map((_,i)=>`<i class="${i<nDone()?'on':''}"></i>`).join('')}</div><span class="sp"></span><button class="pill" data-a="sheet">Grown-up</button></div>`;
 const strip=i=>`<div class="steps">${['Story','Spot it','Challenge','Photo'].map((t,k)=>`<span class="${k===i?'on':k<i?'ok':''}">${k<i?'✓ ':''}${t}</span>`).join('')}</div>`;
 /* the parts of a stop, in order */
 const parts=s=>['story','spot','spotted',...s.steps.map((_,i)=>'c'+i),'win','photo'];
 const VIEWS={setup:vSetup,meet:vMeet,map:vMap,walk:vWalk,check:vCheck,asleep:vAsleep,stop:vStop,cert:vCert,rest:vRest,album:vAlbum};
-function render(){(VIEWS[S.v]||vMap)();const gp=['map','walk','check','setup'].includes(S.v);if(gp&&S.loc){startCompass(false);gpsOn();}else if(!gp)gpsOff();turn();}
-function go(v,x){document.querySelectorAll('.conf').forEach(e=>e.remove());Object.assign(S,{v},x||{});save();AUTO=[];render();scrollTo(0,0);if(AUTO.length)play(AUTO);}
+function render(){clearTimeout(LOCKT);LOCK=null;shut();(VIEWS[S.v]||vMap)();lock();const gp=['map','walk','check','setup'].includes(S.v);if(gp&&S.loc){startCompass(false);gpsOn();}else if(!gp)gpsOff();turn();}
+function go(v,x){document.querySelectorAll('.conf').forEach(e=>e.remove());Object.assign(S,{v},x||{});save();AUTO=[];render();if(AUTO.length)play(AUTO);}
+// the same screen again, in the same place, after a setting changed
+function again(){const y=$('.main')?$('.main').scrollTop:0;AUTO=[];render();LAST=AUTO;const m=$('.main');if(m)m.scrollTop=y;}
+/* ---------- listen first: story, spotted and stamp fact, the first time only ---------- */
+let LOCK=null,LOCKT=null;
+function lockKey(){if(!S.voice||S.v!=='stop'||!stop())return null;const p=parts(stop())[S.ph],k={story:'story',spotted:'spotted',win:'fact'}[p];return k&&!(S.heard||{})[S.cur+':'+k]?S.cur+':'+k:null;}
+function lock(){LOCK=lockKey();if(!LOCK)return;const b=$('.act .big');if(!b){LOCK=null;return;}b.dataset.orig=b.innerHTML;b.textContent='🎧 Listen to Mishmish first…';b.disabled=true;b.classList.add('locked');
+  // never stuck: if the sound can't play, the button opens anyway after the time it would have taken
+  const k=LOCK,t=AUTO.filter(i=>LINES[i]&&!nameLine(i)).reduce((a,i)=>a+(AUDIO.get(i)||LINES[i].length/11),0);LOCKT=setTimeout(()=>{if(LOCK===k)unlock();},(t*1.6+8)*1000);}
+function unlock(){if(!LOCK)return;S.heard=S.heard||{};S.heard[LOCK]=1;LOCK=null;clearTimeout(LOCKT);save();const b=$('.act .big.locked');if(b){b.disabled=false;b.classList.remove('locked');b.innerHTML=b.dataset.orig;}}
+/* ---------- the grown-up's panel on the child's screens ---------- */
+function shut(){const e=$('#sheet');if(e)e.remove();}
+function sheet(){shut();const d=document.createElement('div');d.id='sheet';d.innerHTML=`<div class="in" role="dialog" aria-label="For the grown-up"><h2>For the grown-up</h2>
+  ${LOCK?`<button class="opt" data-a="unlock">🔓 Unlock Next (skip Mishmish's talking)</button>`:''}
+  <button class="opt" data-a="words" aria-pressed="${S.words}">${S.words?'☑':'☐'} Read along: show every word she says</button>
+  <button class="opt" data-a="voice" aria-pressed="${S.voice}">${S.voice?'☑':'☐'} Mishmish's voice and sounds</button>
+  <button class="opt" data-a="leave">🗺️ Leave this and go to the stops</button>${big('Carry on','shut')}</div>`;d.onclick=e=>{if(e.target===d)shut();};document.body.append(d);}
+/* ---------- the whole photo, full screen: pinch, drag or double tap; ✕ or the phone's back button closes it ---------- */
+let PIC=null;
+function openPic(src,cap){if(PIC)return;const d=document.createElement('div');d.id='pic';d.setAttribute('role','dialog');d.setAttribute('aria-label',cap||'Photo');d.innerHTML=`<img src="${esc(src)}" alt="${esc(cap)}" draggable="false"><p>${esc(cap)}</p><button class="x" data-a="unzoom" aria-label="Close the photo">✕</button>`;document.body.append(d);PIC=d;
+  try{history.pushState({pic:1},'');d.dataset.h=1;}catch(e){}
+  const im=d.firstChild,P=new Map();let k=1,x=0,y=0,g=null,tap=0,moved=0;
+  const set=()=>{const mx=Math.max(0,(im.clientWidth*k-d.clientWidth)/2),my=Math.max(0,(im.clientHeight*k-d.clientHeight)/2);x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));im.style.transform=`translate(${x}px,${y}px) scale(${k})`;};
+  const mid=()=>{const v=[...P.values()];return v.length>1?{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}:{x:v[0].x,y:v[0].y,d:0};};
+  const from=()=>{g=P.size?{...mid(),k,ox:x,oy:y}:null;};
+  // keep the point under the fingers in the same place while the size changes
+  const zoomTo=(n,cx,cy,o)=>{n=Math.max(1,Math.min(5,n));const wx=cx-d.clientWidth/2,wy=cy-d.clientHeight/2;x=wx-(o.x-d.clientWidth/2-o.ox)*n/o.k;y=wy-(o.y-d.clientHeight/2-o.oy)*n/o.k;k=n;set();};
+  d.onpointerdown=e=>{if(e.target.closest('.x'))return;try{d.setPointerCapture(e.pointerId);}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1)moved=0;else moved=99;from();};
+  d.onpointermove=e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mid();moved=Math.max(moved,Math.hypot(m.x-g.x,m.y-g.y));zoomTo(g.d&&m.d?g.k*m.d/g.d:g.k,m.x,m.y,g);};
+  d.onpointerup=d.onpointercancel=e=>{if(!P.delete(e.pointerId))return;if(!P.size&&moved<10){const t=Date.now();if(t-tap<320){tap=0;zoomTo(k>1?1:2.5,e.clientX,e.clientY,{x:e.clientX,y:e.clientY,ox:x,oy:y,k});}else tap=t;}from();};}
+function dropPic(){if(PIC){PIC.remove();PIC=null;}}
+function shutPic(){const h=PIC&&PIC.dataset.h;dropPic();if(h)try{history.back();}catch(e){}}
+addEventListener('popstate',dropPic);addEventListener('keydown',e=>{if(e.key==='Escape'){if(PIC)shutPic();else shut();}});
 /* ---------- grown-up screens ---------- */
 let OFF={ok:false,n:0,t:0,none:false};
 const offTxt=()=>OFF.none?'📶 <b>Keep some signal.</b> This browser can\'t save the page for use without internet.':OFF.ok?`✅ <b>Ready without signal.</b> The photos${AUDIO.size?' and voices':''} are saved on this phone.`:`📶 <b>Saving for no signal: ${OFF.t?Math.floor(100*OFF.n/OFF.t):0}%</b><br>Keep this open on Wi-Fi until it says Ready.`;
@@ -127,14 +169,15 @@ function vSetup(){draw('g',S.met?`<div class="top"><button class="pill" data-a="
   <div class="card d"><h2>How it works</h2><ul><li>8 stops, in any order. You carry the phone between them.</li><li>When you arrive, the page helps you check you're in the right place. Then ${esc(who())} gets the phone.</li><li>At each stop: a story, something to spot, a challenge and a photo.</li><li>Then you get one question to ask on the walk.</li></ul></div>
   <div class="card d"><h2>Before you go</h2><ul><li>Bring cash (dirhams): most tickets are paid at the door.</li><li>Majorelle Garden is online only: tickets.jardinmajorelle.com.</li><li>Street cats and other animals: look, don't touch. Rabies exists in Morocco.</li><li>Bikes ride fast through the narrow streets. Hold hands and keep to the side.</li></ul></div>
   <button class="lnk" style="text-align:left" data-a="voice">${S.voice?'☑':'☐'} Mishmish's voice and sounds</button>
+  <button class="lnk" style="text-align:left" data-a="words">${S.words?'☑':'☐'} Read along: show every word she says</button>
   ${S.met?lnk('Start again from the beginning','reset'):''}`,big(S.met?'Back to the stops':'Hand the phone over: meet Mishmish','begin'));}
 function vMap(){const n=suggest(),last=S.cur&&S.done[S.cur]?stop():null,A=Object.keys(AREAS);
   draw('g',`<div class="top"><span class="pill">🐾 ${nDone()} of ${GOLD} stamps</span><span class="sp"></span><button class="pill" data-a="setup">Settings</button></div>`,
   `${last?`<div class="ask">💬 On the way, ask ${esc(who())}:<br>“${esc(last.ask)}”<br><span style="font-weight:500;font-size:16px">Or: “Tell me the best thing you saw at ${esc(last.name)}.”</span></div>`:''}
   ${S.loc||GERR?'':lnk('📍 Use my location to find the nearest stop','gps')}
-  ${n?`<div class="card" id="sug" data-id="${n.id}" data-near="${near()?1:0}" style="padding:0;overflow:hidden"><img src="photos/${n.photo}.jpg" alt="" style="display:block;width:100%;height:170px;object-fit:cover;object-position:${n.fx}"><div style="padding:12px 16px 18px"><h2>${near()&&n.ll?'Nearest':'Next'}: ${esc(n.name)}</h2><p>${loc(n)} <b data-km="${n.id}"></b></p>${openNow(n)?'':'<p>🕔 It may be closed at this time of day.</p>'}${big('Go here','goto',`data-id="${n.id}"`)}</div></div>`:'<div class="card"><h2>Every stop is done. Bravo!</h2></div>'}
+  ${n?`<div class="card" id="sug" data-id="${n.id}" data-near="${near()?1:0}" style="padding:0;overflow:hidden"><img src="photos/${n.photo}.jpg" alt="" style="display:block;width:100%;height:170px;object-fit:cover;object-position:${FX[n.photo]}"><div style="padding:12px 16px 18px"><h2>${near()&&n.ll?'Nearest':'Next'}: ${esc(n.name)}</h2><p>${loc(n)} <b data-km="${n.id}"></b></p>${openNow(n)?'':'<p>🕔 It may be closed at this time of day.</p>'}${big('Go here','goto',`data-id="${n.id}"`)}</div></div>`:'<div class="card"><h2>Every stop is done. Bravo!</h2></div>'}
   <h2 style="margin-top:4px">All the stops</h2>
-  ${A.filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<p style="margin:2px 0 -4px"><b>${AREAS[a]}</b></p>`+STOPS.filter(s=>s.area===a).map(s=>`<button class="row ${S.done[s.id]?'done':''}" data-a="goto" data-id="${s.id}"><img src="photos/${s.photo}.jpg" alt="" style="object-position:${s.fx}"><span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':S.skip[s.id]?'Skipped for now':loc(s)}</small></span><span class="km" data-km="${s.id}"></span></button>`).join('')).join('')}
+  ${A.filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<p style="margin:2px 0 -4px"><b>${AREAS[a]}</b></p>`+STOPS.filter(s=>s.area===a).map(s=>`<button class="row ${S.done[s.id]?'done':''}" data-a="goto" data-id="${s.id}"><img src="photos/${s.photo}.jpg" alt="" style="object-position:${FX[s.photo]}"><span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':S.skip[s.id]?'Skipped for now':loc(s)}</small></span><span class="km" data-km="${s.id}"></span></button>`).join('')).join('')}
   <div class="seg" style="margin-top:6px"><button data-a="cert">🏅 Certificate</button><button data-a="album">📷 Photos</button></div>`,'');live();}
 const gmap=s=>s.ll?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=${s.id==='maj'?'driving':'walking'}">🧭 Directions in Google Maps</a>`:'';
 function vWalk(){const s=stop();draw('g',`<div class="top"><button class="pill" data-a="map">‹ Stops</button></div>`,
@@ -146,40 +189,39 @@ function vWalk(){const s=stop();draw('g',`<div class="top"><button class="pill" 
 /* are we in the right place? GPS for the building, the photo for the exact spot */
 function vCheck(){const s=stop();S.ui.t=S.ui.t||{};draw('g',`<div class="top"><button class="pill" data-a="walk">‹ Back</button></div>`,
   `<h1>Are you in the right place?</h1><div id="gps">${gpsBox(s,1)}</div>
-  <div><h2>${s.ll?'Does it look like this?':'You need:'}</h2>${card(s.photo,s,{full:1})}</div>
+  <div><h2>${s.ll?'Does it look like this?':'You need:'}</h2>${card(s.photo,s)}</div>
   ${s.see.map((t,i)=>`<button class="tk ${S.ui.t[i]?'on':''}" data-a="see" data-k="${i}" aria-pressed="${!!S.ui.t[i]}"><i>${S.ui.t[i]?'✓':''}</i>${esc(t)}</button>`).join('')}
   ${s.wrong?`<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div>`:''}`,`<button class="big" id="ck" data-a="here"></button>`);checkBtn();turn();}
 function checkBtn(){const b=$('#ck');if(!b)return;const s=stop(),all=s.see.every((_,i)=>S.ui.t&&S.ui.t[i]),v=verdict(s).k;b.textContent=all?`Yes! Give the phone to ${who()}`:v==='far'||v==='other'?`We're here anyway: give it to ${who()}`:`We're here! Give the phone to ${who()}`;}
 async function vAlbum(){draw('g',`<div class="top"><button class="pill" data-a="map">‹ Stops</button></div>`,`<h1>Photos</h1><p>These stay on this phone only.</p><div id="al" style="display:grid;gap:12px"></div><details class="cr"><summary>Who took the photos in this page</summary><p>All from Wikimedia Commons, some cropped or brightened. ${CREDITS.map(c=>`${esc(c[0])}: ${esc(c[1])}, ${c[2]}`).join('; ')}.</p></details>`,'');
-  let h='';for(const s of STOPS){for(const k of ['photo-','star-']){const u=await mine(k+s.id);if(u)h+=`<figure class="pc full" style="background:#fff"><img src="${u}" alt="" style="background:#fff"><figcaption>${s.icon} ${esc(s.name)}</figcaption></figure>`;}}
-  const el=$('#al');if(el)el.innerHTML=h||'<div class="card">No photos yet.</div>';}
+  let h='';for(const s of STOPS){for(const k of ['photo-','star-']){const u=await mine(k+s.id);if(u)h+=`<figure class="pc full"><img src="${u}" alt=""><figcaption>${s.icon} ${esc(s.name)}</figcaption>${zoomB(u,s.name)}</figure>`;}}
+  const el=$('#al');if(el)el.innerHTML=h||'<div class="card">No photos yet.</div>';more();}
 /* ---------- child screens ---------- */
 function vMeet(){const k=S.ui.k||0;
   if(!k){draw('n','',`<div style="margin:auto 0;text-align:center"><button class="cat catbig" data-a="meet" aria-label="Wake Mishmish up"><img src="chars/sleep.webp" alt=""></button><h1 style="margin-top:16px">Shh! Somebody's asleep.</h1><p style="font-size:22px">Tap to wake her up!</p></div>`,'');return;}
   const P=[null,['wave','hello',"Hello!"],['talk','how','What do we do?'],['cert','how2','What do I win?'],['point','cats',"Yalla! Let's go!"]][k];
-  draw('',childTop(),`<div style="margin:auto 0;display:grid;gap:14px">${cat(P[0],'catbig')}${bubble(LINES[P[1]])}</div>`,big(P[2],'meet'));AUTO=k===1?['name-hello','hello']:[P[1]];}
+  draw('',childTop(),`<div style="margin:auto 0;display:grid;gap:14px">${cat(P[0],'catbig')}${bubble(words(LINES[P[1]],BOX[P[1]]))}</div>`,big(P[2],'meet'));AUTO=k===1?['name-hello','hello']:[P[1]];}
 function vAsleep(){const s=stop();draw('n','',`<div style="margin:auto 0;text-align:center"><button class="cat catbig" data-a="wake" aria-label="Wake Mishmish up"><img src="chars/sleep.webp" alt=""></button><h1 style="margin-top:16px">Shh! Mishmish is asleep.</h1><p style="font-size:22px">Tap to wake her up!</p></div>`,'');}
 function vRest(){draw('n','',`<div style="margin:auto 0;text-align:center"><div class="catbig"><img src="chars/sleep.webp" alt="" style="width:100%"></div><h1 style="margin-top:16px">Give me to your grown-up!</h1><p style="font-size:20px">Eyes up. Hold hands. Watch out for bikes.</p></div>`,big('Grown-up: where next?','map'));AUTO=['handover'];}
 function vStop(){const s=stop();if(!s)return vMap();const P=parts(s),p=P[S.ph]||'story',u=S.ui;let top=childTop(1),miss=u.miss?`<div class="note">${esc(LINES.missing)}</div>`:'';
-  if(p==='story'){draw('',top+strip(0),card(s.photo,s)+says('talk',s.story,'st'),big('What can I spot?','next'));AUTO=[isA()?'name-wake'+(1+S.n%3):'wake',s.id+'-story'];return;}
-  if(p==='spot'){draw('',top+strip(1),card(u.c?s.close:s.photo,s,u.c?{cap:s.spot.cap}:{})+says('point',s.spot.say),big(esc(s.spot.btn),'next')+`<div class="two">${u.c?'':lnk('🔎 Show me a picture','clue')}${lnk("Can't see it?",'missing')}</div>`);AUTO=[s.id+'-spot'];return;}
-  if(p==='spotted'){draw('',top+strip(1),card(s.close,s,{tag:'SPOTTED!'})+says('celebrate',s.spotted),big('My challenge!','next'));AUTO=[s.id+'-spotted'];return;}
+  if(p==='story'){draw('',top+strip(0),card(s.photo,s)+says('talk',words(s.story,s.box.story),'st'),big('What can I spot?','next'));AUTO=[isA()?'name-wake'+(1+S.n%3):'wake',s.id+'-story'];return;}
+  if(p==='spot'){draw('',top+strip(1),card(u.c?s.close:s.photo,s,u.c?{cap:s.spot.cap}:{})+says('point',s.spot.say),big(esc(s.spot.btn),'next')+`<div class="two">${u.c?'':`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`}${lnk("Can't see it?",'missing')}</div>`);AUTO=[s.id+'-spot'];return;}
+  if(p==='spotted'){draw('',top+strip(1),card(s.close,s,{tag:'SPOTTED!'})+says('celebrate',words(s.spotted,s.box.spotted)),big('My challenge!','next'));AUTO=[s.id+'-spotted'];return;}
   if(p[0]==='c'){const i=+p.slice(1),t=s.steps[i],id=`${s.id}-c${i+1}`;let say=t.say,ids=[id],mid='',act='';const ps=t.pose||'think';
     const mb=t.k==='do'?lnk("Can't do it today?",'missing'):'';
     if(t.k==='do')act=big(esc(t.btn),'next');
     if(t.k==='pick')mid=`<div class="opts">${t.opts.map(([e,x],k)=>`<button class="o" data-a="pick" data-k="${k}"><i>${e}</i>${esc(x)}</button>`).join('')}</div>`;
-    if(t.k==='list'){u.t=u.t||{};const n=Object.values(u.t).filter(Boolean).length;mid=`<div class="opts o3">${t.items.map(([e,x],k)=>`<button class="o ${u.t[k]?'on':''}" data-a="tick" data-k="${k}" aria-pressed="${!!u.t[k]}"><i>${u.t[k]?'✅':e}</i>${esc(x)}</button>`).join('')}</div>`;act=big(esc(t.btn),'next',n>=t.min?'':'disabled');}
+    if(t.k==='list'){u.t=u.t||{};const n=Object.values(u.t).filter(Boolean).length;mid=`<div class="opts o3">${t.items.map(([e,x,ph],k)=>`<button class="o ${ph?'op':''} ${u.t[k]?'on':''}" data-a="tick" data-k="${k}" aria-pressed="${!!u.t[k]}">${ph?`<img src="photos/${ph}.jpg" alt="">`:`<i>${e}</i>`}<b>✓</b>${esc(x)}</button>`).join('')}</div>`;act=big(esc(t.btn),'next',n>=t.min?'':'disabled');}
     if(t.k==='draw'){mid='<canvas class="dr" id="cv" width="800" height="800" aria-label="Star drawing: draw with your finger"></canvas>';act=big(esc(t.btn),'star')+`<div class="two">${lnk('Start again','wipe')}</div>`;}
     if(t.k==='still'){if(u.run){draw('',top+strip(2),`<div style="margin:auto 0">${cat(ps,'catbig')}<div class="cd" id="cd">${t.secs}</div></div>`,'');return;}
       if(u.fin){say=t.done;ids=[id+'done'];act=big('Next','next');}else act=big('Go!','still');}
-    const pic=t.show?card(t.show,s,{cap:'The Giralda, in Seville',fx:'50% 30%',low:1}):mid?'':`<div style="margin:auto 0">${cat(ps,'catbig')}</div>`;
     if(u.miss)ids.unshift('missing');
-    draw('',top+strip(2),miss+pic+(pic&&!t.show?bubble(say):says(ps,say))+mid,act+(mb?`<div class="two">${mb}</div>`:''));if(t.k==='draw')star();AUTO=ids;return;}
-  if(p==='win'){draw('',top+strip(2),miss+`<div id="mystar">${card(s.win||s.close,s,{plain:1,stamp:1})}</div>${says('celebrate',s.fact)}`,big('Photo time!','next'));
+    draw('',top+strip(2),miss+card(t.pic,s,t.cap?{cap:t.cap}:{})+says(ps,say)+mid,act+(mb?`<div class="two">${mb}</div>`:''));if(t.k==='draw')star();AUTO=ids;return;}
+  if(p==='win'){draw('',top+strip(2),miss+`<div id="mystar">${card(s.win||s.close,s,{plain:1,stamp:1})}</div>${says('celebrate',words(s.fact,s.box.fact))}`,big('Photo time!','next'));
     AUTO=[...(u.miss?['missing']:['name-well'+(1+S.n%3)]),'stamp',s.id+'-fact'];if(s.id==='youssef')showMine('star-youssef','mystar');return;}
-  draw('',top+strip(3),`<div style="margin:auto 0;display:grid;gap:12px"><div id="mine">${cat('camera','catbig')}</div>${bubble(s.pose)}</div>`,`<label class="big w b" style="position:relative;overflow:hidden">📷 Take a photo<input type="file" accept="image/*" capture="environment" data-photo="${s.id}" style="position:absolute;opacity:0;inset:0"></label>`+big('All done!','finish'));
+  draw('',top+strip(3),`<div id="mine">${card(s.photo,s)}</div>${says('camera',s.pose)}`,`<div class="duo"><label class="big w b" style="position:relative;overflow:hidden">📷 Take a photo<input type="file" accept="image/*" capture="environment" data-photo="${s.id}" style="position:absolute;opacity:0;inset:0"></label>${big('All done!','finish')}</div>`);
   AUTO=[s.id+'-pose'];showMine('photo-'+s.id,'mine');}
-async function showMine(id,to){const u=await mine(id),el=document.getElementById(to);if(u&&el)el.innerHTML=`<figure class="pc full"><img src="${u}" alt="Your picture" style="background:#fff;max-height:42vh">${to==='mystar'?stampH(stop()):''}</figure>`;}
+async function showMine(id,to){const u=await mine(id),el=document.getElementById(to);if(u&&el)el.innerHTML=`<figure class="pc ${to==='mystar'?'':'full'}"><img src="${u}" alt="Your picture" style="background:#fff">${to==='mystar'?stampH(stop()):''}${zoomB(u,to==='mystar'?'My star':stop().name)}</figure>`;}
 /* ---------- certificate: drawn as one picture, so it can be shared ---------- */
 async function vCert(){const n=nDone(),g=n>=GOLD,ok=n>=CERT,kid=S.ui.kid;
   draw('',kid?childTop():`<div class="top"><button class="pill" data-a="map">‹ Stops</button></div>`,`<canvas id="cert" width="900" height="1200" role="img" aria-label="${g?'Gold certificate':'Certificate'} for ${esc(who())}: ${n} stamps"></canvas>${ok?'':`<p style="text-align:center">${CERT-n} more stamp${CERT-n===1?'':'s'} to win it.</p>`}`,
@@ -211,8 +253,13 @@ function confetti(){const d=document.createElement('div');d.className='conf';d.i
 /* ---------- taps ---------- */
 function nextPart(ui){const s=stop(),P=parts(s),to=S.ph+1;if(P[to]==='win'){const nw=!S.done[s.id];S.done[s.id]=S.done[s.id]||Date.now();delete S.skip[s.id];S.n++;if(nw)ding([659,784,988,1319]);}go('stop',{ph:to,ui:ui||{}});}
 const ACT={
-  hear(){if(app.classList.contains('talk'))hush();else play(LAST.length?LAST:AUTO);},
-  gps(){grab();askGps();render();},voice(){grab();S.voice=!S.voice;save();if(!S.voice)hush();render();},
+  // a recorded clip stops and carries on from the same word; the phone's own voice can only start again
+  hear(){if(PAUSED){PAUSED=false;talking(true);AU.play().catch(()=>play(LAST));return;}
+    if(app.classList.contains('talk')){if(!AU.paused){AU.pause();PAUSED=true;talking(false);}else hush();}else play(LAST.length?LAST:AUTO);},
+  zoom(b){openPic(b.dataset.src,b.dataset.cap);},unzoom(){shutPic();},more(){const m=$('.main');const left=m.scrollHeight-m.clientHeight-m.scrollTop,st=m.clientHeight*.7;m.scrollBy({top:left<st*1.4?left:Math.round(st),behavior:'smooth'});},
+  sheet(){sheet();},shut(){shut();},unlock(){unlock();shut();},leave(){shut();go('map',{ui:{}});},
+  words(){grab();S.words=!S.words;save();const o=$('#sheet');again();if(o)sheet();},
+  gps(){grab();askGps();render();},voice(){grab();S.voice=!S.voice;save();if(!S.voice){hush();unlock();}const o=$('#sheet');again();if(o)sheet();},
   begin(){grab();go(S.met?'map':'meet',{ui:{}});},
   meet(){const k=(S.ui.k||0)+1;if(k===1)ding([523,784]);if(k>4){S.met=true;return go('rest',{ui:{}});}go('meet',{ui:{k}});},
   map(){go('map',{ui:{}});},setup(){go('setup',{ui:{}});},goto(b){go('walk',{cur:b.dataset.id,ph:0,ui:{}});},walk(){go('walk',{ui:{}});},check(){go('check',{ui:{}});},
@@ -221,14 +268,14 @@ const ACT={
   skip(){S.skip[S.cur]=1;go('map',{cur:null,ui:{}});},
   next(){nextPart();},missing(){const P=parts(stop());if(P[S.ph]==='spot')return go('stop',{ph:S.ph+2,ui:{miss:1}});nextPart({miss:1});},
   back(){if(S.ph>0)go('stop',{ph:S.ph-1,ui:{}});else go('asleep',{ui:{}});},
-  clue(){S.ui.c=1;save();const l=LAST;render();LAST=l;scrollTo({top:0,behavior:'smooth'});},
+  clue(){S.ui.c=1;save();const s=stop();$('.main .pc').outerHTML=card(s.close,s,{cap:s.spot.cap});$('#clue').remove();$('.main').scrollTo({top:0,behavior:'smooth'});},
   pick(b){ding([660]);b.classList.add('on');setTimeout(()=>nextPart(),350);},
-  tick(b){const k=b.dataset.k,s=stop(),t=s.steps[+parts(s)[S.ph].slice(1)];S.ui.t=S.ui.t||{};const on=S.ui.t[k]=!S.ui.t[k];save();ding([on?740:440]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✅':t.items[k][0];$('.act .big').disabled=Object.values(S.ui.t).filter(Boolean).length<t.min;},
+  tick(b){const k=b.dataset.k,s=stop(),t=s.steps[+parts(s)[S.ph].slice(1)];S.ui.t=S.ui.t||{};const on=S.ui.t[k]=!S.ui.t[k];save();ding([on?740:440]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('.act .big').disabled=Object.values(S.ui.t).filter(Boolean).length<t.min;},
   wipe(){$('#cv')._base();},star(){const c=$('#cv');c.toBlob(async b=>{if(b)await put('star-'+S.cur,b);nextPart();},'image/png');},
   still(){countdown();},
   finish(){const n=nDone();if(n>=GOLD&&!S.goldseen){S.goldseen=S.certseen=true;return go('cert',{ui:{kid:1}});}if(n>=CERT&&!S.certseen){S.certseen=true;return go('cert',{ui:{kid:1}});}go('rest',{ui:{}});},
   rest(){go('rest',{ui:{}});},cert(){go('cert',{ui:{}});},album(){go('album',{ui:{}});},share(){share();},
-  reset(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear all the stamps';return;}const nm=S.name,l=S.loc,v=S.voice;S={name:nm,voice:v,loc:l,done:{},skip:{},met:false,certseen:false,goldseen:false,v:'setup',cur:null,ph:0,ui:{},n:0,at:0};go('setup');}
+  reset(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear all the stamps';return;}const nm=S.name,l=S.loc,v=S.voice;S={name:nm,voice:v,loc:l,words:S.words,heard:{},done:{},skip:{},met:false,certseen:false,goldseen:false,v:'setup',cur:null,ph:0,ui:{},n:0,at:0};go('setup');}
 };
 function grab(){const n=$('#nm');if(n){S.name=n.value.trim();save();}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a])ACT[b.dataset.a](b);});

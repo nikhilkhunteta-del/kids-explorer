@@ -1,4 +1,4 @@
-// Mishmish's Marrakesh: keeps every file on the phone so the page works with no signal. Version mishmish-71fad7d7c8
+// Mishmish's Marrakesh: keeps every file on the phone so the page works with no signal. Version mishmish-24e4c8454c
 const PRE='mishmish-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];
