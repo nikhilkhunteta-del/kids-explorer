@@ -1,9 +1,16 @@
 const AREAS={square:'Around the main square',south:'South: the palaces',north:'North: the souks',new:'New town (short taxi)',any:'Any café, any time'};
 // ll: [lat, lon] of the place; r: how close (metres) counts as "here"
 // which part of each photo shows in the square card (the whole photo opens with a tap)
-const FX={kout:'88% 30%','kout-close':'50% 0%',giralda:'50% 100%',jemaa:'72% 60%','jemaa-close':'32% 50%',tea:'50% 90%','tea-close':'50% 60%',bahia:'50% 50%','bahia-close':'12% 50%','bahia-win':'50% 45%',badi:'22% 40%','badi-close':'42% 20%','badi-win':'25% 30%',souk:'40% 50%','souk-close':'50% 15%',youssef:'50% 70%','youssef-close':'50% 50%',maj:'50% 60%','maj-close':'50% 25%','maj-win':'85% 60%'};
+const FX={'kout-2':'50% 40%','jemaa-2':'50% 70%','tea-2':'50% 60%','bahia-2':'50% 40%','badi-2':'50% 60%',kout:'88% 30%','kout-close':'50% 0%',giralda:'50% 100%',jemaa:'72% 60%','jemaa-close':'32% 50%',tea:'50% 90%','tea-close':'50% 60%',bahia:'50% 50%','bahia-close':'12% 50%','bahia-win':'50% 45%',badi:'22% 40%','badi-close':'42% 20%','badi-win':'25% 30%',souk:'40% 50%','souk-close':'50% 15%',youssef:'50% 70%','youssef-close':'50% 50%',maj:'50% 60%','maj-close':'50% 25%','maj-win':'85% 60%'};
 const STOPS=[
 {id:'kout',photo:'kout',close:'kout-close',open:[8,20],area:'square',name:'The Koutoubia Tower',es:'Koutoubia · الكتبية',stamp:'TALL SISTER',icon:'🕌',ll:[31.6237205,-7.9936196],r:75,gps:'good',
+ short:"Koutoubia",did:"Met the Giralda's big sister",here:"We're here! This is the tall, tall Koutoubia tower.",
+ q:{"at": "before", "say": "Quick question! What did people sell around this tower, long ago?", "opts": [["🐟", "Fish", 0], ["📚", "Books", 1], ["👟", "Shoes", 0]]},
+ quiz:["The Koutoubia tower has no stairs inside. So how did people get to the top?", "Up ramps, going round and round inside the tower. The Giralda in Seville has them too."],
+ // for the grown-up
+ hist:["Built by the Almohad ruler Abd al-Mu'min. The first mosque here was begun in about 1147. It was rebuilt right next to the first one around 1158, and the tower was probably finished by about 1195.", "The tower is 77 metres tall, counting the spire. It was the model for two others: the Giralda in Seville and the Hassan Tower in Rabat.", "Koutoubia comes from the Arabic word for booksellers, who had their stalls around it."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["kout-2"],
  where:"The big square in front of the Koutoubia, the tallest tower in the old town, a few minutes' walk from the main square. Stand far enough back to see the very top.",
  see:["A tall, square, sand-coloured tower with golden balls on the tip","A wide open paved square, with palm trees"],
  wrong:"If the tower is small and right above a narrow street, that's another mosque.",
@@ -19,6 +26,12 @@ const STOPS=[
  fact:"They really are like sisters! The tower in Seville was built to look like this one. And both of them have ramps inside, instead of stairs.",
  pose:"Photo time! Put your hands together, high above your head. You're a tower! Now say hello to your sister: salam!"},
 {id:'jemaa',photo:'jemaa',close:'jemaa-close',open:[10,22],area:'square',name:'The Noisy Square',es:'Jemaa el-Fna · جامع الفنا',stamp:'SUPER EARS',icon:'🥁',ll:[31.6259521,-7.9890491],r:95,gps:'good',
+ short:"Noisy Square",did:"Listened with super ears",here:"We're here! I call this place the Noisy Square. You'll soon hear why!",
+ quiz:["What does the word bezzaf mean?", "Lots and lots! This square has bezzaf sounds."],
+ // for the grown-up
+ hist:["The square is about as old as the city, which was founded in the 11th century. Its name may mean “mosque of ruins”, after a mosque here that was never finished or fell down. Nobody is sure.", "It has been protected since 1922. In 2001 UNESCO honoured it for its living traditions: the storytellers, musicians and performers, not the buildings."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["jemaa-2"],
  where:"The huge open square in the middle of the old town. Stop at the edge, near the orange juice carts. Late afternoon is best, when the food stalls are being set up.",
  see:["A huge, flat, open space full of people","Green umbrellas, and carts piled high with fruit"],
  wrong:"If you're in a narrow covered street, you're in the souks: the square is to the south.",
@@ -35,6 +48,13 @@ const STOPS=[
  fact:"What super ears! In Morocco, the word for lots and lots is bezzaf. This square has bezzaf sounds! They're so special that the whole world has promised to look after them.",
  pose:"Photo time! Pretend to play a great big drum. Boom, boom, boom!"},
 {id:'tea',photo:'tea',close:'tea-close',open:[9,22],area:'any',name:'Mint Tea Time',es:'Atay · أتاي',stamp:'TEA TASTER',icon:'🫖',ll:null,r:0,gps:'none',
+ short:"Mint tea",did:"Said shukran for mint tea",here:"Sit down, explorer. It's mint tea time!",
+ q:{"at": "before", "say": "Quick question! In Morocco, what does a glass of mint tea mean?", "opts": [["🤗", "Welcome!", 1], ["👋", "Goodbye!", 0], ["😴", "Good night!", 0]]},
+ quiz:["How do you say thank you in Arabic?", "Shukran!"],
+ // for the grown-up
+ hist:["Tea isn't from Morocco: Chinese green tea came by ship, through traders, in the 18th and 19th centuries, and slowly became everybody's drink.", "You may hear that British merchants brought it here when the Crimean War closed their usual ports. It's a popular story, but a historian of Moroccan tea found no proof for it."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["tea-2"],
  where:"Any café or rooftop, whenever you want a rest. Ask for one mint tea (in French: un thé à la menthe). Ask them to pour it at the table, from high up.",
  see:["A teapot and small glasses","Fresh green mint"],wrong:"",
  more:"It's very hot, and usually very sweet: you can ask for sugar on the side. It's made with green tea, so there's some caffeine: a small, cooled-down taste is plenty for him. No tea for him? He can still watch it being poured.",
@@ -50,6 +70,12 @@ const STOPS=[
  fact:"What good manners! Pouring from high up makes the bubbles, and it cools the tea down too. If there are no bubbles, some people say it isn't ready yet!",
  pose:"Photo time! Pretend to pour some tea, from high, high above your head!"},
 {id:'bahia',photo:'bahia',close:'bahia-close',win:'bahia-win',open:[9,16.3],area:'south',name:'The Brilliant Palace',es:'Bahia Palace · قصر الباهية',stamp:'CEILING JUDGE',icon:'🎨',ll:[31.6217067,-7.9819688],r:110,gps:'ok',
+ short:"Bahia",did:"Judged the palace ceilings",here:"We're here! I call this one the Brilliant Palace.",
+ quiz:["What does the word Bahia mean?", "Brilliant!"],
+ // for the grown-up
+ hist:["Begun around 1860 by Si Musa, the sultan's grand vizier (his chief minister). His son Ba Ahmed made it much bigger between 1894 and 1900, when he was running the country for a very young sultan.", "The Brilliant is said to have been the name of his favourite wife. When Ba Ahmed died in 1900, the sultan had the furniture taken away within hours."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["bahia-2"],
  where:"The entrance is on Rue Riad Zitoun el Jdid, about 15 minutes' walk from the main square. Go through the garden path to the first rooms with painted ceilings.",
  see:["A shady garden with tall trees and a tiled floor","Rooms all round it, with painted wooden ceilings"],
  wrong:"If the palace has no roof and is mostly bare walls, you're at El Badi, the other palace.",
@@ -66,6 +92,13 @@ const STOPS=[
  fact:"Good judging! Long ago, people took all the furniture away. But nobody could take the ceilings! In Morocco, beautiful is zween. Look up and say it: zween!",
  pose:"Photo time! Look straight up, and show me your biggest wow face!"},
 {id:'badi',photo:'badi',close:'badi-close',win:'badi-win',open:[9,16.3],area:'south',name:"The Storks' Palace",es:'El Badi Palace · قصر البديع',stamp:'CLACKY BEAK',icon:'🪺',ll:[31.6182364,-7.9858623],r:120,gps:'good',
+ short:"El Badi",did:"Stood on one leg like a stork",here:"We're here! I call this one the Storks' Palace. I wonder if they're home?",
+ q:{"at": "after", "say": "Quick question! What do storks do, instead of singing?", "opts": [["🎵", "They whistle", 0], ["👏", "They clap their beaks", 1], ["🦁", "They roar", 0]]},
+ quiz:["What sound does a stork make with its beak?", "Clack, clack, clack! It claps its beak."],
+ // for the grown-up
+ hist:["Sultan Ahmad al-Mansur began it in 1578, just after a great victory over Portugal, and it was finished in 1593. El Badi means “the incomparable”.", "In about 1707 Sultan Moulay Ismail had it stripped, and used the materials for his own palace in Meknes.", "The Koutoubia's first pulpit, a masterpiece of carved wood, is kept here."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["badi-2"],
  where:"The ruined palace in the Kasbah, near Place des Ferblantiers. Go in, and walk through to the giant open courtyard.",
  see:["Orange trees growing in big sunken gardens","High, bare walls the colour of sand, with no roof"],
  wrong:"If you see painted ceilings, you're at the Bahia Palace.",
@@ -81,6 +114,12 @@ const STOPS=[
  fact:"In Arabic, a stork is called a lak-lak. It sounds just like a clapping beak! Say it fast: lak-lak, lak-lak, lak-lak!",
  pose:"Photo time! Stand up tall like a sultan, and show everyone your giant palace!"},
 {id:'souk',photo:'souk',close:'souk-close',open:[10,18.5],area:'north',name:'The Rainbow Market',es:'Souk Sebbaghine · سوق الصباغين',stamp:'COLOUR HUNTER',icon:'🧶',ll:[31.6299774,-7.9890286],r:85,gps:'poor',
+ short:"Rainbow Market",did:"Asked the price: bsh-hal?",here:"We're here! I call this place the Rainbow Market. Stay close to your grown-up!",
+ quiz:["What do you say in Morocco, to ask how much something costs?", "Bsh-hal?"],
+ // for the grown-up
+ hist:["Souk Sebbaghine means the dyers' market: this is where the city's wool, cotton and silk were dyed. Each craft has its own part of the souks, like the blacksmiths and the slipper makers.", "The colours used to come from nature, such as indigo (blue), cochineal (red) and henna (orange). Most dyes today are made in factories, and much of the souk now sells scarves and wool."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["souk-close"],
  where:"The dyers' souk, near the Mouassine fountain. From the fountain, go through the archway next to it, and look up for wool and scarves hanging over the street.",
  see:["Bunches of coloured wool or scarves hanging above your heads","A narrow street with small shops on both sides"],
  wrong:"If you see mostly slippers, lamps or spices, you're close: ask a shopkeeper for «Souk Sebbaghine» or «Souk des Teinturiers».",
@@ -97,6 +136,12 @@ const STOPS=[
  fact:"You're a real market explorer! Here, people like to chat about the price. They say a number, you say a smaller one, and everybody smiles at the end.",
  pose:"Photo time! Find your favourite colour, and point to it with both hands!"},
 {id:'youssef',photo:'youssef',close:'youssef-close',open:[9,16],area:'north',name:'The Star School',es:'Ben Youssef Madrasa · مدرسة ابن يوسف',stamp:'STAR MAKER',icon:'✴️',ll:[31.6320537,-7.9862761],r:75,gps:'poor',
+ short:"Star School",did:"Drew a zellij star",here:"We're here! I call this place the Star School.",
+ quiz:["What are the little star tiles at the Star School called?", "Zellij (zeh-leezh)."],
+ // for the grown-up
+ hist:["A madrasa is a school for religion and law. Sultan Abdallah al-Ghalib had this one rebuilt in 1564 and 1565, and it was one of the biggest in North Africa. It has about 130 rooms; people say up to 900 students lived here.", "It closed as a school in 1960 and opened to visitors in 1982. After a long repair, it opened again in 2022."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["youssef-close"],
  where:"North of the souks, next to the Marrakesh Museum. Buy your ticket, and go straight through to the courtyard with the pool.",
  see:["A white marble courtyard with a shallow pool in the middle","Coloured tiles low on the walls, lacy carving above, dark wood on top"],
  wrong:"If there's a giant hanging lamp in a covered courtyard, you're next door, in the Marrakesh Museum.",
@@ -113,6 +158,13 @@ const STOPS=[
  fact:"There are about a hundred and thirty of those little rooms! In Arabic, a book is a kitab. The students here had lots of them.",
  pose:"Photo time! Sit down like a student, and pretend to read a giant book!"},
 {id:'maj',photo:'maj',close:'maj-close',win:'maj-win',open:[8,17.5],area:'new',name:'The Bluest Garden',es:'Jardin Majorelle · حديقة ماجوريل',stamp:'PAINTER EYES',icon:'🌵',ll:[31.6412031,-8.0032397],r:95,gps:'good',
+ short:"Majorelle",did:"Found the bluest blue",here:"We're here! I call this place the Bluest Garden.",
+ q:{"at": "before", "say": "Quick question! What is this special blue called?", "opts": [["🍌", "Banana blue", 0], ["🐱", "Mishmish blue", 0], ["💙", "Majorelle blue", 1]]},
+ quiz:["What was the name of the painter who made the blue garden?", "Jacques Majorelle."],
+ // for the grown-up
+ hist:["The French painter Jacques Majorelle bought a palm grove here in 1923 and spent decades on the garden. After he died in 1962 it was left to fall apart.", "In 1980 the fashion designer Yves Saint Laurent and his partner Pierre Bergé bought it, to save it from builders. A foundation looks after it now."],
+ // more photos that take turns on the arrival, story and directions screens
+ pics:["maj-close"],
  where:"In the new town, about 10 minutes by taxi from the main square. The entrance is on Rue Yves Saint Laurent. Go in, and follow the path to the bright blue house.",
  see:["A bright blue house with a pool in front","Tall cactuses and yellow pots"],
  wrong:"If you're at a big brick building with no garden, that's the Yves Saint Laurent Museum, a few doors away.",
@@ -130,10 +182,16 @@ const STOPS=[
  pose:"Photo time! Stand next to the bluest blue, and freeze, like a painting!"}
 ];
 const SAY={
+ welcome:"Welcome to Marrakesh! Today, we're exploring a city of tall towers, palaces and twisty streets. But who's talking? Can you guess? Here's a clue. I've got whiskers, soft paws, and a very long tail!",
+ reveal:"Surprise! It's me!",ask:"Now it's your turn. What's your name?",nice:"What a lovely name!",
+ day:"What a day, explorer! Look what you did! This certificate is for you.",
+ wrong:"Nearly! Have a little think, and try again.",right:"That's right! Clever you!",
+ quiz:"Bonus challenge! Let's quiz your grown-up. I'll ask the questions. Do they know the answers?",
+ 'quiz-right':"They got it right! Clever grown-up!",'quiz-wrong':"Oh dear! You know more than your grown-up!",
  'name-hello':"Hello, Armaan!",
  hello:"Meow! I'm Mishmish. I'm a street cat, and I know every corner of Marrakesh. Mishmish means apricot. Can you guess why? Look at my fur!",
  how:"Here's how we explore! First, I tell you a story. Next, you spot something. Then comes a challenge. And last, a photo of you!",
- how2:"Every stop wins you a stamp. Win five, and you get your very own explorer certificate! Win all eight, and it turns to gold.",
+ how2:"Every stop wins you a stamp, and lots of stars. At the end, you get your very own explorer certificate. Win all eight stamps, and it turns to gold!",
  cats:"One more thing. You'll see lots of cats in Marrakesh, and they're all my cousins! You can say hello, but don't stroke them. Ready? Yalla! That means: let's go!",
  'name-wake1':"Armaan! I'm awake!",
  'name-wake2':"Psst! Armaan! Over here!",
@@ -151,5 +209,7 @@ const SAY={
  gold:"Eight stamps! You found everything! Look, your certificate has turned to gold! You're a Gold Marrakesh Explorer. Shukran for exploring with me. You're the best human I know!"
 };
 // the short words for the first screens
-const BOX={hello:"Meow! I'm Mishmish. It means apricot!",how:"A story, something to spot, a challenge and a photo!",how2:"Win five stamps, and you get a certificate!",cats:"Say hello to my cousins, but don't stroke them!"};
-if(typeof module!=='undefined')module.exports={STOPS,SAY,AREAS,FX,BOX};
+const BOX={"welcome": "Welcome to Marrakesh! But who's talking? Can you guess?", "hello": "Surprise! I'm Mishmish. It means apricot! What's your name?", "how": "Win all eight stamps, and your certificate turns to gold!", "cats": "Say hello to my cousins, but don't stroke them!"};
+// one line about each part of town, for the list
+const HINTS={"square": "Outdoors and free, a few minutes apart", "south": "About 10 minutes' walk from each other. Tickets: bring cash", "north": "Narrow lanes north of the square. Watch out for bikes", "new": "Short taxi ride. Tickets online only, book first", "any": "Whenever you want a rest"};
+if(typeof module!=='undefined')module.exports={STOPS,SAY,AREAS,FX,BOX,HINTS};
