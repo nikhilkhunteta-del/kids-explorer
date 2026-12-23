@@ -35,7 +35,7 @@ function next(t){if(t!==TOK)return;const id=QUEUE.shift();if(!id){talking(false)
   const p=AU.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&t===TOK){over=true;talking(false);}});}
 function phone(id,t){if(!('speechSynthesis' in window)||!VO){pickVoice();if(!VO)return talking(false);}
   try{const u=new SpeechSynthesisUtterance(LINES[id]);u.voice=VO;u.lang=VO.lang;u.rate=.92;u.pitch=1.25;u.onend=u.onerror=()=>setTimeout(()=>next(t),150);speechSynthesis.speak(u);}catch(e){talking(false);}}
-let AC;function ding(ns){if(!S.voice)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5);});}catch(e){}}
+let AC;function ding(ns){if(!S.voice)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5);});}catch(e){}}
 /* ---------- GPS ---------- */
 const PREVIEW=!/(^|\.)github\.io$|^localhost$/.test(location.hostname); // inside Claude there is no GPS, sharing or saving for no signal
 let POS=null,GERR=PREVIEW?'none':'',WATCH=null,HEAD=null;
@@ -47,7 +47,7 @@ const mtxt=m=>m<1000?`${Math.max(5,Math.round(m/(m<100?5:10))*(m<100?5:10))} m`:
 const walkT=m=>Math.max(1,Math.round(m*1.35/70)); // lanes twist: about a third longer than the straight line, at a child's pace
 const fresh=()=>POS&&Date.now()-POS.t<120000;
 function gpsOn(){if(PREVIEW||!('geolocation' in navigator)){GERR='none';return;}
-  if(WATCH!=null)return;GERR='';
+  if(WATCH!=null)return;GERR='';if(POS&&Date.now()-POS.t>15000)POS.old=true;
   WATCH=navigator.geolocation.watchPosition(p=>{POS={ll:[p.coords.latitude,p.coords.longitude],acc:p.coords.accuracy||50,hd:p.coords.speed>.7&&p.coords.heading!=null&&!isNaN(p.coords.heading)?p.coords.heading:null,t:Date.now()};GERR='';if(S.loc!==true){S.loc=true;save();}live();},
     e=>{if(e.code===1){GERR='denied';S.loc=false;save();gpsOff();}else if(!fresh())GERR='wait';live();},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});}
 function gpsOff(){if(WATCH!=null){navigator.geolocation.clearWatch(WATCH);WATCH=null;}}
@@ -58,7 +58,7 @@ function compass(){const set=h=>{HEAD=(h+360)%360;turn();};
 let CMP=false;function startCompass(tap){if(CMP)return;const D=window.DeviceOrientationEvent;if(D&&D.requestPermission){if(!tap)return;D.requestPermission().then(r=>{if(r==='granted'){CMP=true;compass();}}).catch(()=>{});}else{CMP=true;compass();}}
 function askGps(){S.loc=true;save();GERR=PREVIEW?'none':'';gpsOff();startCompass(true);gpsOn();live(true);}
 /* what the position says about a stop: ok, mid (close but not sure), other (at another stop), far, none */
-function verdict(s){if(!s.ll)return {k:'any'};if(!fresh())return {k:'none'};
+function verdict(s){if(!s.ll)return {k:'any'};if(!fresh()||POS.old)return {k:'none'};
   const d=dist(POS.ll,s.ll),a=POS.acc,o=STOPS.filter(x=>x.ll&&x!==s).map(x=>({x,d:dist(POS.ll,x.ll)})).sort((p,q)=>p.d-q.d)[0];
   const r={d,a,b:bearing(POS.ll,s.ll)};
   if(d<=s.r&&a<=60)return {k:'ok',...r};
@@ -70,21 +70,40 @@ function turn(){const el=$('#arw');if(!el||!fresh())return;const s=stop();if(!s|
 function gpsBox(s,arrive){if(!s.ll)return '';
   const poor=s.gps==='poor'?'<small class="full">⚠️ GPS is often wrong in these narrow streets. Trust the photo more than the dot.</small>':s.gps==='ok'?'':'';
   if(GERR==='none')return `<div class="gps"><span class="ar">📍</span><div><b>No GPS here</b><small>${PREVIEW?'This is the preview inside Claude, where GPS is blocked. It works on the real web page.':'This browser can\'t share a location. Use the photo and the directions.'}</small></div></div>`;
-  if(GERR==='denied')return `<div class="gps mid"><span class="ar">📍</span><div><b>Location is switched off</b><small>To allow it: tap the icon left of the web address, then Permissions, Location, Allow. Then tap below.</small></div><button class="lnk full" style="color:var(--teal2)" data-a="gps">I've allowed it: try again</button></div>`;
-  if(!S.loc)return `<button class="gps" style="width:100%;text-align:left" data-a="gps"><span class="ar">📍</span><span><b>Use my location</b><small>Shows how far it is, and checks you've reached the right place.</small></span></button>`;
+  if(GERR==='denied')return `<div class="gps mid"><span class="ar">📍</span><div><b>Location is switched off</b><small>I need it to check you're in the right place. To allow it: tap the icon left of the web address, then Permissions, Location, Allow. Then tap below.</small></div><button class="lnk full" style="color:var(--teal2)" data-a="gps">I've allowed it: try again</button></div>`;
+  if(!S.loc)return `<div class="gps mid"><span class="ar">📍</span><div><b>Turn on location</b><small>So I can check you're in the right place${arrive?'':', and buzz when you arrive'}.</small></div><button class="mapb full" data-a="gps">📍 Turn on location</button></div>`;
   let v=verdict(s);if(v.k==='other'&&!arrive)v={...v,k:'far'};
   if(v.k==='none')return `<div class="gps"><span class="ar">📡</span><div><b>Finding where you are…</b><small>${GERR==='wait'?'No GPS signal yet. It works best outdoors, away from high walls.':'This can take half a minute outdoors.'}</small></div>${poor}</div>`;
   const acc=`GPS is accurate to about ${Math.round(v.a)} m right now.`;
-  if(v.k==='ok')return `<div class="gps ok"><span class="ar">✅</span><div><b>You're here!</b><small>GPS says you're at ${esc(s.name)}. ${acc}</small></div>${arrive?'':'<small class="full">Now check the photo, to be sure you\'re in the right spot.</small>'}${poor}</div>`;
+  if(v.k==='ok')return `<div class="gps ok"><span class="ar">✅</span><div><b>You're here!</b><small>GPS says you're at ${esc(s.name)}. ${acc}</small></div>${s.gps==='poor'?'':'<small class="full">GPS knows the place, not the exact spot. The photo shows where to stand.</small>'}${poor}</div>`;
   if(v.k==='other')return `<div class="gps bad"><span class="ar">✋</span><div><b>This looks like ${esc(v.o.name)}</b><small>${esc(s.name)} is ${mtxt(v.d)} away, to the ${DIRS[Math.round(v.b/45)%8]}.</small></div>${S.done[v.o.id]?'':`<button class="lnk full" style="color:var(--teal2)" data-a="goto" data-id="${v.o.id}">Do ${esc(v.o.name)} now instead</button>`}${poor}</div>`;
   if(v.k==='mid')return `<div class="gps mid"><span class="ar">🤏</span><div><b>Close, but GPS isn't sure</b><small>About ${mtxt(v.d)} from the middle of ${esc(s.name)}. ${acc} Use the photo to decide.</small></div>${poor}</div>`;
   const far=v.d>30000;
   return `<div class="gps ${arrive&&!far?'bad':''}"><span class="ar">${far?'✈️':ARW}</span><div><b>${mtxt(v.d)} away${v.d<6000?` · about ${walkT(v.d)} min walk`:''}</b><small ${far?'':'id="dirw"'}>${far?'GPS is working. The arrow starts when you\'re in Marrakesh.':`Head ${DIRS[Math.round(v.b/45)%8]}.`}</small></div>${arrive&&!far?'<small class="full">So this probably isn\'t the right place yet.</small>':''}${poor}</div>`;}
 function live(force){ // refresh only the GPS parts, so nothing jumps while someone is reading
-  const g=$('#gps');if(g){const s=stop(),h=gpsBox(s,S.v==='check');if(force||g.dataset.h!==h){g.dataset.h=h;g.innerHTML=h;}turn();if(S.v==='check')checkBtn();}
+  const g=$('#gps');if(g){const s=stop(),h=gpsBox(s,S.v==='check');if(force||g.dataset.h!==h){g.dataset.h=h;g.innerHTML=h;}turn();if(S.v==='check')checkBtn();watchOut();}
   if(S.v==='map'){document.querySelectorAll('[data-km]').forEach(el=>{const s=STOPS.find(x=>x.id===el.dataset.km);el.textContent=s.ll&&near()?(el.tagName==='B'?'· ':'')+mtxt(dist(POS.ll,s.ll)):'';});
     const n=suggest();const q=$('#sug');if(n&&q&&(q.dataset.id!==n.id||q.dataset.near!==(near()?'1':'0'))&&$('.main').scrollTop<200)render();}
   const w=$('#where');if(w)w.innerHTML=whereTxt();}
+/* ---------- alerts for the grown-up: you've arrived, or this isn't the place ---------- */
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}};
+function alertBox(kind,icon,title,text,btns){if(PIC)shutPic();shut();const d=document.createElement('div');d.id='sheet';d.className='al '+kind;d.innerHTML=`<div class="in" role="alertdialog" aria-label="${esc(title)}"><div class="ic">${icon}</div><h2>${esc(title)}</h2><p>${text}</p>${btns}</div>`;document.body.append(d);}
+const placeText=(s,v)=>`${v.k==='other'?`GPS says you're at <b>${esc(v.o.name)}</b>. `:''}<b>${esc(s.name)}</b> is ${mtxt(v.d)} away, to the ${DIRS[Math.round(v.b/45)%8]}.${s.gps==='poor'?' But GPS is often wrong in these narrow streets, so look at the photo too.':''}`;
+// only when the stop is further away than the GPS could be wrong by
+const wrongPlace=(s,v)=>(v.k==='other'||v.k==='far')&&v.d>s.r+v.a+(s.gps==='poor'?60:0);
+let RED='',ASK=0;
+function watchOut(){const s=stop();if(!s||!s.ll||!S.loc)return;const v=verdict(s);
+  if(S.arr===s.id&&v.d>s.r+v.a+80){S.arr=null;save();}
+  if(S.v==='walk'&&v.k==='ok'&&S.arr!==s.id){S.arr=s.id;save();buzz([250,120,250,120,500]);ding([660,880,1175,880,1175]);
+    return s.gps==='poor'?alertBox('mid','🤏','You should be there!',`GPS says you're at <b>${esc(s.name)}</b>, but it's often wrong in these narrow streets. Check it against the photo.`,big('Check the photo','check')+lnk('Keep walking','shut'))
+      :alertBox('ok','✅',"You've arrived!",`GPS says you're at <b>${esc(s.name)}</b>, the right place.`,big('Show me where to stand','check')+lnk('Keep walking','shut'));}
+  if(S.v==='check'){if(ASK&&v.k!=='none')return ACT.here();
+    if(v.k==='ok'&&S.arr!==s.id){S.arr=s.id;save();buzz([250,120,250]);ding([660,880,1175]);}
+    if(!wrongPlace(s,v))RED='';else if(RED!==s.id){RED=s.id;buzz([500]);ding([440,330]);}}}
+function wrongBox(s,v){buzz([500,150,500]);ding([440,330,440,330]);alertBox('bad','✋',v.k==='other'?'Wait! This looks like another place':"Wait! You're not there yet",placeText(s,v),
+  (v.k==='other'&&!S.done[v.o.id]?big(`Do ${esc(v.o.name)} now`,'dohere',`data-id="${v.o.id}"`):'')+`<button class="${v.k==='other'&&!S.done[v.o.id]?'big w':'big'}" data-a="walk">Show me the way</button>`+lnk('We are here: carry on','herenow'));}
+// the screen stays on while the page is guiding the way, so that it can buzz
+let WL=null;async function awake(){const want=(S.v==='walk'||S.v==='check')&&!document.hidden;try{if(want&&!WL&&navigator.wakeLock){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null;});if(!(S.v==='walk'||S.v==='check')){WL.release();}}else if(!want&&WL){const w=WL;WL=null;w.release();}}catch(e){}}
 const near=()=>fresh()&&STOPS.some(s=>s.ll&&dist(POS.ll,s.ll)<15000);
 function whereTxt(){if(GERR==='denied')return '❌ Location is blocked for this page. Tap the icon left of the web address → Permissions → Location → Allow, then try again.';if(GERR==='none')return PREVIEW?'GPS is blocked in this preview inside Claude. It works on the real web page.':'❌ This browser can\'t share a location.';if(!S.loc)return 'Not switched on yet.';if(!fresh())return '📡 Finding where you are…';
   const n=STOPS.filter(s=>s.ll).map(s=>({s,d:dist(POS.ll,s.ll)})).sort((a,b)=>a.d-b.d)[0];return `✅ <b>GPS works.</b> Nearest stop: ${esc(n.s.name)}, ${mtxt(n.d)} away (accurate to about ${Math.round(POS.acc)} m).`;}
@@ -125,7 +144,7 @@ const strip=i=>`<div class="steps">${['Story','Spot it','Challenge','Photo'].map
 /* the parts of a stop, in order */
 const parts=s=>['story','spot','spotted',...s.steps.map((_,i)=>'c'+i),'win','photo'];
 const VIEWS={setup:vSetup,meet:vMeet,map:vMap,walk:vWalk,check:vCheck,asleep:vAsleep,stop:vStop,cert:vCert,rest:vRest,album:vAlbum};
-function render(){clearTimeout(LOCKT);LOCK=null;shut();(VIEWS[S.v]||vMap)();lock();const gp=['map','walk','check','setup'].includes(S.v);if(gp&&S.loc){startCompass(false);gpsOn();}else if(!gp)gpsOff();turn();}
+function render(){clearTimeout(LOCKT);LOCK=null;clearTimeout(ASK);ASK=0;shut();const gp=['map','walk','check','setup'].includes(S.v);if(gp&&S.loc){startCompass(false);gpsOn();}else if(!gp)gpsOff();(VIEWS[S.v]||vMap)();lock();turn();awake();if(S.v==='walk'||S.v==='check')watchOut();else RED='';}
 function go(v,x){document.querySelectorAll('.conf').forEach(e=>e.remove());Object.assign(S,{v},x||{});save();AUTO=[];render();if(AUTO.length)play(AUTO);}
 // the same screen again, in the same place, after a setting changed
 function again(){const y=$('.main')?$('.main').scrollTop:0;AUTO=[];render();LAST=AUTO;const m=$('.main');if(m)m.scrollTop=y;}
@@ -166,7 +185,7 @@ function vSetup(){draw('g',S.met?`<div class="top"><button class="pill" data-a="
   <div class="card" id="off">${offTxt()}</div>
   <label><b>Your child's name</b><input type="text" id="nm" maxlength="16" autocomplete="off" placeholder="Type a name" value="${esc(S.name)}"></label>
   <div class="card"><h2>📍 Location</h2><p id="where">${whereTxt()}</p>${lnk(S.loc?'Try again':'Switch on location','gps')}<p style="font-size:15px">Your position stays on this phone.</p></div>
-  <div class="card d"><h2>How it works</h2><ul><li>8 stops, in any order. You carry the phone between them.</li><li>When you arrive, the page helps you check you're in the right place. Then ${esc(who())} gets the phone.</li><li>At each stop: a story, something to spot, a challenge and a photo.</li><li>Then you get one question to ask on the walk.</li></ul></div>
+  <div class="card d"><h2>How it works</h2><ul><li>8 stops, in any order. You carry the phone between them.</li><li>With location on, the phone buzzes when you arrive, and stops you if it's the wrong place. Then ${esc(who())} gets the phone.</li><li>At each stop: a story, something to spot, a challenge and a photo.</li><li>Then you get one question to ask on the walk.</li></ul></div>
   <div class="card d"><h2>Before you go</h2><ul><li>Bring cash (dirhams): most tickets are paid at the door.</li><li>Majorelle Garden is online only: tickets.jardinmajorelle.com.</li><li>Street cats and other animals: look, don't touch. Rabies exists in Morocco.</li><li>Bikes ride fast through the narrow streets. Hold hands and keep to the side.</li></ul></div>
   <button class="lnk" style="text-align:left" data-a="voice">${S.voice?'☑':'☐'} Mishmish's voice and sounds</button>
   <button class="lnk" style="text-align:left" data-a="words">${S.words?'☑':'☐'} Read along: show every word she says</button>
@@ -181,18 +200,21 @@ function vMap(){const n=suggest(),last=S.cur&&S.done[S.cur]?stop():null,A=Object
   <div class="seg" style="margin-top:6px"><button data-a="cert">🏅 Certificate</button><button data-a="album">📷 Photos</button></div>`,'');live();}
 const gmap=s=>s.ll?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=${s.id==='maj'?'driving':'walking'}">🧭 Directions in Google Maps</a>`:'';
 function vWalk(){const s=stop();draw('g',`<div class="top"><button class="pill" data-a="map">‹ Stops</button></div>`,
-  `${card(s.photo,s)}<div id="gps">${gpsBox(s)}</div>${gmap(s)}
+  `<div id="gps">${gpsBox(s)}</div>${card(s.photo,s)}${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 The phone buzzes when you arrive, while this page is open. It can\'t while the phone is locked or Google Maps is on top: come back here and it checks again.</p>':''}
   <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>
   <div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>
   <details class="card"><summary>What ${esc(who())} will be asked</summary><ul>${s.answers.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`,
   big("We've arrived: check the place",'check')+`<div class="two">${lnk('Closed or too busy: skip it','skip')}</div>`);turn();}
 /* are we in the right place? GPS for the building, the photo for the exact spot */
 function vCheck(){const s=stop();S.ui.t=S.ui.t||{};draw('g',`<div class="top"><button class="pill" data-a="walk">‹ Back</button></div>`,
-  `<h1>Are you in the right place?</h1><div id="gps">${gpsBox(s,1)}</div>
-  <div><h2>${s.ll?'Does it look like this?':'You need:'}</h2>${card(s.photo,s)}</div>
+  `<h1 id="ckh">Are you in the right place?</h1><div id="gps">${gpsBox(s,1)}</div>
+  <div><h2 id="ckq">${s.ll?'Does it look like this?':'You need:'}</h2>${card(s.photo,s)}</div>
   ${s.see.map((t,i)=>`<button class="tk ${S.ui.t[i]?'on':''}" data-a="see" data-k="${i}" aria-pressed="${!!S.ui.t[i]}"><i>${S.ui.t[i]?'✓':''}</i>${esc(t)}</button>`).join('')}
   ${s.wrong?`<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div>`:''}`,`<button class="big" id="ck" data-a="here"></button>`);checkBtn();turn();}
-function checkBtn(){const b=$('#ck');if(!b)return;const s=stop(),all=s.see.every((_,i)=>S.ui.t&&S.ui.t[i]),v=verdict(s).k;b.textContent=all?`Yes! Give the phone to ${who()}`:v==='far'||v==='other'?`We're here anyway: give it to ${who()}`:`We're here! Give the phone to ${who()}`;}
+function checkBtn(){const b=$('#ck');if(!b)return;const s=stop(),all=s.see.every((_,i)=>S.ui.t&&S.ui.t[i]),v=verdict(s).k,sure=v==='ok'&&s.gps!=='poor';
+  // GPS is sure: nothing to tick, one tap hands the phone over
+  $('.main').classList.toggle('sure',sure);$('#ckh').textContent=sure?'Yes, this is the right place!':'Are you in the right place?';if(s.ll)$('#ckq').textContent=sure?'Now stand where you can see this:':'Does it look like this?';
+  b.textContent=sure?`Give the phone to ${who()}`:all?`Yes! Give the phone to ${who()}`:v==='far'||v==='other'?`We're here anyway: give it to ${who()}`:`We're here! Give the phone to ${who()}`;}
 async function vAlbum(){draw('g',`<div class="top"><button class="pill" data-a="map">‹ Stops</button></div>`,`<h1>Photos</h1><p>These stay on this phone only.</p><div id="al" style="display:grid;gap:12px"></div><details class="cr"><summary>Who took the photos in this page</summary><p>All from Wikimedia Commons, some cropped or brightened. ${CREDITS.map(c=>`${esc(c[0])}: ${esc(c[1])}, ${c[2]}`).join('; ')}.</p></details>`,'');
   let h='';for(const s of STOPS){for(const k of ['photo-','star-']){const u=await mine(k+s.id);if(u)h+=`<figure class="pc full"><img src="${u}" alt=""><figcaption>${s.icon} ${esc(s.name)}</figcaption>${zoomB(u,s.name)}</figure>`;}}
   const el=$('#al');if(el)el.innerHTML=h||'<div class="card">No photos yet.</div>';more();}
@@ -257,14 +279,18 @@ const ACT={
   hear(){if(PAUSED){PAUSED=false;talking(true);AU.play().catch(()=>play(LAST));return;}
     if(app.classList.contains('talk')){if(!AU.paused){AU.pause();PAUSED=true;talking(false);}else hush();}else play(LAST.length?LAST:AUTO);},
   zoom(b){openPic(b.dataset.src,b.dataset.cap);},unzoom(){shutPic();},more(){const m=$('.main');const left=m.scrollHeight-m.clientHeight-m.scrollTop,st=m.clientHeight*.7;m.scrollBy({top:left<st*1.4?left:Math.round(st),behavior:'smooth'});},
-  sheet(){sheet();},shut(){shut();},unlock(){unlock();shut();},leave(){shut();go('map',{ui:{}});},
+  sheet(){sheet();},shut(){clearTimeout(ASK);ASK=0;shut();},unlock(){unlock();shut();},leave(){shut();go('map',{ui:{}});},
   words(){grab();S.words=!S.words;save();const o=$('#sheet');again();if(o)sheet();},
   gps(){grab();askGps();render();},voice(){grab();S.voice=!S.voice;save();if(!S.voice){hush();unlock();}const o=$('#sheet');again();if(o)sheet();},
   begin(){grab();go(S.met?'map':'meet',{ui:{}});},
   meet(){const k=(S.ui.k||0)+1;if(k===1)ding([523,784]);if(k>4){S.met=true;return go('rest',{ui:{}});}go('meet',{ui:{k}});},
   map(){go('map',{ui:{}});},setup(){go('setup',{ui:{}});},goto(b){go('walk',{cur:b.dataset.id,ph:0,ui:{}});},walk(){go('walk',{ui:{}});},check(){go('check',{ui:{}});},
   see(b){const k=b.dataset.k;S.ui.t=S.ui.t||{};S.ui.t[k]=!S.ui.t[k];save();const on=S.ui.t[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✓':'';checkBtn();},
-  here(){go('asleep',{ui:{}});},wake(){ding([523,784]);go('stop',{ph:0,ui:{}});},
+  // before the child gets the phone: is this really the place?
+  here(){const s=stop(),v=verdict(s);clearTimeout(ASK);ASK=0;if(wrongPlace(s,v))return wrongBox(s,v);
+    if(v.k==='none'&&S.loc&&!GERR){alertBox('mid','📡','Checking where you are…','This takes a few seconds.',lnk('Carry on without GPS','herenow'));ASK=setTimeout(()=>{ASK=0;alertBox('mid','📡',"GPS can't find you",`Look at the photo: does it match <b>${esc(s.name)}</b>?`,big('Yes, it matches','herenow')+lnk('Look at the photo again','shut'));},10000);return;}
+    ACT.herenow();},
+  dohere(b){S.arr=b.dataset.id;go('check',{cur:b.dataset.id,ph:0,ui:{}});},herenow(){S.arr=S.cur;go('asleep',{ui:{}});},wake(){ding([523,784]);go('stop',{ph:0,ui:{}});},
   skip(){S.skip[S.cur]=1;go('map',{cur:null,ui:{}});},
   next(){nextPart();},missing(){const P=parts(stop());if(P[S.ph]==='spot')return go('stop',{ph:S.ph+2,ui:{miss:1}});nextPart({miss:1});},
   back(){if(S.ph>0)go('stop',{ph:S.ph-1,ui:{}});else go('asleep',{ui:{}});},
@@ -280,7 +306,7 @@ const ACT={
 function grab(){const n=$('#nm');if(n){S.name=n.value.trim();save();}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a])ACT[b.dataset.a](b);});
 document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.photo&&i.files[0]){const id=i.dataset.photo;await keep('photo-'+id,i.files[0]);showMine('photo-'+id,'mine');play(['photo']);}else if(i.id==='nm')grab();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();gpsOff();}else if(S.loc&&['map','walk','check','setup'].includes(S.v))gpsOn();});
+document.addEventListener('visibilitychange',()=>{awake();if(document.hidden){hush();gpsOff();}else if(S.loc&&['map','walk','check','setup'].includes(S.v)){gpsOn();live();}});
 setInterval(()=>{if(S.v==='walk'||S.v==='check'||S.v==='setup')live();},15000);
 /* ---------- works without signal ---------- */
 async function offline(){if(OFF.ok||OFF.none)return;try{const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),k=new Set((await c.keys()).map(r=>new URL(r.url).pathname)),b=new URL('./',location.href).pathname;
