@@ -18,4 +18,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if
 // whoever has seen the five steps here doesn't get them again before the first trail
 if('IntersectionObserver' in window)new IntersectionObserver((L,o)=>{if(L.some(x=>x.isIntersecting)){APP.set({how:1});o.disconnect();}},{threshold:.6}).observe($('.howto'));
 show();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// the saved copy opens first; when a newer version has arrived, the page shows it straight away
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();had=true;});navigator.serviceWorker.register('sw.js').catch(()=>{});}
