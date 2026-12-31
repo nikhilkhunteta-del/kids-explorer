@@ -268,7 +268,7 @@ const STOPS=[
  quiz:["Who was Mercury?", "The speedy messenger of the gods!"],
  where:"Mercury's Pond (Estanque de Mercurio): right there as you step out of the Gothic Palace into the gardens. Stay behind the railings.",
  see:["A big square pond with a statue in the middle", "A long rocky wall behind it"],
- answers:["Spot it: the bumpy stone on the wall behind the pond.", "Challenge and question: Mercury holds a stick with little wings on top.", "The guess: the pond is about 450 years old.", "For two: carry a whispered message to a tree and back. Keep away from the pond."],
+ answers:["Spot it: the bumpy stone on the wall behind the pond.", "Challenge and question: Mercury holds a stick with little wings on top.", "The guess: the pond is about 450 years old.", "For two: carry a whispered message to a tree and back. Choose a tree close by, away from the pond, so you can see your child all the time."],
  ask:"Who was Mercury?",
  hist:["The gardens grew out of Islamic-era orchards and were transformed from the 16th century, under Charles V and especially Philip III. The Milanese architect Vermondo Resta, master of works from 1603 to 1625, began converting a stretch of the Almohad city wall into the Galería del Grutesco (Grotto Gallery) from 1612. The Mercury Pond (1570s) was a reservoir fed by the old aqueduct, the Caños de Carmona."],
  box:{"story": "See that long wall behind the pond? It used to be a battle wall, to keep enemies out!", "spotted": "A builder from Italy covered the old wall in rocky decorations!", "fact": "The water in this pond was sent all around the gardens, to keep the plants green!", "story2": "Mercury carried messages for the gods, faster than any bird. The fastest planet is named after him!"},
