@@ -34,6 +34,7 @@ header{padding:max(16px,env(safe-area-inset-top)) 16px 24px;display:grid;gap:12p
 .ph{position:relative;display:block}.ph img:first-child{display:block;width:100%;height:clamp(150px,43vw,220px);object-fit:cover;border-radius:20px}.ph .ch{position:absolute;right:4px;bottom:-8px;height:55%;width:auto}
 .ph i{position:absolute;left:8px;top:8px;font-style:normal;font-weight:800;font-size:14px;line-height:1.1;background:var(--gold);border-radius:99px;padding:6px 11px}
 .more{grid-column:1/-1;display:grid;place-content:center;text-align:center;min-height:84px;border-radius:20px;background:#eaf1fb;font-weight:700;font-size:18px}
+.grid a:nth-child(odd)+.more{grid-column:auto;align-self:start;height:clamp(150px,43vw,220px);padding:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="../engine/how.css">

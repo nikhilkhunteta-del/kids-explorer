@@ -4,7 +4,8 @@ const TRAILS=[
  {name:'British Museum',city:'London',guide:'Crumb',url:'../british-museum/',key:'crumb-british-museum-v1',photo:'img/london.webp',char:'../british-museum/chars/wave.webp'},
  {name:'Old town',city:'Marrakesh',guide:'Mishmish',url:'../marrakesh/',key:'mishmish-marrakesh-v1',photo:'img/marrakesh.webp',char:'../marrakesh/chars/wave.webp'},
  {name:'The Alcázar',city:'Seville',guide:'Pepe',url:'../alcazar/',key:'pepe-alcazar-v5',old:'pepe-alcazar-v4x',photo:'img/alcazar.webp',char:'../alcazar/chars/wave.webp'},
- {name:'City centre',city:'Seville',guide:'Lagarto',url:'../seville/',key:'lagarto-seville-v1',old:'pepe-city-v2',photo:'img/seville.webp',char:'../seville/chars/wave.webp'}
+ {name:'City centre',city:'Seville',guide:'Lagarto',url:'../seville/',key:'lagarto-seville-v1',old:'pepe-city-v2',photo:'img/seville.webp',char:'../seville/chars/wave.webp'},
+ {name:'The Alhambra',city:'Granada',guide:'Leoncito',url:'../alhambra/',key:'leoncito-alhambra-v3',photo:'img/alhambra.webp',char:'../alhambra/chars/wave.webp'}
 ];
 // why parents would use it, understood in ten seconds
 const WHY=[

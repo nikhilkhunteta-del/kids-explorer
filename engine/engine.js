@@ -265,8 +265,8 @@ const MG=T.map&&T.map.merge,inMG=s=>!!MG&&MG.ids.includes(s.id);
 const mapStops=one=>{if(one)return [one];const L=ORDER.map(find).filter(s=>s.ll);if(!MG)return L;const M=L.filter(inMG),k=M.find(s=>!S.done[s.id])||M[M.length-1];return L.filter(s=>!inMG(s)||s===k);};
 const pinT=(s,one)=>inMG(s)&&!one?MG.icon:numOf(s),pinL=(s,one)=>inMG(s)&&!one?MG.name:s.short;
 // the drawn map: real positions, north at the top, no streets
-function drawnMap(sel,tap){const L=mapStops().filter(s=>!T.map.out||s.id!==T.map.far),la=L.map(s=>s.ll[0]),lo=L.map(s=>s.ll[1]),a1=Math.max(...la),a0=Math.min(...la),o0=Math.min(...lo),o1=Math.max(...lo),W=360,H=440,px=54,pt=40,pb=52,cs=Math.cos(rad(T.map.at.lat));
-  const k=Math.min((W-2*px)/((o1-o0)*cs),(H-pt-pb)/(a1-a0)),x0=(W-(o1-o0)*cs*k)/2,P=ll=>[x0+(ll[1]-o0)*cs*k,pt+(a1-ll[0])*k],mpu=111320/k;
+function drawnMap(sel,tap){const L=mapStops().filter(s=>!T.map.out||s.id!==T.map.far),la=L.map(s=>s.ll[0]),lo=L.map(s=>s.ll[1]),a1=Math.max(...la),a0=Math.min(...la),o0=Math.min(...lo),o1=Math.max(...lo),W=360,H0=440,px=54,pt=40,pb=52,cs=Math.cos(rad(T.map.at.lat));
+  const k=Math.min((W-2*px)/((o1-o0)*cs),(H0-pt-pb)/(a1-a0)),H=Math.max(250,(a1-a0)*k+pt+pb+34),x0=(W-(o1-o0)*cs*k)/2,P=ll=>[x0+(ll[1]-o0)*cs*k,pt+(a1-ll[0])*k],mpu=111320/k;
   const n=suggest();let g='';
   const rt=L.map(s=>P(s.ll).map(v=>v.toFixed(1)).join(' '));g+=`<path d="M${rt.join('L')}" fill="none" stroke="#c9a878" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>`;
   const OFFS=T.map.offs;
@@ -313,7 +313,7 @@ function vSetup(){const p=Math.min(1,Math.max(0,(S.ui||{}).p|0)),n=suggest()||fi
     ${T.slot?`<div class="gc"><i>🕐</i><div><b>${T.slot}: your ticket time</b>We suggest the stops around it.<input type="time" id="slot" value="${slotM()==null?'':esc(S.slot)}" aria-label="${T.slot}: your ticket time"></div></div>`:''}
     ${WALK?`<div class="gc"><i>📍</i><div><b>Location</b><span id="where">${whereTxt()}</span>${S.loc&&fresh()?'':`<button class="mapb" id="gpsb" data-a="gps">${S.loc?'Try again':'Turn on location'}</button>`}<small>It buzzes when you arrive, and warns you if it's the wrong place. Your position stays on this phone.</small></div></div>`:''}
     <div class="gc"><i>📶</i><div id="off">${offTxt()}</div></div>
-    ${WALK?`<h3>A suggested route (any order works)</h3>${slot('route')}<p class="sub">${T.map.note}</p>`:''}
+    ${WALK?`<h3>A suggested route (any order works)</h3>${slot('route')}${T.map.note?`<p class="sub">${T.map.note}</p>`:''}`:''}
     <div class="two">${lnk('How it works','guide')}${S.met||nDone()?lnk('Start again from the beginning','reset'):''}</div>${dots}`,S.met?big('Back to the stops','map'):big('Next: the first stop','spage','data-p="1"'));if(WALK)mapSlot();return;}
   draw('g',top,cardL(PL(n,'walk',[n.photo,...(n.pics||[])]),n,{kick:'For the grown-up'+(RM?` · Room ${n.room}`:''),title:'Find '+n.name.replace(/^The /,'the ')})+`${RM?roomBox(n):''}<div class="card"><h2>Where to go</h2><p>${esc(n.where)}</p></div>${gc('🤝','Keep the phone until you\'re there',`Then your child gets it, and meets ${GUIDE}.`)}<div class="two">${lnk('Start somewhere else','map')}</div>${dots}`,
     WALK?big('Show me the way','goto',`data-id="${n.id}"`):big(RM?'We\'re in Room '+n.room:"We're here!",'arrived',`data-id="${n.id}"`));}
@@ -398,7 +398,7 @@ function vBye(){const ok=nDone()>=CERT;draw('',childTop(0),`<div style="margin:a
 const gain=n=>n?`<span class="gain">★ +${n}</span>`:'';
 const TWO='<span class="tag two2">👫 For two!</span>';
 // a photo that helps: a close-up, or the same photo with a ring round the thing to find
-const hintCard=(s,h,step)=>{const up=h.ring&&h.ring[1]-h.ring[2]<17,low=h.ring&&h.ring[1]+h.ring[2]>78,cap=h.cap||'It looks like this';return (up?strip(step):'')+card(h.p,s,{step:up?null:step,cap,ring:h.ring,cls:low?'nocap':''})+(low?`<p class="note">👀 ${esc(cap)}</p>`:'');};
+const hintCard=(s,h,step)=>{const up=h.up||h.ring&&h.ring[1]-h.ring[2]<17,low=h.ring&&h.ring[1]+h.ring[2]>78,cap=h.cap||'It looks like this';return (up?strip(step):'')+card(h.p,s,{step:up?null:step,cap,ring:h.ring,cls:low?'nocap':''})+(low?`<p class="note">👀 ${esc(cap)}</p>`:'');};
 const hintOf=(s,p)=>p==='q'?s.q.hint:p==='spot'?s.spot.hint||(s.close?{p:s.close,cap:s.spot.cap}:null):s.steps[+p.slice(1)].hint;
 /* one Spot it or Challenge screen, whatever its kind */
 function vDo(s,t,id,spot){const u=S.ui,p=parts(s)[S.ph],h=hintOf(s,p),miss=u.miss?`<div class="note">${esc(LINES.missing)}</div>`:'';
