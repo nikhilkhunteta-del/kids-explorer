@@ -186,7 +186,7 @@ const backP=t=>`<button class="pill bk" data-a="back" aria-label="Back">‹${t?'
 const childTop=back=>`<div class="top">${back?backP(''):''}${S.met?pawP():''}${S.met?starP():''}<span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`;
 const grownTop=t=>`<div class="top">${t}<span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`;
 /* the parts of a stop, in order: some stops have one question with a right answer (q), before or after the challenge */
-const parts=s=>{if(s.parts)return s.parts;const C=s.steps.map((_,i)=>'c'+i);return ['story','spot','spotted',...(s.q&&s.q.at!=='after'?['q']:[]),...C,...(s.q&&s.q.at==='after'?['q']:[]),'win','photo'];};
+const parts=s=>{if(s.parts)return s.parts;const A=s.steps.map((t,i)=>[t,'c'+i]),C=A.filter(a=>!a[0].x).map(a=>a[1]),X=A.filter(a=>a[0].x).map(a=>a[1]);return ['story','spot','spotted',...(s.q&&s.q.at!=='after'?['q']:[]),...C,...(s.q&&s.q.at==='after'?['q']:[]),...X,'win','photo'];};
 const STEPS=['Story','Spot it','Challenge','Photo'];
 const stepOf=p=>p==='story'?0:p[0]==='s'?1:p==='photo'?3:2;
 const stepPh=(s,k)=>{const P=parts(s);return k===0?0:k===1?1:k===3?P.length-1:3;};
@@ -413,14 +413,17 @@ function vDo(s,t,id,spot){const u=S.ui,p=parts(s)[S.ph],h=hintOf(s,p),miss=u.mis
   else if(t.k==='pick'){const W=u.w||[];if(W.length)o={...o,say:LINES[id+'-wrong'],ids:[id+'-wrong'],pose:'encourage'};
     o.mid=`${W.length&&t.head?`<p class="qh">${esc(t.head)}</p>`:''}<div class="opts ${t.opts.length===3?'o3':''}">${t.opts.map(([e,x,ph],k)=>`<button class="o ${ph?'op':''}" data-a="pick" data-k="${k}" ${W.includes(k)?'disabled':''}>${ph?`<img src="photos/${ph}.jpg" alt="">`:`<i>${W.includes(k)?'✗':e}</i>`}${esc(x)}</button>`).join('')}</div>`;}
   else if(t.k==='list'){u.t=u.t||{};const n=Object.values(u.t).filter(Boolean).length;o.mid=`<div class="opts ${t.items.length===4?'':'o3'}">${t.items.map(([e,x,ph],k)=>`<button class="o ${ph?'op':''} ${u.t[k]?'on':''}" data-a="tick" data-k="${k}" aria-pressed="${!!u.t[k]}">${ph?`<img src="photos/${ph}.jpg" alt="">`:`<i>${e}</i>`}<b>✓</b>${esc(x)}</button>`).join('')}</div>`;o.act=big(esc(t.btn),'next',n>=t.min?'':'disabled');}
+  else if(t.k==='minis'){const d=u.d||{},n=Object.keys(d).length,m=u.m!=null?t.items[u.m]:null;
+    if(m){o.say=t.lines['m'+(u.m+1)];o.ids=[id+'-m'+(u.m+1)];o.mid=`<p class="note">For your grown-up: ${esc(m[2])}</p>`;o.act=big('We did it!','minidone')+`<div class="two">${lnk('Pick another one','minis')}</div>`;}
+    else{if(n)o.ids=[];o.mid=`<div class="opts">${t.items.map(([e,x],k)=>`<button class="o ${d[k]?'on':''}" data-a="mini" data-k="${k}"><i>${e}</i><b>✓</b>${esc(x)}</button>`).join('')}</div>`;o.act=big(n?"That's enough: my stamp!":'Skip the missions','next');}}
   else if(t.k==='draw'){o.mid='<canvas class="dr" id="cv" width="800" height="800" aria-label="Star drawing: draw with your finger"></canvas>';o.act=big(esc(t.btn),'star')+`<div class="two">${lnk('Start again','wipe')}</div>`;o.after=star;}
   else if(t.k==='code'){o.mid='<canvas class="dr code" id="cv" width="960" height="640" aria-label="Three boxes: draw a picture in each one with your finger"></canvas>';o.act=big(esc(t.btn),'star')+`<div class="two">${lnk('Swap: a clean page','wipe')}</div>`;o.nocard=1;o.after=code;}
   else if(t.k==='still'){if(u.run){draw('',childTop(1),`<div style="margin:auto 0">${cat(t.pose||'think','catbig')}<div class="cd" id="cd">${t.secs}</div></div>`,'');return;}if(u.fin){o.say=t.done;o.ids=[id+'done'];o.act=big('Next','next');}else o.act=big('Go!','still');}
   else o.act=big(esc(t.btn),'next');
   if(u.miss)o.ids=['missing',...o.ids];
   const base=[].concat(t.pic||PL(s,spot?'spot':'do',[s.photo])),step=spot?1:2,X={step,cls:o.cls||'',lab:t.lab,...(t.two?{tag:TWO}:{}),...(t.cap&&!spot?{cap:t.cap}:{})};
-  const link=[h&&!u.c&&!u.r&&(!GAME[t.k]||o.hint||t.k==='count'||t.k==='num')?`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`:'',spot?lnk("Can't see it?",'missing'):T.cant&&!u.r?lnk("Can't do it today?",'missing'):''].join('');
-  draw('',childTop(1),(o.nocard?strip(step):u.c&&h?hintCard(s,h,step):cardL(base,s,X))+miss+(o.nosay?'':says(o.pose||t.pose||(spot?'point':'think'),o.say))+(o.mid||''),link&&t.k!=='climb'?/<div class="two">/.test(o.act||'')?o.act.replace(/<\/div>$/,link+'</div>'):(o.act||'')+`<div class="two">${link}</div>`:o.act||'');
+  const link=[h&&!u.c&&!u.r&&(!GAME[t.k]||o.hint||t.k==='count'||t.k==='num')?`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`:'',spot?lnk("Can't see it?",'missing'):t.k==='minis'?'':t.x?lnk('Skip this one','next'):T.cant&&!u.r?lnk("Can't do it today?",'missing'):''].join('');
+  draw('',childTop(1),(o.nocard?strip(step):u.c&&h?hintCard(s,h,step):cardL(base,s,t.k==='minis'&&u.m!=null?{...X,cap:t.items[u.m][1]}:X))+miss+(o.nosay?'':says(o.pose||t.pose||(spot?'point':'think'),o.say))+(o.mid||''),link&&t.k!=='climb'?/<div class="two">/.test(o.act||'')?o.act.replace(/<\/div>$/,link+'</div>'):(o.act||'')+`<div class="two">${link}</div>`:o.act||'');
   if(o.after)o.after();if(u.has)mine('rec-'+s.id).then(x=>{const e=$('#recp');if(e&&x)e.innerHTML=`<audio controls src="${x}"></audio>`;});AUTO=o.ids;}
 function vStop(){const s=stop();if(!s)return vMap();const P=parts(s),p=P[S.ph]||'story',u=S.ui=S.ui||{};let top=childTop(1),miss=u.miss?`<div class="note">${esc(LINES.missing)}</div>`:'';
   if(p==='story'){const two=!!s.story2,L=PL(s,'story',two?[s.photo,s.pic2||(s.pics||[])[0]||s.close]:[s.photo,...(s.pics||[])]);draw('',top,cardL(L,s,{step:0,hold:two&&S.voice&&L.length>1})+says('talk',words(s.story+(s.mid?' '+s.mid:'')+(two?' '+s.story2:''),s.box.story),'st'),big('What can I spot?','next'));AUTO=[s.id+'-story',...(s.mid?[s.id+'-mid']:[]),...(two?[s.id+'-story2']:[])];return;}
@@ -553,6 +556,7 @@ const ACT={
   step(b){const s=stop();go('stop',{ph:stepPh(s,+b.dataset.k),ui:{}});},
   skip(){S.skip[S.cur]=1;go('map',{cur:null,ui:{}});},
   closed(){const s=stop();S.shut=S.shut||{};S.shut[s.id]=day();const kid=['here','stop'].includes(S.v);if(kid)S.sleep=true;go('map',{cur:null,ui:{shut:s.name}});if(kid)play(['closed']);},
+  mini(b){go('stop',{ph:S.ph,ui:{d:S.ui.d||{},m:+b.dataset.k}});},minis(){go('stop',{ph:S.ph,ui:{d:S.ui.d||{}}});},minidone(){ding([660,880]);go('stop',{ph:S.ph,ui:{d:{...(S.ui.d||{}),[S.ui.m]:1}}});},
   next(){nextPart();},missing(){const P=parts(stop());if(P[S.ph]==='spot'){return go('stop',{ph:S.ph+(WALK&&P[S.ph+2]==='q'?3:2),ui:{miss:1}});}nextPart({miss:1});},
   back(){goBack();},
   clue(){S.ui.c=1;save();const s=stop(),p=parts(s)[S.ph];$('.main .pc').outerHTML=hintCard(s,hintOf(s,p),p==='spot'?1:2);$('#clue').remove();$('.main').scrollTo({top:0,behavior:'smooth'});},

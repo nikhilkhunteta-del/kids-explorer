@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version seville-bd37d0bb8f
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version seville-968663e5d6
 const PRE='seville-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];
