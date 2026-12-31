@@ -384,3 +384,8 @@ const SAY={
 const NAMED={"n-hello": "Hello {n}! What a lovely name, I'll remember it.", "n-wake1": "{n}! I'm back!", "n-well1": "Well done, {n}!"};
 // the short words shown in the box while the guide says all of it
 const BOX={"hello": "Shhh… I'm Leoncito, the little lion cub who lives in the Alhambra! What's your name?", "how": "Win seven stamps, and you become a Guardian of the Alhambra!"};
+
+// A secret for families who walk up from the city, before the first stop. ways: [from, to]; 'start' is before the first stop, '*' is any stop
+const SECRETS=[
+ {icon:'🔎',name:'The hidden fruit',kick:'If you walk up from the city',ways:[['start','*']],find:'A fruit is hiding all over this city! Look at street signs, posts and drain covers. Which fruit is it?',where:'all over the city centre.',secret:"A pomegranate! In Spanish it's called a granada, just like the city. On the way up you go through the Gate of the Pomegranates. Look for the stone ones on top!"}
+];

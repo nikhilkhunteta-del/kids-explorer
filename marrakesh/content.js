@@ -211,3 +211,11 @@ const BOX={"welcome": "Welcome to Marrakesh! But who's talking? Can you guess?",
 // one line about each part of town, for the list
 const HINTS={"square": "Outdoors and free, a few minutes apart", "south": "About 10 minutes' walk from each other. Tickets: bring cash", "north": "Narrow lanes north of the square. Watch out for bikes", "new": "Short taxi ride. Tickets online only, book first", "any": "Whenever you want a rest"};
 if(typeof module!=='undefined')module.exports={STOPS,SAY,NAMED,ORDER,AREAS,FX,BOX,HINTS};
+
+// Secrets to find on the longer walks, for the grown-up to read out. ways: [from, to]; '*' is any stop
+const SECRETS=[
+ {icon:'🚪',name:'Two knockers',ways:[['jemaa','bahia'],['bahia','jemaa']],find:'Can you find a door with two knockers on it?',where:"look at the old front doors along the way. Don't touch or knock.",secret:'Each one made a different sound. So the family knew who was outside, a man or a woman, before they opened the door!'},
+ {icon:'🧱',name:'Holes in the wall',ways:[['bahia','badi'],['badi','bahia']],find:'Look at the big old red walls. Can you see rows and rows of little holes?',where:'in the lane outside El Badi, and inside the palace too.',secret:'The builders made them! They squashed red earth between wooden boards, and the wooden poles left holes behind.'},
+ {icon:'🖐️',name:'The magic hand',ways:[['souk','youssef'],['youssef','souk']],find:'Look at the front doors. Can you find a door knocker shaped like a hand?',where:"the best streets for them are around Mouassine and Kaat Benahid, next to this walk. Don't touch or knock.",secret:"It's called a khamsa. That means five, like your five fingers! People believe the hand keeps the house safe."},
+ {icon:'🚕',name:'The taxi code',ways:[['*','maj'],['maj','*']],find:'What colour are the little taxis here? Are they all the same?',where:'on any big road. Look from the pavement.',secret:"Every city in Morocco has its own taxi colour! Here they're sandy yellow. In Casablanca they're red, and in Rabat they're blue."}
+];

@@ -193,3 +193,9 @@ const NAMED={'n-hello':"Hello, {n}!",'n-well1':"Well done, {n}!",'n-well2':"You 
 // the short words shown in the box on the first screens
 const BOX={welcome:"Psst! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the London mouse! What's your name?`,how:"Win four stamps, and you get your very own certificate!",rules:"Hold hands at every road. Wait for the green man. Stay close to your big human!"};
 if(typeof module!=='undefined')module.exports={STOPS,SAY,NAMED,BOX,ORDER,AREAS,HINTS,FX,CREDITS};
+
+// Secrets to find on the longer walks, for the grown-up to read out. ways: [from, to]; '*' is any stop
+const SECRETS=[
+ {icon:'👃',name:'The nose on the wall',ways:[['traf','palace'],['palace','traf'],['traf','pel'],['pel','traf']],find:"Somewhere on a big stone arch, there's a nose! Just a nose. Can you find it?",where:'walk through Admiralty Arch, between Trafalgar Square and the Mall. The nose is on the inside wall of the northernmost arch (the right-hand end, coming from Trafalgar Square), a bit higher than a grown-up\'s head.',secret:'An artist stuck copies of his own nose on walls all over London, and told nobody. People made up stories. Some said it was a spare nose for the statue of Nelson!'},
+ {icon:'📮',name:'The post box code',ways:[['picc','*'],['*','picc'],['*','traf']],find:'Every red post box has secret letters on the front. What do they say?',where:'on any red post box you pass.',secret:"They tell you who was king or queen when it was made. VR is Queen Victoria. GR is a King George. EIIR is Queen Elizabeth the Second. CIIIR is King Charles: if you find that one, it's nearly new!"}
+];

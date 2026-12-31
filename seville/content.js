@@ -322,3 +322,10 @@ const SAY={
 const NAMED={"n-wake1": "{n}! I'm back!"};
 // the short words shown in the box while the guide says all of it
 const BOX={"welcome": "Welcome to Seville! Can you guess who's talking? I've got a long snout, and lots and lots of teeth!", "hello": "It's me, Lagarto the crocodile! What's your name?", "how": "Win five stamps, and you get your very own certificate!"};
+
+// Secrets to find on the longer walks, for the grown-up to read out. ways: [from, to]; '*' is any stop. via: the Google Maps button goes past this point
+const SECRETS=[
+ {icon:'🖍️',name:'The red writing',ways:[['crocodile','triunfo'],['crocodile','giraldillo'],['crocodile','santacruz'],['crocodile','torre'],['crocodile','espana'],['giralda','santacruz']],find:'Somebody painted red letters on the Cathedral walls, hundreds of years ago! Can you find a big V, with little letters all around it?',where:'on the outside of the Cathedral, on Calle Alemanes and Avenida de la Constitución, right where you come out.',secret:'It spells VITOR, like “victory!” Long ago, when a student passed the hardest exam of all, their name was painted on a wall. Don\'t try it at home!'},
+ {icon:'🏰',name:"The Queen's sewing box",ways:[['torre','espana'],['espana','torre']],via:[37.37604,-5.99152],find:'Look for a tiny castle at the edge of the park, with little round towers.',where:'walk along the river, on Paseo de las Delicias. It takes about 2 minutes longer, and the Google Maps button goes past it.',secret:"People call it the Queen's Sewing Box. They say a queen sat here and sewed in the sunshine. But it can't be true! The castle was built fifteen years after she died."},
+ {icon:'🔠',name:'The secret code',ways:[['*','torre'],['torre','santacruz']],find:'Seville has a secret code: N, O, 8, D, O. Look on drain covers, lamp posts and signs. Who sees it first?',where:'all over the city.',secret:"The 8 is a ball of wool. In Spanish that's “madeja”. Say it fast: no-madeja-do. It sounds like “no me ha dejado”: she hasn't left me! People say a king gave Seville this code, because the city stayed his friend when his own son turned against him."}
+];

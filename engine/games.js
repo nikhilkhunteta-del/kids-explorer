@@ -73,7 +73,7 @@ const BR={ready:0,inp:[],miss:0,T:[]};
 const bellLater=(f,ms)=>BR.T.push(setTimeout(()=>{if($('.bells'))f();},ms));
 function bellStop(){BR.T.forEach(clearTimeout);BR.T=[];BR.ready=0;}
 function bellSound(b){snd(()=>{const t=AC.currentTime+.01,f0=b?660:196,len=b?1.4:2.6;[[.5,.35],[1,1],[1.19,.45],[1.5,.3],[2,.5],[2.5,.18],[3,.12]].forEach(([r,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f0*r;o.connect(g);g.connect(AC.destination);const v=.22*a*(b?.8:1),d=len/(r>1?r*.8:1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05);});});}
-function bellHit(k){bellSound(k);const e=document.querySelector(`.bell[data-k="${k}"]`);if(e){e.classList.remove('ring');void e.offsetWidth;e.classList.add('ring');}}
+function bellHit(k){bellSound(k);const e=document.querySelector(`.bell[data-k="${k}"]`);if(e){e.classList.remove('rung');void e.offsetWidth;e.classList.add('rung');}}
 function bellTune(){bellStop();const t=step_(),tune=t.tunes[S.ui.rd||0],B=document.querySelectorAll('.bell');BR.inp=[];$('#bsay').textContent='Listen…';B.forEach(x=>{x.disabled=true;});
   tune.forEach((b,i)=>bellLater(()=>bellHit(b),300+i*750));bellLater(()=>{BR.ready=1;B.forEach(x=>{x.disabled=false;});$('#bsay').textContent='Your turn! Copy the tune.';},300+tune.length*750+250);}
 // says a line, then carries on when it is over

@@ -5,8 +5,8 @@ const APP={
   KEY:'kids-explorer-v1',
   get(){try{return JSON.parse(localStorage.getItem(this.KEY)||'{}')||{};}catch(e){return {};}},
   set(x){try{localStorage.setItem(this.KEY,JSON.stringify(Object.assign(this.get(),x)));}catch(e){}},
-  /* ---------- for grown-ups: how it works. Five steps with real screens (engine/how/1.webp to 5.webp): on the front page, and once before the first trail for anyone who comes straight to a trail ---------- */
-  HOW:['You find the place','A guide tells the story','They play, and you join in','Phone back to you, walk on','They win a certificate'],
+  /* ---------- for grown-ups: how it works. Six steps with real screens (engine/how/1.webp to 6.webp): on the front page, and once before the first trail for anyone who comes straight to a trail ---------- */
+  HOW:['You find the place','A guide tells the story','They play, and you join in','They take a photo','Phone back to you, walk on','They win a certificate and a photo collage to share'],
   how(){return `<div class="howto"><div class="scr" aria-hidden="true">${this.HOW.map((t,i)=>`<img src="../engine/how/${i+1}.webp" alt="" class="${i?'':'on'}">`).join('')}</div><div class="sts">${this.HOW.map((t,i)=>`<button type="button" class="${i?'':'on'}" data-how="${i}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div>`;},
   step(h,n){h.querySelectorAll('.scr img').forEach((e,i)=>e.classList.toggle('on',i===n));h.querySelectorAll('.sts button').forEach((e,i)=>{e.classList.toggle('on',i===n);e.setAttribute('aria-pressed',i===n);});},
   guide(){const c=(i,b,s)=>`<div class="gc"><i>${i}</i><div><b>${b}</b>${s}</div></div>`;return `<div><small class="kick">For grown-ups</small><h1>How it works</h1></div>${this.how()}
@@ -27,6 +27,6 @@ const APP={
   async send(t){try{if(navigator.share){await navigator.share({text:t});return 'Thank you!';}}catch(e){if(e.name==='AbortError')return 'Not sent. Tap the button to try again.';}
     try{await navigator.clipboard.writeText(t);return 'Copied! Paste it into a message to whoever gave you the link.';}catch(e){return 'Sorry, this phone can\'t share it. A screenshot works too.';}}
 };
-/* the five steps change by themselves until one is tapped (not with reduced motion) */
+/* the six steps change by themselves until one is tapped (not with reduced motion) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(!b)return;const h=b.closest('.howto');h.dataset.held=1;APP.step(h,+b.dataset.how);});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.howto:not([data-held])').forEach(h=>{const r=h.getBoundingClientRect();if(!r.height||r.bottom<60||r.top>innerHeight-60)return;const I=[...h.querySelectorAll('.scr img')];APP.step(h,(I.findIndex(i=>i.classList.contains('on'))+1)%I.length);});},2500);

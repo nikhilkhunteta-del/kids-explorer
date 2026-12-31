@@ -347,11 +347,16 @@ function vMapWalk(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):S
   ${map?`${off.length?`<h3>Outside this map</h3>${off.map(row).join('')}`:''}<div class="two">${lnk('Change stop: see the full list','pv','data-v="list"')}</div>`
    :`${close.length?`<h3>Also close by</h3>${close.map(row).join('')}`:''}<h2 style="margin-top:4px">All the stops</h2>${A.filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<div><h3>${AREAS[a]}</h3><p class="sub">${esc(HINTS[a])}</p></div>`+STOPS.filter(s=>s.area===a).map(row).join('')).join('')}`}
   ${mapFoot()}`,'');mapSlot();live();}
-const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.gm?encodeURIComponent(s.gm[0])+'&destination_place_id='+s.gm[1]:s.ll[0]+','+s.ll[1]}&travelmode=walking">🧭 Directions in Google Maps</a>`:'';
+/* ---------- a secret to find on the way (SECRETS in content.js): one for each longer walk, read out by the grown-up. ways: [from, to]; '*' is any stop, 'start' is before the first one ---------- */
+const lastAt=()=>{const L=STOPS.filter(s=>s.ll&&S.done[s.id]>Date.now()-432e5).sort((a,b)=>S.done[b.id]-S.done[a.id])[0];return L?L.id:nDone()?'':'start';};
+const secret=s=>{if(typeof SECRETS==='undefined'||!s.ll||S.done[s.id])return null;const f=lastAt();return SECRETS.find(x=>x.ways.some(([a,b])=>(a==='*'||a===f)&&(b==='*'||b===s.id)))||null;};
+const secretBox=s=>{const x=secret(s);return x?`<div class="card sec"><small class="kick">${esc(x.kick||'A secret to find on the way')}</small><h2>${x.icon} ${esc(x.name)}</h2><p>Read this out, then put the phone away:</p><blockquote>${esc(x.find)}</blockquote>${x.where?`<p class="wh"><b>Where:</b> ${esc(x.where)}</p>`:''}<details><summary>The secret: open it when you've found it</summary><blockquote>${esc(x.secret)}</blockquote></details><p class="wh">Can't find it? Never mind, tell the secret anyway.</p></div>`:'';};
+const via=s=>{const x=secret(s);return x&&x.via?'&waypoints='+x.via.join(','):'';};
+const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.gm?encodeURIComponent(s.gm[0])+'&destination_place_id='+s.gm[1]:s.ll[0]+','+s.ll[1]}${via(s)}&travelmode=walking">🧭 Directions in Google Maps</a>`:'';
 function vWalk(){return WALK?vWalkOut():vWalkIn();}
 function vWalkOut(){const s=stop();draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
   `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
-  <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${s.ll?slot('one',s.id):''}
+  <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${secretBox(s)}${s.ll?slot('one',s.id):''}
   ${s.more?`<div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>`:''}${s.skipLbl&&!S.done[s.id]?`<div class="two">${lnk(s.skipLbl,'skip')}</div>`:''}
   ${asked(s)}${history_(s)}
   <div class="two">${lnk('Choose a different stop','map')}${lnk('Closed or too busy: skip it','skip')}</div>`,
@@ -413,9 +418,9 @@ function vDo(s,t,id,spot){const u=S.ui,p=parts(s)[S.ph],h=hintOf(s,p),miss=u.mis
   else if(t.k==='still'){if(u.run){draw('',childTop(1),`<div style="margin:auto 0">${cat(t.pose||'think','catbig')}<div class="cd" id="cd">${t.secs}</div></div>`,'');return;}if(u.fin){o.say=t.done;o.ids=[id+'done'];o.act=big('Next','next');}else o.act=big('Go!','still');}
   else o.act=big(esc(t.btn),'next');
   if(u.miss)o.ids=['missing',...o.ids];
-  const base=[].concat(t.pic||PL(s,spot?'spot':'do',[s.photo])),step=spot?1:2,X={step,cls:(o.cls||'')+(/gs|nums|opts|cnt|class="dr|recd/.test(o.mid||'')?' low':''),lab:t.lab,...(t.two?{tag:TWO}:{}),...(t.cap&&!spot?{cap:t.cap}:{})};
+  const base=[].concat(t.pic||PL(s,spot?'spot':'do',[s.photo])),step=spot?1:2,X={step,cls:o.cls||'',lab:t.lab,...(t.two?{tag:TWO}:{}),...(t.cap&&!spot?{cap:t.cap}:{})};
   const link=[h&&!u.c&&!u.r&&(!GAME[t.k]||o.hint||t.k==='count'||t.k==='num')?`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`:'',spot?lnk("Can't see it?",'missing'):T.cant&&!u.r?lnk("Can't do it today?",'missing'):''].join('');
-  draw('',childTop(1),(o.nocard?strip(step):u.c&&h?hintCard(s,h,step):cardL(base,s,X))+miss+(o.nosay?'':says(o.pose||t.pose||(spot?'point':'think'),o.say))+(o.mid||''),(o.act||'')+(link&&t.k!=='climb'?`<div class="two">${link}</div>`:''));
+  draw('',childTop(1),(o.nocard?strip(step):u.c&&h?hintCard(s,h,step):cardL(base,s,X))+miss+(o.nosay?'':says(o.pose||t.pose||(spot?'point':'think'),o.say))+(o.mid||''),link&&t.k!=='climb'?/<div class="two">/.test(o.act||'')?o.act.replace(/<\/div>$/,link+'</div>'):(o.act||'')+`<div class="two">${link}</div>`:o.act||'');
   if(o.after)o.after();if(u.has)mine('rec-'+s.id).then(x=>{const e=$('#recp');if(e&&x)e.innerHTML=`<audio controls src="${x}"></audio>`;});AUTO=o.ids;}
 function vStop(){const s=stop();if(!s)return vMap();const P=parts(s),p=P[S.ph]||'story',u=S.ui=S.ui||{};let top=childTop(1),miss=u.miss?`<div class="note">${esc(LINES.missing)}</div>`:'';
   if(p==='story'){const two=!!s.story2,L=PL(s,'story',two?[s.photo,s.pic2||(s.pics||[])[0]||s.close]:[s.photo,...(s.pics||[])]);draw('',top,cardL(L,s,{step:0,hold:two&&S.voice&&L.length>1})+says('talk',words(s.story+(s.mid?' '+s.mid:'')+(two?' '+s.story2:''),s.box.story),'st'),big('What can I spot?','next'));AUTO=[s.id+'-story',...(s.mid?[s.id+'-mid']:[]),...(two?[s.id+'-story2']:[])];return;}
