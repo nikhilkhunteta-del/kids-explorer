@@ -37,7 +37,7 @@ const STOPS=[
  find:'The tall column with a man on top and four giant lions round the bottom.',
  story:[
   "October 1805. Britain is at war with France, and everything depends on one small, seasick man: Admiral Nelson. He has already lost an arm in battle, and the sight in his right eye. [1:He wears a black patch over it.]",
-  "Off the coast of Spain, near Cape Trafalgar, he has 27 ships. The enemy has 33. Everybody expects him to line up side by side, and shoot. Instead, he sails straight into the middle of them. And it works! But an enemy with a gun, high up on a mast, picks him out and shoots him. Three hours later, he's dead. He has won.",
+  "Off the coast of Spain, near Cape Trafalgar, he has 27 ships. The enemy has 33. Everybody expects him to line up side by side, and shoot. Instead, he sails straight into the middle of them. And it works! But an enemy with a gun, high up on a mast, picks him out and shoots him. Three hours later, he's dead. But he has won.",
   "His men want to take him home, and it will take weeks. [2:So they put his body in a barrel of brandy.]",
   "London builds him this column. The lions come much, much later. [3:The sculptor used a real dead lion from the zoo, and it began to rot.]"],
  short:["Nelson wore a black patch over his blind eye.","His body came home in a barrel of brandy.","The sculptor used a real dead lion, and it began to rot."],
