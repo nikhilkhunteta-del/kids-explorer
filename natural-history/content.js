@@ -115,7 +115,7 @@ const STOPS=[
  here:"I want you to meet somebody very kind, and very round.",
  back:"Do you remember why the dodo couldn't fly? Its wings were too small!",
  story:"This is a dodo. It lived on an island called Mauritius, in the middle of the ocean. On that island, there were no lions, no cats, and no people. Nothing to be afraid of! There was fruit on the ground, so the dodo didn't need to fly. And slowly, its wings got smaller and smaller.",
- story2:"Then one day, sailors came in ships. The dodos weren't scared. They had never seen people before! They walked right up to say hello. But the ships brought pigs, and monkeys, and rats, who ate the dodos' eggs. In less than a hundred years, there wasn't a single dodo left, anywhere.",
+ story2:"Then one day, sailors came in ships. The dodos weren't scared. They had never seen people before! They walked right up to say hello. But the ships brought pigs, and monkeys, and rats, who ate the dodos' eggs. In less than a hundred years, there wasn't a single dodo left, anywhere. When the very last one of an animal is gone, for ever, we say it's extinct. Say it with me: ex-tinkt!",
  box:{story:"The dodo lived on an island with nothing to be afraid of!",story2:"Then ships came. In less than a hundred years, all the dodos were gone.",fact:"Today, people work hard so that no other animal goes the way of the dodo."},
  spot:{say:"Look at the dodo's wings. Can you find them? They're much too small to fly with!",btn:'I found a wing!',cap:'The little wing is on its side.'},
  spotted:"So tiny! That's like trying to fly with two leaves.",
@@ -168,6 +168,13 @@ const STOPS=[
 ];
 const ORDER=['whale','monkeys','tree','moon','trex','dodo','mary','steg'];
 // everything the guide says that doesn't belong to one stop. {n} is the child's name. Lines that are the same as in the British Museum trail can use the same recording
+// the big story, told once before the first stop: picture, name, what the guide says, short words
+const TALE=[
+ ["🌊","In the sea","Before we start, here's the biggest story of all. The story of everything alive! It started a very, very long time ago, in the sea. The first living things were so tiny that you couldn't see them. Even smaller than me!","The first living things were tiny, and they lived in the sea."],
+ ["🦕","Dinosaurs","Slowly, slowly, living things changed. Some grew fins, and some grew legs, and walked out onto the land. Then came the dinosaurs! They were here for millions and millions of years.","Slowly, living things changed. Some walked onto the land. Then came the dinosaurs!"],
+ ["☄️","A giant rock","Then a giant rock fell from space. Boom! Nearly all the dinosaurs died. But some small, furry animals were hiding, and they lived. Now it was their turn!","A giant rock fell from space. Nearly all the dinosaurs died, but small, furry animals lived."],
+ ["🧒","And you!","And right at the very end came people. We're the newest of all! A man called Charles Darwin worked out how living things change, bit by bit, over a very long time. And this museum is full of the clues. Let's go and find them!","Right at the end came people. We're the newest of all!"]
+];
 const SAY={
  welcome:"Psst! Down here, by your shoe! No, the other shoe! I'm very small, I've got a long tail, and I came here on the Tube. Can you guess what I am?",
  hello:`Squeak! I'm ${GUIDE}, the London mouse! I love this museum. There are whales, and dinosaurs, and a piece of the Moon! There's only one problem. Everything here is much, much bigger than me. What's your name?`,
@@ -186,7 +193,8 @@ const SAY={
  bye:"Bye-bye, explorer! Come back soon. I'll save you a crumb.",
  'bye-early':"What a lot you've seen! The rest will still be here next time. They've waited millions of years!",
  quiz:"Bonus challenge! Let's quiz your grown-up. I'll ask the questions. Do they know the answers?",
- 'quiz-right':"They got it right! Clever grown-up!",'quiz-wrong':"Oh dear! You know more than your grown-up!"
+ 'quiz-right':"They got it right! Clever grown-up!",'quiz-wrong':"Oh dear! You know more than your grown-up!",
+ retell:"What came first, and what came last? Look at the pictures, and tell your grown-up the big story!"
 };
 // short lines with the child's name. The same recordings as in the British Museum trail
 const NAMED={'n-hello':"Hello, {n}!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-cert':"{n}, this is for you!"};

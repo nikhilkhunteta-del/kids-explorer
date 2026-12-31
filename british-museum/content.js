@@ -23,8 +23,8 @@ const STOPS=[
  tip:"Go round to the side of the case, where a child can get to the front.",
  here:"We're here! See all those people? They've come to look at a broken old stone. I'll tell you why!",
  back:"Do you remember what was on the secret stone? That's right, writing!",
- story:"This stone comes from Egypt. It's more than two thousand years old. Back then, Egypt had a new king called Ptolemy. That's a funny one: you don't say the P! And guess how old he was. Only thirteen! His helpers wrote a message on this stone, to tell everybody what a good king he was.",
- story2:"But later on, people forgot how to read Egypt's picture writing. For more than a thousand years, nobody knew what it said! Then this stone was found. It has the same message three times, in three kinds of writing. And people could still read one of them. So it was the key to the secret code!",
+ story:"This stone comes from Egypt. It's more than two thousand years old. Egypt's kings were called pharaohs, and back then, there was a new one, called Ptolemy. That's a funny one: you don't say the P! And guess how old he was. Only thirteen! His helpers wrote a message on this stone, to tell everybody what a good king he was.",
+ story2:"But later on, people forgot how to read Egypt's picture writing. For more than a thousand years, nobody knew what it said! Then some soldiers found this stone, in an old wall. It has the same message three times, in three kinds of writing. And people could still read one of them. So it was the key to the secret code! Now we can read what the pharaohs wrote, all over Egypt.",
  box:{story:"This stone comes from Egypt. Its king was only thirteen!",story2:"Nobody could read the picture writing. This stone was the key to the secret code!",fact:"Code cracked! Clever people needed more than twenty years. You were much faster!"},
  spot:{say:"Look at the very top of the stone. Can you find the picture writing? Look for tiny birds!",btn:'I spotted a bird!',cap:'One of the birds is in the ring.'},
  spotted:"You've got sharp eyes! Those little pictures are called hieroglyphs. Say it with me: high-row-glifs!",
@@ -42,7 +42,7 @@ const STOPS=[
  tip:"People walk between the lions, so do the challenge to one side.",
  here:"Look up! Way, way up. Don't worry, they're friendly. I think!",
  back:"Do you remember how many legs the lion had? Five!",
- story:"These two are nearly three thousand years old. They stood at a doorway in a king's palace, in the country we now call Iraq. The king had a very long name: Ashurnasirpal! He wanted everybody who came to see him to feel as small as a mouse. I know that feeling!",
+ story:"These two are nearly three thousand years old. They stood at a doorway in a king's palace, in the country we now call Iraq. The people there were called the Assyrians, and they had one of the strongest armies in the world. Their king had a very long name: Ashurnasirpal! He wanted everybody who came to see him to feel as small as a mouse. I know that feeling!",
  story2:"Look at them closely. They've got the body of a lion, because lions are strong. They've got the wings of an eagle, because eagles are fast. And they've got the head of a man, because people are clever. The king believed they were magic, and that they'd keep every bad thing out of his palace.",
  box:{story:"They guarded a king's palace, nearly three thousand years ago!",story2:"A lion's body, an eagle's wings and a man's head. The king believed they were magic!",fact:"They've been standing still for nearly three thousand years!"},
  spot:{say:"Here's a puzzle! Stand at the side of one lion and count its legs. How many can you see? Now peek round the front, too!",btn:'I counted them!',cap:'Count the legs from the side.'},
@@ -82,7 +82,7 @@ const STOPS=[
  wrong:"No mummies? Check the number by the door: Rooms 62 and 63 are next to each other.",
  here:"In this room, we use our very softest feet and our quietest voices.",
  back:"Do you remember what Katebet's job was? She was a singer!",
- story:"This is a lady called Katebet. She lived in Egypt, more than three thousand years ago. She was a singer! She sang in a great big temple, full of music. When she was old, she died, and the people around her wanted to look after her.",
+ story:"This is a lady called Katebet. She lived in Egypt, more than three thousand years ago, when Egypt had kings called pharaohs. She was a singer! She sang in a great big temple. That's a house for a god, full of music. When she was old, she died, and the people around her wanted to look after her.",
  story2:"In Egypt long ago, people believed that after you died, you went on to another life. And you'd need your body there! So they wrapped it in lots and lots of soft cloth. We call that a mummy. They gave Katebet a beautiful golden mask, and some rings, and a little helper to take with her.",
  box:{story:"This is Katebet. She was a singer in a great big temple!",story2:"They wrapped her in soft cloth, and gave her a golden mask for her next life.",fact:"Thank you for being so gentle in here. Today you learned Katebet's name."},
  spot:{say:"Egyptian people wrapped up some animals, too. Can you find a cat? I'll wait here. Cats make me nervous!",btn:'I found a cat!',cap:'Wrapped-up cats look like this.'},
@@ -118,7 +118,7 @@ const STOPS=[
  wrong:"Chess pieces with funny faces? You're in Room 40, next door.",
  here:"The next person is a mystery. Nobody knows his name for sure. Not even me!",
  back:"Do you remember what was hiding in the king's helmet? A dragon!",
- story:"About one thousand four hundred years ago, in England, an important man died. He was probably a king. His friends pulled a whole ship out of the river and up a hill. It was longer than two London buses! They put him inside with all his treasure, and covered it with a mountain of earth.",
+ story:"About one thousand four hundred years ago, there wasn't one king of England. There were lots of little kingdoms! The people were called Anglo-Saxons. One day, an important man died. He was probably a king. His friends pulled a whole ship out of the river and up a hill. It was longer than two London buses! They put him inside with all his treasure, and covered it with a mountain of earth.",
  story2:"And there it stayed, until 1939. A lady called Edith had strange bumps in her field, and she wondered what was inside. So a man called Basil started to dig, very carefully. The wood had rotted away, but he found the shape of the ship in the sand. And in the middle: treasure!",
  box:{story:"A king was buried in a ship, longer than two London buses!",story2:"In 1939, Basil dug up a bump in Edith's field. Treasure!",fact:"The real helmet was in hundreds of tiny pieces, like the hardest jigsaw in the world!"},
  spot:{say:"Look at the face on the shiny helmet. There's a flying dragon hiding in it! Can you find it? Clue: its wings are the eyebrows.",btn:'I found the dragon!',cap:'The eyebrows are its wings. The nose is its body.'},
@@ -171,6 +171,13 @@ const STOPS=[
 ];
 const ORDER=['rosetta','lion','moai','katebet','ur','hoo','chess','ship'];
 // everything the guide says that doesn't belong to one stop. {n} is the child's name
+// the big story, told once before the first stop: picture, name, what the guide says, short words
+const TALE=[
+ ["🩺","Doctor Hans","Before we start, here's the big story. A long time ago, there was a doctor called Hans, who loved collecting things. Books, coins, shells, bones! He had more than seventy thousand things. Imagine tidying that up!","A doctor called Hans collected more than seventy thousand things!"],
+ ["🏛️","Open to all","Hans wanted everybody to see them, not just rich people. So after he died, a museum was opened, more than two hundred and fifty years ago. A museum is a house for special things. And this one is free!","So a museum was opened, more than two hundred and fifty years ago. And it's free!"],
+ ["🌍","The whole world","More and more things arrived, from all over the world. Now there are about eight million! Some were bought. Some were presents. Some were dug up out of the ground.","Now there are about eight million things, from all over the world!"],
+ ["💬","What's fair?","And some were taken from other countries, in wars, or when Britain ruled over them. Some of those countries want their things back. People are still talking about what's fair. What do you think? Come on, let's meet them!","Some things were taken from other countries, who want them back. What do you think is fair?"]
+];
 const SAY={
  welcome:"Shh! Down here! No, lower. Lower! I'm very small, I've got a long tail, and I know every secret in this museum. Can you guess what I am?",
  hello:`Squeak! I'm ${GUIDE}, the museum mouse! I live under the floor. All day long, I hear people's feet. And at night, when everybody goes home, I come out and explore! What's your name?`,
@@ -189,7 +196,8 @@ const SAY={
  bye:"Bye-bye, explorer! Come back soon. I'll save you a crumb.",
  'bye-early':"What a lot you've seen! The rest will still be here next time. They've waited thousands of years!",
  quiz:"Bonus challenge! Let's quiz your grown-up. I'll ask the questions. Do they know the answers?",
- 'quiz-right':"They got it right! Clever grown-up!",'quiz-wrong':"Oh dear! You know more than your grown-up!"
+ 'quiz-right':"They got it right! Clever grown-up!",'quiz-wrong':"Oh dear! You know more than your grown-up!",
+ retell:"How did all these things get here? Look at the pictures, and tell your grown-up the big story!"
 };
 // short lines with the child's name. A recording for one child is called audio/n-hello-maya.mp3; audio/n-hello-explorer.mp3 is for everybody else
 const NAMED={'n-hello':"Hello, {n}!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-cert':"{n}, this is for you!"};

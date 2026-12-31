@@ -23,9 +23,9 @@ const STOPS=[
  answers:["Spot it: the golden balls on the spike at the very top. Guidebooks disagree on whether to count three or four, because the top one is tiny.","Challenge: green tiles in bands near the top, criss-cross lines just under them, and curvy arches round the windows."],
  ask:"Which pattern did you like best? Why?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
- box:{story:"This is the Koutoubia tower. It's more than eight hundred years old!",spotted:"You found the golden balls!",fact:"Inside, there are ramps instead of stairs!", story2:"People say the first one pointed the wrong way. So the builders made a new one, right next door!"},
+ box:{story:"This is the Koutoubia tower. It's more than eight hundred years old!",spotted:"You found the golden balls!",fact:"Inside, there are ramps instead of stairs!", story2:"It belongs to a mosque, a place where Muslims pray. People say the first one pointed the wrong way!"},
  story:"Look up, up, up! This is the Koutoubia tower. It's more than eight hundred years old. Long ago, people sold books all around here, and that's how it got its name. You can see this tower from all over the city. So if you ever feel lost, look for the tower. That's what cats do!",
- story2:"Do you know what's on the ground beside it? The bottoms of some very old walls! They belonged to another big building, for praying, just like the one you see now. People say it pointed the wrong way, so the builders made a new one, right next door. Even grown-ups get it wrong sometimes! Five times a day, a voice calls from the tower: it's time to pray. If you hear it, stop and listen. I always do. My ears go up all by themselves!",
+ story2:"This tower belongs to a mosque. That's a place where Muslims pray, and Muslims are people who follow a religion called Islam. Two sultans built it, one after the other. A sultan is a Muslim king. Can you see the old walls on the ground? That was their first mosque! People say it pointed the wrong way, so they built another one, right next door. Even kings get it wrong sometimes! Five times a day, a voice calls from the tower: it's time to pray. If you hear it, stop and listen. My ears go up all by themselves!",
  spot:{say:"Look at the very tip of the tower. Can you spot some golden balls, one on top of the other?",btn:'I spotted them!',cap:'Look at the spike on the very top.'},
  spotted:"You found them! There's an old story that a sultan's wife gave her golden jewellery to make one of them. Nobody knows if it's true!",
  steps:[{k:'list',pic:'kout-close',min:3,cap:'Look up at the real tower too!',say:"This tower is covered in patterns! Can you find all three? Tap each one when you see it!",items:[['','Green tiles','k-tiles'],['','Criss-cross lines','k-cross'],['','Curvy arches','k-arch']],btn:"Found them all!"}],
@@ -94,9 +94,9 @@ const STOPS=[
  answers:["Spot it: painted flowers are on most of the ceilings.","Challenge: any ceiling your child likes. There's no wrong answer.", "For two: lead your child by the hand into another room, eyes shut. Watch for steps. Then swap.", "Little missions, all optional: the biggest room outside; coloured windows; the cosy corner; the garden inside a house. Each has a note for you on its screen."],
  ask:"If you had a palace, what would you paint on the ceiling?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
- box:{story:"Welcome to the Bahia Palace! Bahia means brilliant.",spotted:"Every flower was painted by hand!",fact:"In Morocco, beautiful is zween. Say it: zween!", story2:"Ba Ahmed kept adding rooms, so his palace grew into a maze. And there's hardly any upstairs!"},
+ box:{story:"Welcome to the Bahia Palace! Bahia means brilliant.",spotted:"Every flower was painted by hand!",fact:"In Morocco, beautiful is zween. Say it: zween!", story2:"The new sultan was only a boy. So his helper, Ba Ahmed, ran the whole country, and built this!"},
  story:"Welcome to the Bahia Palace! Bahia means brilliant. It belonged to the sultan's most important helper. A sultan is a kind of king. This palace has about a hundred and fifty rooms! I've had a nap in nearly all of them.",
- story2:"The helper was called Ba Ahmed. He kept adding more rooms, and more gardens, and more courtyards. He built them wherever he liked, so his palace grew into a maze! And look: there's hardly any upstairs. People say Ba Ahmed was a very big man, and he didn't like climbing stairs. So he made his palace long, instead of tall. I like that idea. Stairs are for dogs.",
+ story2:"The helper was called Ba Ahmed. More than a hundred years ago, the old sultan died, and the new sultan was only a boy. A boy, in charge of a whole country! So Ba Ahmed ran it for him. And he got very, very rich. He kept adding more rooms, and more courtyards, until his palace grew into a maze! And look: there's hardly any upstairs. People say Ba Ahmed was a very big man, and he didn't like climbing. I agree with him. Stairs are for dogs.",
  spot:{say:"Look up at the ceiling. Can you spot flowers, painted on the wood?",btn:'I spotted flowers!',cap:'Look straight up.'},
  spotted:"Beautiful! Every flower was painted by hand. And the wood comes from cedar trees, up in the mountains.",
  steps:[{k:'do',pic:'bahia',pose:'point',say:"Now you're the judge! Walk through the rooms, and look up in every one. When you find the best ceiling in the whole palace, stand right under it!",btn:'This is the best one!'},
@@ -129,9 +129,9 @@ const STOPS=[
  answers:["Spot it: the nests are big heaps of sticks on top of the walls.","Challenge: standing on one leg. Wobbling is allowed.", "For two: your child is the sultan and shows you round. You say “wow” every time. Then swap.", "Little missions, all optional: the giant pool; the garden down below; the underground rooms; the stork lookout. Each has a note for you on its screen."],
  ask:"What do you think this palace looked like when it was covered in gold?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
- box:{story:"Long ago, this palace shone with gold. Somebody still lives here!",spotted:"That's a stork's nest!",fact:"A stork is called a lak-lak. Say it fast!", story2:"The sultan was so rich that people called him the Golden One. His pool was as long as seven buses!"},
+ box:{story:"Long ago, this palace shone with gold. Somebody still lives here!",spotted:"That's a stork's nest!",fact:"A stork is called a lak-lak. Say it fast!", story2:"A sultan is a Muslim king. This one was so rich that people called him the Golden One!"},
  story:"Long ago, this palace shone with gold and marble. It took about twenty-five years to build! Then another sultan came along, and took all the shiny things away, for his own palace. Now only the walls are left. But somebody still lives here!",
- story2:"This palace belonged to a sultan called Ahmad. He was so rich that people called him the Golden One! El Badi means there is nothing else like it. In the middle, there was a pool as long as seven big buses in a line! And the gardens were down low, so when you walked along the paths, the tops of the trees were by your feet. Imagine that! You could pick an orange without stretching.",
+ story2:"This palace belonged to a sultan called Ahmad. A sultan is a Muslim king. He came to the throne after a very big battle, more than four hundred years ago. And he got so rich that people called him the Golden One! He wanted every visitor to say: wow! El Badi means there is nothing else like it. In the middle, there was a pool as long as seven big buses in a line. And the gardens were down low, so the tops of the trees were by your feet. You could pick an orange without stretching!",
  spot:{say:"Look along the tops of the walls. Can you spot a giant nest, made of sticks?",btn:'I spotted a nest!',cap:'The nests look like big piles of sticks.'},
  spotted:"That's a stork's nest! Storks are big white birds with long legs. They come back to the same nest, and make it bigger every year. If nobody's home, they've gone travelling!",
  steps:[{k:'still',pic:'badi-close',secs:10,pose:'celebrate',say:"Storks don't sing. They clap their beaks! So be a stork. Stand on one leg, and make your arms go clack, clack, clack! Can you do it for ten seconds? Tap go!",done:"Ten seconds! What an excellent stork."},
@@ -187,9 +187,9 @@ const STOPS=[
  answers:["Spot it: stars are all over the tiles, at child height. Look, don't touch.","Challenge: draw anything, the screen turns it into a star. Then find a student's room (upstairs has the best ones).", "For two: a memory game. Each of you repeats the line and adds a bit."],
  ask:"Would you like to sleep in one of those tiny rooms?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
- box:{story:"Shh, soft paws! This was a school, more than four hundred years ago.",spotted:"You found a star! These tiles are called zellij.",fact:"A book is a kitab. The students had lots of them!", story2:"The students learned by heart, out loud. So this quiet place was full of voices!"},
+ box:{story:"Shh, soft paws! This was a school, more than four hundred years ago.",spotted:"You found a star! These tiles are called zellij.",fact:"A book is a kitab. The students had lots of them!", story2:"They learned the Quran, the holy book of Islam. They said it out loud, until they knew it by heart!"},
  story:"Shh, soft paws! This was a school, more than four hundred years ago. Hundreds of students lived here, far away from home. They learned, they ate, and they slept, all in this one building. I bet one of them had a cat.",
- story2:"Some of the students came here when they were very young, and they stayed for years. Their rooms were tiny. No toys! Maybe just a mat, a lamp and a pot for cooking. They learned by heart, and said the words out loud, again and again, until they knew them. So this quiet place was full of voices! And in the middle is the pool, for washing before they prayed. It's very good for looking at yourself. Trust me.",
+ story2:"What did they learn? They learned the Quran, by heart! That's the holy book of Islam, the religion that Muslims follow. They said the words out loud, again and again, until they knew them. So this quiet place was full of voices! They learned about laws too, so they could help people decide what was fair. A sultan, a Muslim king, built it for them. Their rooms were tiny. No toys! And in the middle is a pool, for washing before they prayed. It's very good for looking at yourself. Trust me.",
  spot:{say:"Look at the little tiles, low down on the walls. Can you spot a star?",btn:'I spotted a star!',cap:'Look for a shape like this.'},
  spotted:"You found one! Every tiny piece was cut by hand, and fitted together like a jigsaw. These tiles are called zellij. Say it with me: zeh-leezh!",
  steps:[{k:'draw',pic:'youssef-close',pose:'paint',say:"Now make your own star! Draw on my screen with your finger, and watch what happens.",btn:'My star is finished!'},
@@ -223,6 +223,13 @@ const STOPS=[
  fact:"You've got a painter's eyes! In Arabic, blue is az-rak. Once, this garden was nearly knocked down. But two friends bought it, and saved it for everybody.",
  pose:"Photo time! Stand next to the bluest blue, and freeze, like a painting!"}
 ];
+// the big story, told once before the first stop: picture, name, what the guide says, short words
+const TALE=[
+ ["⛺","Tents","Before we start, here's the big story. Nearly a thousand years ago, there was no city here. Just flat, empty land! Then people came from the desert, and put up their tents. They were Muslims: people who follow a religion called Islam.","Nearly a thousand years ago, there was no city here. Just people from the desert, in tents!"],
+ ["🧱","The Red City","The tents turned into houses. The people made them out of red earth, and built a long red wall all the way round. That's why Marrakesh is called the Red City!","They built houses and walls out of red earth. That's why Marrakesh is called the Red City!"],
+ ["👑","The sultans","Soon a king lived here. A Muslim king is called a sultan. Lots of sultans came, one after another. They built a tall tower, a big school, and a palace covered in gold!","A sultan is a Muslim king. The sultans built a tall tower, a school, and a golden palace!"],
+ ["🐈","Today","Today, Morocco still has a king. And lots of families still live inside the old red walls, with their shops, and their donkeys, and their cats. So come and see what the sultans left behind!","Morocco still has a king today. Come and see what the sultans left behind!"]
+];
 const SAY={
  welcome:"Welcome to Marrakesh! Today, we're exploring a city of tall towers, palaces and twisty streets. But who's talking? Can you guess? Here's a clue. I've got whiskers, soft paws, and a very long tail!",
  reveal:"Surprise! It's me!",ask:"Now it's your turn. What's your name?",nice:"What a lovely name!",
@@ -240,7 +247,8 @@ const SAY={
  photo:"What a brilliant photo!",
  handover:"Time for my catnap. Give me to your grown-up now! Eyes up, watch out for bikes, and listen. Your grown-up has a question for you!",
  cert:"Five stamps! You're an official Marrakesh Explorer, and here's your certificate!",
- all:"Eight stamps! You found everything! Shukran for exploring with me. You're the best human I know!"
+ all:"Eight stamps! You found everything! Shukran for exploring with me. You're the best human I know!",
+ retell:"How did Marrakesh begin, and who lived here? Look at the pictures, and tell your grown-up the big story!"
 };
 // short lines with the child's name. A recording for one child is called audio/n-hello-maya.mp3; without one, the line is left out
 const NAMED={'n-hello':"Hello, {n}!",'n-wake1':"{n}! I'm awake!",'n-wake2':"Psst! {n}! Over here!",'n-wake3':"{n}! You're back!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-well3':"Clever {n}!",'n-cert':"{n}, this is for you!"};
