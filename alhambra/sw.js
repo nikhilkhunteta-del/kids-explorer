@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version alhambra-6635a7a317
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version alhambra-f7e8f4c1a8
 const PRE='alhambra-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];

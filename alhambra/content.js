@@ -392,7 +392,7 @@ const STOPS=[
 const TALE=[
  ["🏰","A fortress","Before we start, here's the big story. Long ago, a family of Muslim kings came to live on this hill. Muslims are people who follow a religion called Islam. And a Muslim king was called a sultan. First, the family built a strong fortress, to keep their enemies out.","A sultan was a Muslim king. First, his family built a strong fortress on this hill."],
  ["👑","The sultans","Then they built palaces, with gardens, pools and fountains. They called it the Alhambra. In Arabic, that means the red one, because of its red walls. The same family ruled here for more than two hundred and fifty years!","Then they built palaces. One family ruled here for more than two hundred and fifty years!"],
- ["🔑","1492: the keys","But next door, there was a bigger kingdom, with a Christian king and queen. Christians are people who follow Jesus. They were called Ferdinand and Isabella. After a long war, in 1492, the last sultan gave them the keys, and rode away.","In 1492, after a long war, the last sultan gave the keys to a Christian king and queen."],
+ ["🔑","1492: the keys","But next door, there was a bigger kingdom, with a Christian king and queen, called Ferdinand and Isabella. Christians are people who follow Jesus. After a long war, in 1492, the last sultan gave them the keys, and rode away.","In 1492, after a long war, the last sultan gave the keys to a Christian king and queen."],
  ["🌍","Today","They thought the palaces were so beautiful that they kept them. And today, people come from all over the world to see them. So as we walk, look out for who built what!","They kept the palaces, because they were so beautiful. And now you're here!"]
 ];
 const SAY={
