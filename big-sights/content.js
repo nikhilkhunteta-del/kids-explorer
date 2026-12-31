@@ -36,8 +36,8 @@ const STOPS=[
  more:"Look at the lions from the ground: they're high and slippery, and climbing wears them away. The fountains are tempting too.",
  here:"Don't be scared! These lions are very well behaved. They haven't moved for more than a hundred and fifty years.",
  back:"Do you remember how many lions look after the captain? Four!",
- story:"Look up, up, up! That's Nelson, and he was in charge of lots of ships. He was only twelve when he went to sea! He was often seasick, but he never gave up. More than two hundred years ago, there was a big war. The ruler of France, Napoleon, wanted to bring his army across the sea to Britain. So Nelson sailed out to stop his ships, near a place called Trafalgar. And he won! But he was hurt in the battle, and he died that day, on his ship. So people made this square, to remember him.",
- story2:"Now, the lions! People asked a painter called Edwin to make them. But Edwin was best at painting dogs. So he went to the zoo, and looked at lions for a very long time. The captain on the column had to wait twenty-four years for his lions! And some people still say that Edwin got the paws wrong. They look more like a cat's!",
+ story:"Look up, up, up! That's Nelson. He was only twelve when he went to sea! He was often seasick, but he never gave up. More than two hundred years ago, there was a big war. Napoleon, the ruler of France, wanted to bring his army across the sea to Britain. So Nelson stopped his ships, near a place called Trafalgar. He won! But he was hurt in the battle, and he died that day. This square was made to remember him.",
+ story2:"Now, the lions! People asked a painter called Edwin to make them. But Edwin was best at painting dogs. So he went to the zoo, and looked at lions for a very long time. Nelson had to wait twenty-four years for his lions! And some people say that Edwin got the paws wrong. They look more like a cat's!",
  box:{story:"That's Nelson. More than two hundred years ago, he won a very big sea battle!",story2:"Nelson waited twenty-four years for his lions. And their paws look like a cat's!",fact:"The column is as tall as twelve double-decker buses, one on top of the other!"},
  spot:{say:"Look at the man, right at the very top. Can you see his funny hat? It goes sideways, like a boat!",btn:'I see his hat!',cap:'His hat is wide at the sides, like a boat.'},
  spotted:"That's his captain's hat! Now look at his sleeve. One of them is empty, because he lost his arm.",
@@ -56,8 +56,8 @@ const STOPS=[
  more:"Bikes and cars use the road between the monument and the gates, so hold hands when you cross.",
  here:"Stand up straight, and brush the crumbs off. We're going to visit the King!",
  back:"Do you remember how you can tell if the King is at home? Look at the flag!",
- story:"This is Buckingham Palace, the King's house in London. His name is King Charles. But it wasn't always a palace! More than two hundred and fifty years ago, another king, called George, bought it as a family house for his wife, Queen Charlotte. They had fifteen children! Their son made it much, much bigger. And Victoria was the first queen to live here. She was only eighteen! Now it has seven hundred and seventy-five rooms. My cousin lives behind the kitchen. The cheese is excellent.",
- story2:"What does a king do all day? Long ago, kings and queens decided everything. Today, the people choose who makes the rules. But the King still has lots to do! He meets important visitors, and says thank you to people who have helped others. Hundreds of people work here with him. There are cooks, and gardeners, and even somebody who looks after more than three hundred clocks. And when something special happens, like a wedding, the family comes out on the balcony in the middle, and waves.",
+ story:"This is Buckingham Palace, the King's house in London. His name is King Charles. But it wasn't always a palace! More than two hundred and fifty years ago, another king, called George, bought it for his wife and their children. They had fifteen! Later it was made much, much bigger. Now it has seven hundred and seventy-five rooms. My cousin lives behind the kitchen. The cheese is excellent.",
+ story2:"What does a king do all day? Long ago, kings and queens decided everything. Today, the people choose who makes the rules. But the King still meets important visitors, and says thank you to people who have helped others. And when something special happens, like a wedding, his family comes out on the balcony in the middle, and waves.",
  box:{story:"A king bought this house for his wife and fifteen children! Now it has seven hundred and seventy-five rooms.",story2:"Long ago, kings decided everything. Today, the people choose who makes the rules!",fact:"The palace has seventy-eight bathrooms. That's a lot of toilet paper!"},
  spot:{say:"Look at the flag on the roof. Is it the red, white and blue one? Or a fancy one, with golden lions on it?",btn:'I see the flag!',cap:'The fancy flag has golden lions on it.'},
  spotted:"Here's the secret! Golden lions mean the King is at home. Red, white and blue means he's gone out.",
@@ -134,7 +134,7 @@ const STOPS=[
  more:"Stand by the river wall, away from the crowds. The best view is from the side.",
  here:"Do you know who that is? That's the angriest queen in the whole of London!",
  back:"Do you remember what was missing from the queen's horses? The reins!",
- story:"This is Queen Boudicca. Say it with me: boo-dik-ah! She lived nearly two thousand years ago, when London was brand new. The Romans had come over the sea, from a city called Rome. They had the biggest army in the world, and they said: this is our land now! When Boudicca's husband died, they took everything that belonged to her family. And they were very cruel to her, and to her two daughters. So Boudicca said: enough!",
+ story:"This is Queen Boudicca. Say it with me: boo-dik-ah! She lived nearly two thousand years ago, when London was brand new. The Romans had come over the sea, with a huge army, and said: this is our land now! When Boudicca's husband died, they took everything that belonged to her family. And they were very cruel to her, and to her two daughters. So Boudicca said: enough!",
  story2:"She called a huge army together. They marched to the Roman towns, and burned them down, one after another. Even London! If you dig deep under the oldest part of London, you can still find a layer of red burned earth. In the end, the Romans won. But nobody ever forgot her. And now she's right in the middle of the city that she burned!",
  box:{story:"Queen Boudicca was very angry with the Romans. She said: enough!",story2:"She burned down London! And now her statue is right in the middle of it.",fact:"Two real horses, from Queen Victoria's husband, were the models for these!"},
  spot:{say:"Look at the horses. They're running so fast! But something is missing. How does the queen steer them?",btn:'I know what\'s missing!',cap:'Look at the horses\' heads. Is anybody holding on?'},
@@ -171,10 +171,10 @@ const ORDER=['picc','traf','palace','pel','horse','ben','boud','eye'];
 // everything the guide says that doesn't belong to one stop. {n} is the child's name. Lines that are the same as in the other London trails can use the same recording
 // the big story, told once before the first stop: picture, name, what the guide says, short words
 const TALE=[
- ["🏛️","The Romans","Before we start, here's the big story. Nearly two thousand years ago, soldiers came over the sea, from a city called Rome. They were the Romans. They built a bridge across the river, and a town beside it. They called it Londinium!","Nearly two thousand years ago, the Romans built a town here. They called it Londinium!"],
- ["👑","Kings and queens","The Romans went home, but the town grew and grew. Kings and queens came to live here. They built a palace by the river, and a tower to keep their treasure in.","The town grew and grew. Kings and queens came to live here."],
- ["🔥","1666: the fire","Then, one night in 1666, a fire started in a baker's shop. The houses were made of wood, and most of the old city burned down! So people built it again, with bricks and stone.","In 1666, a fire started in a baker's shop, and most of the old city burned down!"],
- ["🚌","Today","London grew into one of the biggest cities in the world. Ships went from here to every sea, and people came here from everywhere. And there's still a king! Let's go and find the clues.","London grew into one of the biggest cities in the world. And there's still a king!"]
+ ["🏛️","The Romans","Here's the big story! Nearly two thousand years ago, soldiers came over the sea, from a city called Rome. They built a town by the river, and called it Londinium.","Nearly two thousand years ago, the Romans built a town here. They called it Londinium!"],
+ ["👑","Kings and queens","The Romans went home, but the town grew and grew. Kings and queens came to live here, and built palaces.","The town grew and grew. Kings and queens came to live here."],
+ ["🔥","1666: the fire","Then, one night in 1666, a fire started in a baker's shop. Most of the old city burned down! So people built it again, with bricks and stone.","In 1666, a fire started in a baker's shop, and most of the old city burned down!"],
+ ["🚌","Today","Today, London is one of the biggest cities in the world. And there's still a king! Let's go and find the clues.","London grew into one of the biggest cities in the world. And there's still a king!"]
 ];
 const SAY={
  welcome:"Psst! Down here, by your shoe! Mind your big feet! I'm very small, I've got a long tail, and I know every secret in London. Can you guess what I am?",
@@ -199,7 +199,7 @@ const SAY={
 // short lines with the child's name. The same recordings as in the other London trails
 const NAMED={'n-hello':"Hello, {n}!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-cert':"{n}, this is for you!"};
 // the short words shown in the box on the first screens
-const BOX={welcome:"Psst! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the London mouse! What's your name?`,how:"Win four stamps, and you get your very own certificate!",rules:"Hold hands at every road. Wait for the green man. Stay close to your big human!"};
+const BOX={welcome:"Psst! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the London mouse! What's your name?`,how:"Four things to do at every stop!",rules:"Hold hands at every road. Wait for the green man. Stay close to your big human!"};
 if(typeof module!=='undefined')module.exports={STOPS,SAY,NAMED,BOX,ORDER,AREAS,HINTS,FX,CREDITS};
 
 // Secrets to find on the longer walks, for the grown-up to read out. ways: [from, to]; '*' is any stop

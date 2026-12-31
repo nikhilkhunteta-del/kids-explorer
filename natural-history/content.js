@@ -170,10 +170,10 @@ const ORDER=['whale','monkeys','tree','moon','trex','dodo','mary','steg'];
 // everything the guide says that doesn't belong to one stop. {n} is the child's name. Lines that are the same as in the British Museum trail can use the same recording
 // the big story, told once before the first stop: picture, name, what the guide says, short words
 const TALE=[
- ["🌊","In the sea","Before we start, here's the biggest story of all. The story of everything alive! It started a very, very long time ago, in the sea. The first living things were so tiny that you couldn't see them. Even smaller than me!","The first living things were tiny, and they lived in the sea."],
- ["🦕","Dinosaurs","Slowly, slowly, living things changed. Some grew fins, and some grew legs, and walked out onto the land. Then came the dinosaurs! They were here for millions and millions of years.","Slowly, living things changed. Some walked onto the land. Then came the dinosaurs!"],
- ["☄️","A giant rock","Then a giant rock fell from space. Boom! Nearly all the dinosaurs died. But some small, furry animals were hiding, and they lived. Now it was their turn!","A giant rock fell from space. Nearly all the dinosaurs died, but small, furry animals lived."],
- ["🧒","And you!","And right at the very end came people. We're the newest of all! A man called Charles Darwin worked out how living things change, bit by bit, over a very long time. And this museum is full of the clues. Let's go and find them!","Right at the end came people. We're the newest of all!"]
+ ["🌊","In the sea","Here's the biggest story of all! It started a very, very long time ago, in the sea. The first living things were so tiny that you couldn't even see them.","The first living things were tiny, and they lived in the sea."],
+ ["🦕","Dinosaurs","Slowly, living things changed. Some grew legs, and walked out onto the land. Then came the dinosaurs! They were here for millions and millions of years.","Slowly, living things changed. Some walked onto the land. Then came the dinosaurs!"],
+ ["☄️","A giant rock","One day, a giant rock fell from space. Boom! Nearly all the dinosaurs died. But some small, furry animals lived.","A giant rock fell from space. Nearly all the dinosaurs died, but small, furry animals lived."],
+ ["🧒","And you!","And right at the very end came people. We're the newest of all! This museum is full of clues. Let's go and find them!","Right at the end came people. We're the newest of all!"]
 ];
 const SAY={
  welcome:"Psst! Down here, by your shoe! No, the other shoe! I'm very small, I've got a long tail, and I came here on the Tube. Can you guess what I am?",
@@ -199,5 +199,5 @@ const SAY={
 // short lines with the child's name. The same recordings as in the British Museum trail
 const NAMED={'n-hello':"Hello, {n}!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-cert':"{n}, this is for you!"};
 // the short words shown in the box on the first screens
-const BOX={welcome:"Psst! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the London mouse! What's your name?`,how:"Win four stamps, and you get your very own certificate!",rules:"Use soft feet. Look with your eyes, not your paws. Stay close to your big human!"};
+const BOX={welcome:"Psst! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the London mouse! What's your name?`,how:"Four things to do at every stop!",rules:"Use soft feet. Look with your eyes, not your paws. Stay close to your big human!"};
 if(typeof module!=='undefined')module.exports={STOPS,SAY,NAMED,BOX,CLOSED,ORDER,AREAS,HINTS,FX,CREDITS};

@@ -45,7 +45,7 @@ function next(t){if(t!==TOK)return;const id=QUEUE.shift();if(!id){talking(false)
   AU.onended=end;AU.onerror=()=>{if(over)return;over=true;phone(id,t);};AU.src=`audio/${f}.mp3`;
   const p=AU.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&t===TOK){over=true;talking(false);}});}
 // the story has two parts: the photo and the short words change with the second one
-function cue(id){const n=/^tale(\d)$/.exec(id);if(n&&S.v==='tale'){const k=n[1]-1,b=$('.talkrow.st');document.querySelectorAll('.tl div').forEach((d,i)=>d.classList.toggle('on',i===k));if(!S.words&&b){b.querySelector('.say').outerHTML=bubble(TALE[k][3]);talking(true);more();}return;}
+function cue(id){const n=/^tale(\d)$/.exec(id);if(n&&S.v==='tale'){const k=n[1]-1,b=$('.talkrow.st');document.querySelectorAll('.tl .s4 div').forEach((d,i)=>d.classList.toggle('on',i===k));if(!S.words&&b){b.querySelector('.say').outerHTML=bubble(TALE[k][3]);talking(true);more();}return;}
   if(!/-story2?$/.test(id)||S.v!=='stop')return;const two=id.endsWith('2'),f=$('.pc[data-n]'),s=stop();if(f){const I=[...f.querySelectorAll('img')],k=I.findIndex(i=>i.classList.contains('on')),n=two?1:0;if(k!==n)slide(f,n-k);}
   if(!S.words){const b=$('.talkrow.st');if(b){b.querySelector('.say').outerHTML=bubble(two?s.box.story2:s.box.story);talking(true);more();}}}
 function phone(id,t){if(!('speechSynthesis' in window)||!VO){pickVoice();if(!VO)return talking(false);}
@@ -220,7 +220,7 @@ function closeOver(){dropPic();shut();if(OVER&&!CLOSING){CLOSING=true;setTimeout
 function again(){const y=$('.main')?$('.main').scrollTop:0;AUTO=[];render();LAST=AUTO;const m=$('.main');if(m)m.scrollTop=y;}
 /* ---------- listen first: story, spotted and stamp fact, the first time only ---------- */
 let LOCK=null,LOCKT=null;
-function lockKey(){if(!S.voice||S.v!=='stop'||!stop())return null;const p=parts(stop())[S.ph],k={story:'story',spotted:'spotted',win:'fact'}[p];return k&&!(S.heard||{})[S.cur+':'+k]?S.cur+':'+k:null;}
+function lockKey(){if(S.voice&&S.v==='tale'&&!S.met&&!S.ui.re)return (S.heard||{}).tale?null:'tale';if(!S.voice||S.v!=='stop'||!stop())return null;const p=parts(stop())[S.ph],k={story:'story',spotted:'spotted',win:'fact'}[p];return k&&!(S.heard||{})[S.cur+':'+k]?S.cur+':'+k:null;}
 function lock(){LOCK=lockKey();if(!LOCK)return;const b=$('.act .big');if(!b){LOCK=null;return;}b.dataset.orig=b.innerHTML;b.textContent='🎧 Listen to '+GUIDE+' first…';b.disabled=true;b.classList.add('locked');
   document.querySelectorAll('.steps button:not([disabled])').forEach(x=>{x.disabled=true;x.dataset.lk=1;});
   // never stuck: if the sound can't play, the button opens anyway after the time it would have taken
@@ -238,7 +238,7 @@ function sheet(){const old=$('#sheet .in'),y=old?old.scrollTop:0;shut();const s=
   ${s?`<div class="card"><h2>Where is it?</h2><p>${RM?`<b>Room ${s.room}.</b> `:''}${esc(s.where)}</p></div>${asked(s)}${history_(s)}`:''}
   <h3>All the stops: tap one to go there</h3><div class="chips">${ORDER.map((i,k)=>{const x=find(i);return `<button class="${S.done[i]?'ok':''} ${s&&s.id===i?'on':''}" data-a="goto" data-id="${i}"><b>${S.done[i]?'✓':k+1}</b><span>${esc(x.short)}${RM?`<small>${isShut(x)?'Closed':'Room '+x.room}</small>`:''}</span></button>`;}).join('')}</div>
   <h3>Change of plan</h3>${cur&&!WALK?`<button class="opt" data-a="closed">🚪 ${RM?'This room is closed':"It's closed today"}</button>`:''}${cur?`<button class="opt" data-a="skip">⏭️ Skip this stop</button>`:''}${S.v!=='map'?`<button class="opt" data-a="map">🗺️ Choose another stop</button>`:''}
-  ${nDone()?`<button class="opt" data-a="endday">🏁 We're done for today<small>You can carry on another day: the stamps are kept.</small></button>`:''}
+  ${nDone()?`<button class="opt" data-a="endday">🏁 We're done for today<small>You can carry on another day: the stamps are kept.</small></button>`:''}${S.met||nDone()?`<button class="opt" data-a="reset">🔄 Start this trail again<small>Clears its stamps and stars. Your photos stay.</small></button>`:''}
   <h3>Settings</h3>${togg()}
   <button class="opt" data-a="setup">⚙️ ${WALK?'Location, no signal and tips':'This trail: tips and no signal'}</button>
   <h3>More</h3><button class="opt" data-a="guide">📖 How it works</button>${nDone()?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute. It helps us make it better.</small></button>`:''}<a class="opt lk" href="../start/#places">🌍 All the trails</a></div>`;
@@ -400,7 +400,7 @@ function vAsleep(){draw('n','',night(`Shh! ${GUIDE} is asleep.`,'','wake'),big(S
 // the big story of the whole place: before the first stop, and from the notebook. With ui.re the child tells it back
 function vTale(){const re=S.ui.re;draw('',childTop(1),`<h1 class="tlh">${re?'Now you tell it!':'The big story'}</h1><div class="how tl"><div class="s4">${TALE.map(([e,t],i)=>`<div><em>${i+1}</em><i>${e}</i><b>${esc(t)}</b></div>`).join('')}</div></div>${says(re?'encourage':'talk',re?LINES.retell:words(TALE.map(t=>t[2]).join(' '),TALE[0][3]),re?'':'st')}`,
   re?big('I told it!','taletold')+lnk('Hear it again first','tale'):S.met?big('Carry on','carry')+lnk('Now I tell it','retell'):big("Let's go exploring!",'met'));AUTO=re?['retell']:TALE.map((_,i)=>'tale'+(i+1));}
-function vHere(){const s=stop();if(!s)return vMap();const w=S.ui.woke,l0=S.ui.back&&S.ui.back!==s.id?find(S.ui.back):null,l=l0&&l0.back?l0:null;draw('',childTop(1),cardL(PL(s,'here',[s.photo,...(s.pics||[])]),s,{kick:"We're here!"})+says('wave',(l?l.back+' ':'')+s.here),big("Let's explore!",'start'));AUTO=[...(w?[wakeId()]:[]),...(l?[l.id+'-back']:[]),s.id+'-here'];}
+function vHere(){const s=stop();if(!s)return vMap();const w=S.ui.woke,l0=S.ui.back&&S.ui.back!==s.id?find(S.ui.back):null,l=l0&&l0.back?l0:null;draw('',childTop(1),cardL(PL(s,'here',[s.photo,...(s.pics||[])]),s)+says('wave',(l?l.back+' ':'')+s.here),big("Let's explore!",'start'));AUTO=[...(w?[wakeId()]:[]),...(l?[l.id+'-back']:[]),s.id+'-here'];}
 const wakeId=()=>{const k='n-wake'+(1+S.n%(T.wakes||3));return NAMED[k]&&clip(k)?k:'wake';};
 function vRest(){draw('n',`<div class="top"><span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`,night(`Give me to ${GU('your grown-up')}! ${hearB()}`,T.rest),big('Grown-up: where next?','map'));AUTO=['handover'];}
 function vBye(){const ok=nDone()>=CERT;draw('',childTop(0),`<div style="margin:auto 0;display:grid;gap:14px">${cat('wave','catbig')}<div class="talkrow solo">${bubble(ok?LINES.bye:LINES['bye-early'])}</div></div>`,`<div class="duo"><button class="big w" data-a="cert">🏅 Certificate</button><button class="big w" data-a="album">📷 Photos</button></div>${big('Carry on exploring','map')}`);AUTO=[ok?'bye':'bye-early'];}

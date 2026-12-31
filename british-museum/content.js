@@ -173,10 +173,10 @@ const ORDER=['rosetta','lion','moai','katebet','ur','hoo','chess','ship'];
 // everything the guide says that doesn't belong to one stop. {n} is the child's name
 // the big story, told once before the first stop: picture, name, what the guide says, short words
 const TALE=[
- ["🩺","Doctor Hans","Before we start, here's the big story. A long time ago, there was a doctor called Hans, who loved collecting things. Books, coins, shells, bones! He had more than seventy thousand things. Imagine tidying that up!","A doctor called Hans collected more than seventy thousand things!"],
- ["🏛️","Open to all","Hans wanted everybody to see them, not just rich people. So after he died, a museum was opened, more than two hundred and fifty years ago. A museum is a house for special things. And this one is free!","So a museum was opened, more than two hundred and fifty years ago. And it's free!"],
- ["🌍","The whole world","More and more things arrived, from all over the world. Now there are about eight million! Some were bought. Some were presents. Some were dug up out of the ground.","Now there are about eight million things, from all over the world!"],
- ["💬","What's fair?","And some were taken from other countries, in wars, or when Britain ruled over them. Some of those countries want their things back. People are still talking about what's fair. What do you think? Come on, let's meet them!","Some things were taken from other countries, who want them back. What do you think is fair?"]
+ ["🩺","Doctor Hans","Here's the big story! Long ago, a doctor called Hans loved collecting things. Books, coins, shells, bones! He had more than seventy thousand. Imagine tidying that up!","A doctor called Hans collected more than seventy thousand things!"],
+ ["🏛️","Open to all","Hans wanted everybody to see them. So after he died, a museum was opened, more than two hundred and fifty years ago. And it's free!","So a museum was opened, more than two hundred and fifty years ago. And it's free!"],
+ ["🌍","The whole world","Now there are about eight million things, from all over the world. Some were bought, some were presents, and some were dug up.","Now there are about eight million things, from all over the world!"],
+ ["💬","What's fair?","And some were taken from other countries, who want them back. People are still talking about what's fair. What do you think? Come on, let's meet them!","Some things were taken from other countries, who want them back. What do you think is fair?"]
 ];
 const SAY={
  welcome:"Shh! Down here! No, lower. Lower! I'm very small, I've got a long tail, and I know every secret in this museum. Can you guess what I am?",
@@ -202,5 +202,5 @@ const SAY={
 // short lines with the child's name. A recording for one child is called audio/n-hello-maya.mp3; audio/n-hello-explorer.mp3 is for everybody else
 const NAMED={'n-hello':"Hello, {n}!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-cert':"{n}, this is for you!"};
 // the short words shown in the box on the first screens
-const BOX={welcome:"Shh! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the museum mouse! What's your name?`,how:"Win four stamps, and you get your very own certificate!",rules:"Use soft feet. Look with your eyes, not your paws. Stay close to your big human!"};
+const BOX={welcome:"Shh! Down here! Can you guess what I am?",hello:`Squeak! I'm ${GUIDE}, the museum mouse! What's your name?`,how:"Four things to do at every stop!",rules:"Use soft feet. Look with your eyes, not your paws. Stay close to your big human!"};
 if(typeof module!=='undefined')module.exports={STOPS,SAY,NAMED,BOX,CLOSED,ORDER};
