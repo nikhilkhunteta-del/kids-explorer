@@ -413,7 +413,7 @@ function vDo(s,t,id,spot){const u=S.ui,p=parts(s)[S.ph],h=hintOf(s,p),miss=u.mis
   else if(t.k==='still'){if(u.run){draw('',childTop(1),`<div style="margin:auto 0">${cat(t.pose||'think','catbig')}<div class="cd" id="cd">${t.secs}</div></div>`,'');return;}if(u.fin){o.say=t.done;o.ids=[id+'done'];o.act=big('Next','next');}else o.act=big('Go!','still');}
   else o.act=big(esc(t.btn),'next');
   if(u.miss)o.ids=['missing',...o.ids];
-  const base=[].concat(t.pic||PL(s,spot?'spot':'do',[s.photo])),step=spot?1:2,X={step,cls:(o.cls||'')+(/gs|nums|opts|cnt|class="dr|recd/.test(o.mid||'')?' low':''),lab:t.lab,...(t.two?{tag:TWO}:{}),...(t.cap?{cap:t.cap}:{})};
+  const base=[].concat(t.pic||PL(s,spot?'spot':'do',[s.photo])),step=spot?1:2,X={step,cls:(o.cls||'')+(/gs|nums|opts|cnt|class="dr|recd/.test(o.mid||'')?' low':''),lab:t.lab,...(t.two?{tag:TWO}:{}),...(t.cap&&!spot?{cap:t.cap}:{})};
   const link=[h&&!u.c&&!u.r&&(!GAME[t.k]||o.hint||t.k==='count'||t.k==='num')?`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`:'',spot?lnk("Can't see it?",'missing'):T.cant&&!u.r?lnk("Can't do it today?",'missing'):''].join('');
   draw('',childTop(1),(o.nocard?strip(step):u.c&&h?hintCard(s,h,step):cardL(base,s,X))+miss+(o.nosay?'':says(o.pose||t.pose||(spot?'point':'think'),o.say))+(o.mid||''),(o.act||'')+(link&&t.k!=='climb'?`<div class="two">${link}</div>`:''));
   if(o.after)o.after();if(u.has)mine('rec-'+s.id).then(x=>{const e=$('#recp');if(e&&x)e.innerHTML=`<audio controls src="${x}"></audio>`;});AUTO=o.ids;}
@@ -520,6 +520,7 @@ function nextPart(ui,skipQ){const s=stop(),P=parts(s);let to=S.ph+1,g=0;if(skipQ
   if(P[to]==='spotted')g=award('s:'+s.id,1);
   if(P[to]==='win'){const nw=!S.done[s.id];S.done[s.id]=S.done[s.id]||Date.now();delete S.skip[s.id];S.last=s.id;S.n++;g=award('w:'+s.id,3);if(nw)ding([659,784,988,1319]);}
   go('stop',{ph:to,ui:{...(ui||{}),...(g?{g}:{})}});}
+let PICKED='';// a quick double tap on a choice counts once
 const ACT={
   // a recorded clip stops and carries on from the same word; the phone's own voice can only start again
   hear(){if(PAUSED){PAUSED=false;talking(true);AU.play().catch(()=>play(LAST));return;}
@@ -552,7 +553,7 @@ const ACT={
   clue(){S.ui.c=1;save();const s=stop(),p=parts(s)[S.ph];$('.main .pc').outerHTML=hintCard(s,hintOf(s,p),p==='spot'?1:2);$('#clue').remove();$('.main').scrollTo({top:0,behavior:'smooth'});},
   answer(b){const k=+b.dataset.k,o=stop().q.opts[k];if(o[2]){ding([660,880]);if(T.quick)return nextPart();S.ui.ok=1;}else{ding([300,240]);S.ui.w=[...(S.ui.w||[]),k];}save();const y=$('.main').scrollTop;AUTO=[];render();$('.main').scrollTop=y;play(AUTO);},
   pick(b){const t=step_(),k=+b.dataset.k,o=t.opts[k],spot=parts(stop())[S.ph]==='spot';if(t.ok!=null&&k!==t.ok){ding([300,240]);S.ui.w=[...(S.ui.w||[]),k];return again_();}
-    ding([660]);b.classList.add('on');setTimeout(()=>{if(o[3]&&!spot){S.ui.r=o[3];top_();}else nextPart(o[3]?{sp:o[3]}:null);},350);},
+    const at=S.cur+S.ph;if(PICKED===at)return;PICKED=at;ding([660]);b.classList.add('on');setTimeout(()=>{PICKED='';if(S.v!=='stop'||S.cur+S.ph!==at)return;if(o[3]&&!spot){S.ui.r=o[3];top_();}else nextPart(o[3]?{sp:o[3]}:null);},350);},
   tick(b){const k=b.dataset.k,s=stop(),t=step_();S.ui.t=S.ui.t||{};const on=S.ui.t[k]=!S.ui.t[k];save();ding([on?740:440]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('.act .big').disabled=Object.values(S.ui.t).filter(Boolean).length<t.min;},
   wipe(){$('#cv')._base();},star(){const c=$('#cv');c.toBlob(async b=>{if(b)await put('star-'+S.cur,b);nextPart();},'image/png');},
   still(){countdown();},...GACT,
