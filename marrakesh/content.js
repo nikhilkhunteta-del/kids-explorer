@@ -43,7 +43,7 @@ const STOPS=[
  see:["A huge, flat, open space full of people","Green umbrellas, and carts piled high with fruit"],
  wrong:"If you're in a narrow covered street, you're in the souks: the square is to the south.",
  more:"Keep well away from the snake charmers and the men with monkeys: the animals are often badly treated, and they ask for money for photos. Hold hands: it's crowded, and bikes cross the square.",
- answers:["Spot it: the juice carts stand in long rows.","Challenge: any sounds are fine. Hold his hand while his eyes are shut.", "For two: you tell a story together, one bit each."],
+ answers:["Spot it: the juice carts stand in long rows.","Challenge: any sounds are fine. Hold your child's hand while their eyes are shut.", "For two: you tell a story together, one bit each."],
  ask:"What was the funniest sound you heard?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
  box:{story:"This is Jemaa el-Fna, the noisiest square in Marrakesh!",spotted:"Yum, you found one!",fact:"Bezzaf means lots and lots. What super ears!", story2:"Storytellers stopped at the most exciting part. So everybody had to come back tomorrow!"},
@@ -67,7 +67,7 @@ const STOPS=[
  pics:["tea-2"],
  where:"Any café or rooftop, whenever you want a rest. Ask for one mint tea (in French: un thé à la menthe). Ask them to pour it at the table, from high up.",
  see:["A teapot and small glasses","Fresh green mint"],wrong:"",
- more:"It's very hot, and usually very sweet: you can ask for sugar on the side. It's made with green tea, so there's some caffeine: a small, cooled-down taste is plenty for him. No tea for him? He can still watch it being poured.",
+ more:"It's very hot, and usually very sweet: you can ask for sugar on the side. It's made with green tea, so there's some caffeine: a small, cooled-down taste is plenty for a child. No tea for your child? Watching it being poured is enough.",
  answers:["Spot it: mint leaves in the glass or the teapot.","Challenge: small bubbles on top, made by pouring from high up. If they didn't pour it, you can."],
  ask:"What did the tea smell like?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
@@ -90,8 +90,8 @@ const STOPS=[
  where:"The entrance is on Rue Riad Zitoun el Jdid, about 15 minutes' walk from the main square. Go through the garden path to the first rooms with painted ceilings.",
  see:["A shady garden with tall trees and a tiled floor","Rooms all round it, with painted wooden ceilings"],
  wrong:"If the palace has no roof and is mostly bare walls, you're at El Badi, the other palace.",
- more:"Usually open 9:00 to 17:00. Google lists Friday as 9:00 to 12:00, so check if you're going on Friday 25 December. Bring cash. It's busiest from mid-morning. Some rooms may be closed for repairs.",
- answers:["Spot it: painted flowers are on most of the ceilings.","Challenge: any ceiling he likes. There's no wrong answer.", "For two: lead your child by the hand into another room, eyes shut. Watch for steps. Then swap.", "Little missions, all optional: the biggest room outside; coloured windows; the cosy corner; the garden inside a house. Each has a note for you on its screen."],
+ more:"Usually open 9:00 to 17:00. Google lists Friday as 9:00 to 12:00, so check if you're going on a Friday. Bring cash. It's busiest from mid-morning. Some rooms may be closed for repairs.",
+ answers:["Spot it: painted flowers are on most of the ceilings.","Challenge: any ceiling your child likes. There's no wrong answer.", "For two: lead your child by the hand into another room, eyes shut. Watch for steps. Then swap.", "Little missions, all optional: the biggest room outside; coloured windows; the cosy corner; the garden inside a house. Each has a note for you on its screen."],
  ask:"If you had a palace, what would you paint on the ceiling?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
  box:{story:"Welcome to the Bahia Palace! Bahia means brilliant.",spotted:"Every flower was painted by hand!",fact:"In Morocco, beautiful is zween. Say it: zween!", story2:"Ba Ahmed kept adding rooms, so his palace grew into a maze. And there's hardly any upstairs!"},
@@ -125,7 +125,7 @@ const STOPS=[
  where:"The ruined palace in the Kasbah, near Place des Ferblantiers. Go in, and walk through to the giant open courtyard.",
  see:["Orange trees growing in big sunken gardens","High, bare walls the colour of sand, with no roof"],
  wrong:"If you see painted ceilings, you're at the Bahia Palace.",
- more:"Usually open 9:00 to 17:00. Bring cash. The garden beds are deep drops with no fence, so hold hands near the edges. The storks may be away in December, but the nests stay all year.",
+ more:"Usually open 9:00 to 17:00. Bring cash. The garden beds are deep drops with no fence, so hold hands near the edges. The storks may be away in winter, but the nests stay all year.",
  answers:["Spot it: the nests are big heaps of sticks on top of the walls.","Challenge: standing on one leg. Wobbling is allowed.", "For two: your child is the sultan and shows you round. You say “wow” every time. Then swap.", "Little missions, all optional: the giant pool; the garden down below; the underground rooms; the stork lookout. Each has a note for you on its screen."],
  ask:"What do you think this palace looked like when it was covered in gold?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
@@ -159,7 +159,7 @@ const STOPS=[
  see:["Bunches of coloured wool or scarves hanging above your heads","A narrow street with small shops on both sides"],
  wrong:"If you see mostly slippers, lamps or spices, you're close: ask a shopkeeper for «Souk Sebbaghine» or «Souk des Teinturiers».",
  more:"GPS is often wrong in these narrow streets, so trust the photo. Bikes come fast: walk close to the wall and hold hands. If someone offers to guide you, they'll usually want paying: a smile and «la, shukran» (no, thank you) is enough.",
- answers:["Spot it: look above the shops.","Challenge: any three colours. Then he asks the price of something small. You don't have to buy it.", "For two: I spy, with colours. Three guesses each."],
+ answers:["Spot it: look above the shops.","Challenge: any three colours. Then your child asks the price of something small. You don't have to buy it.", "For two: I spy, with colours. Three guesses each."],
  ask:"What would you buy if you had a hundred dirhams?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
  box:{story:"Welcome to the souks! A souk is a market.",spotted:"It's like a rainbow on a washing line!",fact:"You're a real market explorer!", story2:"Long ago, the colours came from plants, stones and even insects!"},
@@ -210,7 +210,7 @@ const STOPS=[
  see:["A bright blue house with a pool in front","Tall cactuses and yellow pots"],
  wrong:"If you're at a big brick building with no garden, that's the Yves Saint Laurent Museum, a few doors away.",
  more:"Tickets are sold online only, at tickets.jardinmajorelle.com, with a time slot. Book before you go. Open from 8:00.",
- answers:["Spot it: the tall cactuses are near the blue house. No touching: they're sharp.","Challenge: any blue he chooses."],
+ answers:["Spot it: the tall cactuses are near the blue house. No touching: they're sharp.","Challenge: any blue your child chooses."],
  ask:"If you made your own colour, what would you call it?",
  // the short words shown in the box; Mishmish says all of story, spotted and fact
  box:{story:"A painter made this garden. This colour is called Majorelle blue!",spotted:"That's a big one!",fact:"You've got a painter's eyes! Blue is az-rak.", story2:"He brought plants from all over the world. Later, two friends saved the garden!"},
