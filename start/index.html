@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Explorer: turn sightseeing into your child's adventure</title>
+<meta name="description" content="Exploring trails for children aged 5 to 8. A cheeky guide gives them stories, secrets to find and challenges to win.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16305c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Kids Explorer">
+<style>
+@font-face{font-family:B2;font-weight:500;src:url(../engine/fonts/baloo-2-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:B2;font-weight:700;src:url(../engine/fonts/baloo-2-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:B2;font-weight:800;src:url(../engine/fonts/baloo-2-latin-800-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#1f2a44;--night:#16305c;--cream:#fff6e4;--gold:#ffc24b;--goldd:#c98612;--red:#c8372d;--teal:#12706f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--night)}body{margin:0;color:var(--ink);font:500 18px/1.4 B2,system-ui,sans-serif}
+button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:4px solid #2b7de0;outline-offset:3px}
+.page{max-width:560px;margin:0 auto;background:var(--cream);overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance}
+/* dusk over all the cities at once */
+.hero{position:relative;color:#fff;background:linear-gradient(#16305c 0,#22548a 38%,#7fb0b0 62%,#ffcf73 82%,#ffb648 100%);padding:max(18px,env(safe-area-inset-top)) 20px 0;overflow:hidden}
+.hero h1{font-size:clamp(36px,10.6vw,54px);margin-top:4px}.hero .ages{display:inline-block;font-weight:700;font-size:16px;background:#ffffff24;border-radius:99px;padding:4px 14px}
+.hero .lead{font-size:19px;font-weight:500;line-height:1.3;margin-top:10px;max-width:24em}
+.big{display:grid;place-content:center;text-align:center;background:var(--gold);color:var(--ink);font-weight:800;font-size:22px;line-height:1.1;border-radius:20px;min-height:62px;padding:8px 18px;box-shadow:0 5px 0 var(--goldd);text-decoration:none;width:100%}.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--goldd)}
+.hero .big{margin-top:16px}
+.bub{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:10px 16px;margin-top:20px;font-weight:700;font-size:18px;line-height:1.25;min-height:88px;display:grid;align-content:center;box-shadow:0 4px 14px #0003;z-index:2}.bub b{color:var(--red)}
+.bub::after{content:'';position:absolute;bottom:-13px;left:var(--at,50%);margin-left:-13px;border:13px solid transparent;border-top-color:#fff;border-bottom:0;transition:left .25s}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;display:block}
+.gang{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:16px -14px 0;padding-bottom:10px;z-index:1}
+.gang button{flex:1 1 0;max-width:138px;margin:0 -4px;position:relative}.gang img{display:block;width:100%;height:150px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 4px #0005)}
+.gang .on img{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
+.gang button::after{content:attr(data-n);display:block;font-weight:800;font-size:16px;color:#fff;text-align:center;padding-top:2px}
+.gang.hint button:nth-child(2) img{animation:hop 2.6s ease-in-out 1s 2}@keyframes hop{0%,60%,100%{transform:none}70%{transform:translateY(-16px)}80%{transform:none}88%{transform:translateY(-7px)}}
+section{padding:28px 20px 6px}section>h2{font-size:31px}
+.city{font-size:17px;font-weight:800;color:var(--red);margin:22px 0 0}
+.trail{position:relative;display:block;text-decoration:none;margin:10px 0 26px;border-radius:26px;background:var(--night);color:#fff;box-shadow:0 8px 22px #16305c40}
+.trail .ph{display:block;height:200px;border-radius:26px 26px 0 0;overflow:hidden}.trail .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.trail .ch{position:absolute;right:6px;top:78px;width:124px;height:150px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 5px #0007)}
+.trail .tx{display:block;padding:14px 18px 16px}.trail h3{font-size:26px;padding-right:118px}.trail p{margin-top:8px;font-size:18px;line-height:1.3}
+.trail .go{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-weight:800;color:var(--gold);font-size:18px}.trail .go i{font-style:normal;background:#ffffff1f;color:#fff;border-radius:99px;padding:2px 12px;font-size:15px}
+.trail:active{transform:scale(.985)}
+.why{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}.why li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:8px 0}.why li:nth-child(even){grid-template-columns:1fr 96px}.why li:nth-child(even) img{order:2}.why img{width:96px;height:112px;object-fit:contain}.why h3{font-size:23px}.why p{margin-top:4px;line-height:1.3}
+.band{background:var(--teal);color:#fff;margin-top:22px;padding:26px 20px 30px}.band h2{font-size:28px}.band p{margin:8px 0 16px;font-size:18px}
+.foot{padding:22px 20px max(26px,env(safe-area-inset-bottom));background:var(--night);color:#dfe8f7;font-size:16px;display:grid;gap:6px}.foot a,.foot button{color:#fff;font-weight:700;text-decoration:underline;min-height:44px;text-align:left;display:flex;align-items:center}
+.cont{display:grid;grid-template-columns:1fr;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;margin-top:16px;text-decoration:none;box-shadow:0 8px 24px #0004}.cont img{width:100%;height:150px;object-fit:cover;display:block}.cont div{padding:12px 16px 18px}.cont h2{font-size:25px}.cont p{margin:4px 0 12px}
+/* how it works */
+#how{background:#16305c;color:#fff;min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 18px 26px;display:grid;gap:12px;align-content:start}#how h1{font-size:34px}#how h3{font-size:19px;color:#ffe2a6;margin-top:8px}.kick{color:#ffe2a6;font-weight:700;font-size:16px;display:block}
+.gol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:8px}.gol li{counter-increment:n;background:#0e2348;border-radius:16px;padding:10px 14px 10px 52px;position:relative;font-weight:700;line-height:1.3}.gol li::before{content:counter(n);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:#ffffff2b;text-align:center;line-height:28px;font-weight:800}
+.gc{display:grid;grid-template-columns:36px 1fr;gap:10px;background:#0e2348;border-radius:16px;padding:10px 14px;font-size:16px;line-height:1.3}.gc i{font-style:normal;font-size:26px;line-height:1.1}.gc b{display:block;font-size:18px;font-weight:800}
+@media (min-width:480px){.gang img{height:180px}.trail .ph{height:240px}.trail .ch{top:112px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="page" id="home"></main>
+<main class="page" id="how" hidden></main>
+<script src="trails.js"></script>
+<script src="../engine/common.js"></script>
+<script src="front.js"></script>
+</body>
+</html>

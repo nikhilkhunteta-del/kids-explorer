@@ -1,3 +1,7 @@
+// All the words of Mishmish's Marrakesh trail
+const GUIDE='Mishmish',PLACE='Marrakesh';
+const ORDER=['kout','jemaa','tea','bahia','badi','souk','youssef','maj'];
+const CREDITS=[['Koutoubia','Misa.stefanovic.07','CC BY-SA 4.0'],['Koutoubia, the top','JasmineartGallery','CC BY-SA 4.0'],['Koutoubia and palm trees','Jakub Hałun','CC BY 4.0'],['Jemaa el-Fna at sunset','Herokk','CC BY-SA 4.0'],['Teapot and glass','الحمازي','CC BY-SA 4.0'],['Bahia Palace hall','Dahbi fatima zahrae','CC BY-SA 4.0'],['Lane to El Badi','Draceane','CC BY-SA 4.0'],['Giralda','Benjamin Smith','CC BY-SA 4.0'],['Jemaa el-Fna','Jakub Hałun','CC BY 4.0'],['Juice cart, El Badi Palace','Draceane','CC BY-SA 4.0'],['Tea on a tray','Munfarid1','CC BY-SA 4.0'],['Glass of mint tea','Adam Harangozó','CC BY-SA 4.0'],['Bahia Palace garden','Dahbi fatima zahrae','CC BY-SA 4.0'],['Bahia Palace ceilings','Vassia Atanassova (Spiritia)','CC BY-SA 4.0'],['Storks on the nest','Jakub Hałun','CC BY 4.0'],['Storks on the wall','Elgaard','CC BY-SA 4.0'],['Dyers\' souk','Laurenz','CC BY-SA 2.5'],['Red wool','Urbain J. Kinet','no known restrictions'],['Ben Youssef courtyard','Ymblanter','CC BY-SA 4.0'],['Ben Youssef tiles','Elena Tatiana Chis','CC BY-SA 4.0'],['Majorelle blue house','FriedrichFrisch','CC BY-SA 4.0'],['Majorelle cactuses','Thibdx','CC BY 4.0'],['Majorelle pots','Luc Viatour','CC BY-SA 3.0']];
 const AREAS={square:'Around the main square',south:'South: the palaces',north:'North: the souks',new:'New town (short taxi)',any:'Any café, any time'};
 // ll: [lat, lon] of the place; r: how close (metres) counts as "here"
 // which part of each photo shows in the square card (the whole photo opens with a tap)
@@ -184,32 +188,26 @@ const STOPS=[
 const SAY={
  welcome:"Welcome to Marrakesh! Today, we're exploring a city of tall towers, palaces and twisty streets. But who's talking? Can you guess? Here's a clue. I've got whiskers, soft paws, and a very long tail!",
  reveal:"Surprise! It's me!",ask:"Now it's your turn. What's your name?",nice:"What a lovely name!",
- day:"What a day, explorer! Look what you did! This certificate is for you.",
+ bye:"What a day, explorer! Look what you did!",'bye-early':"What a day, explorer! Look what you did!",
  wrong:"Nearly! Have a little think, and try again.",right:"That's right! Clever you!",
  quiz:"Bonus challenge! Let's quiz your grown-up. I'll ask the questions. Do they know the answers?",
  'quiz-right':"They got it right! Clever grown-up!",'quiz-wrong':"Oh dear! You know more than your grown-up!",
- 'name-hello':"Hello, Armaan!",
  hello:"Meow! I'm Mishmish. I'm a street cat, and I know every corner of Marrakesh. Mishmish means apricot. Can you guess why? Look at my fur!",
  how:"Here's how we explore! First, I tell you a story. Next, you spot something. Then comes a challenge. And last, a photo of you!",
- how2:"Every stop wins you a stamp, and lots of stars. At the end, you get your very own explorer certificate. Win all eight stamps, and it turns to gold!",
+ how2:"Every stop wins you a stamp, and lots of stars. At the end, you get your very own explorer certificate.",
  cats:"One more thing. You'll see lots of cats in Marrakesh, and they're all my cousins! You can say hello, but don't stroke them. Ready? Yalla! That means: let's go!",
- 'name-wake1':"Armaan! I'm awake!",
- 'name-wake2':"Psst! Armaan! Over here!",
- 'name-wake3':"Armaan! You're back!",
  wake:"Meow! I'm awake!",
- 'name-well1':"Well done, Armaan!",
- 'name-well2':"You did it, Armaan!",
- 'name-well3':"Clever Armaan!",
  stamp:"Here's your stamp!",
  missing:"It's hiding today! Never mind. Old places need a rest sometimes. The stamp is still yours!",
  photo:"What a brilliant photo!",
  handover:"Time for my catnap. Give me to your grown-up now! Eyes up, watch out for bikes, and listen. Your grown-up has a question for you!",
- 'name-cert':"Armaan, this is for you!",
- cert:"Five stamps! You're an official Marrakesh Explorer, and here's your certificate! Keep going. Three more stamps, and it turns to gold!",
- gold:"Eight stamps! You found everything! Look, your certificate has turned to gold! You're a Gold Marrakesh Explorer. Shukran for exploring with me. You're the best human I know!"
+ cert:"Five stamps! You're an official Marrakesh Explorer, and here's your certificate!",
+ all:"Eight stamps! You found everything! Shukran for exploring with me. You're the best human I know!"
 };
+// short lines with the child's name. A recording for one child is called audio/n-hello-maya.mp3; without one, the line is left out
+const NAMED={'n-hello':"Hello, {n}!",'n-wake1':"{n}! I'm awake!",'n-wake2':"Psst! {n}! Over here!",'n-wake3':"{n}! You're back!",'n-well1':"Well done, {n}!",'n-well2':"You did it, {n}!",'n-well3':"Clever {n}!",'n-cert':"{n}, this is for you!"};
 // the short words for the first screens
-const BOX={"welcome": "Welcome to Marrakesh! But who's talking? Can you guess?", "hello": "Surprise! I'm Mishmish. It means apricot! What's your name?", "how": "Win all eight stamps, and your certificate turns to gold!", "cats": "Say hello to my cousins, but don't stroke them!"};
+const BOX={"welcome": "Welcome to Marrakesh! But who's talking? Can you guess?", "hello": "Surprise! I'm Mishmish. It means apricot! What's your name?", "how": "Win five stamps, and you get your very own certificate!", "cats": "Say hello to my cousins, but don't stroke them!"};
 // one line about each part of town, for the list
 const HINTS={"square": "Outdoors and free, a few minutes apart", "south": "About 10 minutes' walk from each other. Tickets: bring cash", "north": "Narrow lanes north of the square. Watch out for bikes", "new": "Short taxi ride. Tickets online only, book first", "any": "Whenever you want a rest"};
-if(typeof module!=='undefined')module.exports={STOPS,SAY,AREAS,FX,BOX,HINTS};
+if(typeof module!=='undefined')module.exports={STOPS,SAY,NAMED,ORDER,AREAS,FX,BOX,HINTS};
