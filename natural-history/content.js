@@ -150,7 +150,7 @@ const STOPS=[
  where:"The Earth Hall, by the Exhibition Road entrance, on the other side of the museum from the whale. Follow the signs to the Earth Hall or the Red Zone.",
  see:["A dinosaur skeleton with big plates along its back","A long escalator going up into a giant metal globe"],
  wrong:"If you see the whale, you're in Hintze Hall. Follow the signs to the Earth Hall.",
- here:"This is Sophie. She looks spiky, but she only ate plants. Phew!",
+ here:"This is Sophie. Very spiky! But Sophie only ate plants. Phew!",
  back:"Do you remember what was on the end of the Stegosaurus's tail? Spikes!",
  story:"This is a Stegosaurus, and the people who work here call it Sophie. Sophie lived a hundred and fifty million years ago, and ate plants all day long. Most dinosaur skeletons have lots of bits missing. But Sophie has nearly every bone. It's one of the best ones in the whole world!",
  story2:"Look at the big plates on Sophie's back. What were they for? Maybe to show off, maybe to keep warm. People are still arguing about it! And look how small the head is. Sophie was as heavy as a rhino, but the brain inside was only as big as a plum. So Sophie wasn't very good at sums. But with a tail like that, you don't need to be!",
