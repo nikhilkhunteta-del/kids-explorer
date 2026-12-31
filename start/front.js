@@ -1,7 +1,7 @@
 'use strict';
 /* Page 1: why, and how it works. Page 2 (#places): where are you going today? The same for everyone; a trail already started says so on its own picture. */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=s=>document.querySelector(s);
-const saved=t=>{try{const d=JSON.parse(localStorage.getItem(t.key)||'null');return d?{n:Object.keys(d.done||{}).length,met:!!d.met||Object.keys(d.done||{}).length>0}:null;}catch(e){return null;}};
+const saved=t=>{try{const d=JSON.parse(localStorage.getItem(t.key)||(t.old&&localStorage.getItem(t.old))||'null');return d?{n:Object.keys(d.done||{}).length,met:!!d.met||Object.keys(d.done||{}).length>0}:null;}catch(e){return null;}};
 const so=t=>{const s=saved(t);return !s||!s.met?'':s.n?`${s.n} stamp${s.n===1?'':'s'}, carry on`:'Carry on';};
 const PICK='<a class="big" href="#places">Choose a place</a>';
 $('#home').innerHTML=`<header><div class="bar"><b>Kids Explorer</b><span>Ages 5 to 8</span></div><h1>Turn sightseeing into your child’s adventure</h1>

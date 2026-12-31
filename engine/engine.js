@@ -1,18 +1,25 @@
 'use strict';
 /* The program behind every trail. Each trail has its own folder with content.js (words), trail.js (settings), audio.js (list of clips), photos, audio, chars and frames.
-   Two kinds of trail: 'walk' (outdoors: map and GPS) and 'place' (one building: room numbers and photos). */
-const $=s=>document.querySelector(s),app=$('#app'),WALK=T.kind==='walk';
+   Two kinds of trail: 'walk' (outdoors: map and GPS) and 'place' (one building: photos, and room numbers unless T.norooms).
+   The challenges with more than one button are in games.js. */
+const $=s=>document.querySelector(s),app=$('#app'),WALK=T.kind==='walk',RM=!WALK&&!T.norooms;
 const loc=s=>esc(s.es).replace(/ · ([^·]+)$/,' · <bdi>$1</bdi>');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CERT=T.cert,ALL=STOPS.length;
 const LINES={...SAY};
-STOPS.forEach(s=>{const L={story:s.story,story2:s.story2,spot:s.spot.say,spotted:s.spotted,fact:s.fact,here:s.here,back:s.back,pose:s.pose,quiz:s.quiz[0]};if(s.q)L.q=s.q.say;s.steps.forEach((t,i)=>{L['c'+(i+1)]=t.say;if(t.done)L['c'+(i+1)+'done']=t.done;});for(const k in L)LINES[s.id+'-'+k]=L[k];});
+// every spoken line has a name: <stop>-story, <stop>-spot, <stop>-c1… and <stop>-c1-right for the extra lines of a step
+const reg=(id,t)=>{LINES[id]=t.say;if(t.done)LINES[id+'done']=t.done;for(const k in t.lines||{})LINES[id+'-'+k]=t.lines[k];(t.opts||[]).forEach(o=>{if(o[4])LINES[id+'-'+o[3]]=o[4];});};
+STOPS.forEach(s=>{const L={story:s.story,mid:s.mid,story2:s.story2,spotted:s.spotted,fact:s.fact,here:s.here,back:s.back,pose:s.pose,quiz:s.quiz[0]};if(s.q)L.q=s.q.say;for(const k in L)LINES[s.id+'-'+k]=L[k];reg(s.id+'-spot',s.spot);s.steps.forEach((t,i)=>reg(s.id+'-c'+(i+1),t));});
 const PREVIEW=!/(^|\.)github\.io$|^localhost$/.test(location.hostname); // inside Claude there is no GPS, sharing or saving for no signal
 /* ---------- saved state: this trail's own, plus what all trails share (the child's name, voice, "how it works" seen) ---------- */
 const KEY=T.key;
 const NEW=()=>({ver:T.ver,name:'',voice:true,words:false,loc:null,done:{},skip:{},shut:{},reach:{},star:{},stars:0,met:false,sleep:false,certseen:false,allseen:false,heard:{},last:null,v:'setup',cur:null,ph:0,ui:{},n:0,at:0});
 let S=NEW();
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(S,j);S.ver=j.ver;}}catch(e){}
+// stamps, stars and photos from the older page of the same trail are carried over, once
+let OLD=null;if(T.old&&!S.at)try{const d=JSON.parse(localStorage.getItem(T.old.key)||'null'),p=JSON.parse(localStorage.getItem('pepe-explorer')||'null')||{};
+  if(p.name)S.name=p.name;if(p.voice===false)S.voice=false;
+  if(d&&d.done){STOPS.forEach(s=>{if(d.done[s.id]){S.done[s.id]=typeof d.done[s.id]==='number'&&d.done[s.id]>1e9?d.done[s.id]:Date.now();S.star['s:'+s.id]=1;S.star['w:'+s.id]=3;}});const n=Object.keys(S.done).length;S.stars=Math.max(d.stars||0,n*4);S.met=!!(p.metG&&p.metG[T.old.guide])||n>0;S.sleep=S.met;S.certseen=n>=T.cert;S.allseen=n>=STOPS.length;if(S.met)S.v='map';OLD=1;}}catch(e){}
 if(!S.name.trim()&&APP.get().name)S.name=APP.get().name;
 const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const find=id=>STOPS.find(s=>s.id===id),stop=()=>find(S.cur);
@@ -65,7 +72,7 @@ function verdict(s){if(!s.ll)return {k:'any'};if(!fresh()||POS.old)return {k:'no
   if(d<=s.r+Math.min(a,250))return {k:'mid',...r};
   return {k:'far',...r};}
 function gpsBox(s,arrive){if(!s.ll)return '';
-  const poor=s.gps==='poor'?'<small class="full">⚠️ GPS is often wrong in these narrow streets. Trust the photo more than the dot.</small>':s.gps==='ok'?'':'';
+  const poor=s.gps==='poor'?`<small class="full">⚠️ ${T.poor||'GPS is often wrong in these narrow streets.'} Trust the photo more than the dot.</small>`:s.gps==='ok'?'':'';
   if(GERR==='none')return `<div class="gps"><span class="ar">📍</span><div><b>No GPS here</b><small>${PREVIEW?'This is the preview inside Claude, where GPS is blocked. It works on the real web page.':'This browser can\'t share a location. Use the photo and the directions.'}</small></div></div>`;
   if(GERR==='denied')return `<div class="gps mid"><span class="ar">📍</span><div><b>Location is switched off</b><small>I need it to check you're in the right place. To allow it: tap the icon left of the web address, then Permissions, Location, Allow. Then tap below.</small></div><button class="lnk full" style="color:var(--teal2)" data-a="gps">I've allowed it: try again</button></div>`;
   if(!S.loc)return `<div class="gps mid"><span class="ar">📍</span><div><b>Turn on location</b><small>So I can check you're in the right place${arrive?'':', and buzz when you arrive'}.</small></div><button class="mapb full" data-a="gps">📍 Turn on location</button></div>`;
@@ -76,7 +83,7 @@ function gpsBox(s,arrive){if(!s.ll)return '';
   if(v.k==='other')return `<div class="gps bad"><span class="ar">✋</span><div><b>This looks like ${esc(v.o.name)}</b><small>${esc(s.name)} is ${mtxt(v.d)} away.</small></div>${S.done[v.o.id]?'':`<button class="lnk full" style="color:var(--teal2)" data-a="goto" data-id="${v.o.id}">Do ${esc(v.o.name)} now instead</button>`}${poor}</div>`;
   if(v.k==='mid')return `<div class="gps mid"><span class="ar">🤏</span><div><b>Close, but GPS isn't sure</b><small>About ${mtxt(v.d)} from the middle of ${esc(s.name)}. ${acc} Use the photo to decide.</small></div>${poor}</div>`;
   const far=v.d>30000;
-  return `<div class="gps ${arrive&&!far?'bad':''}"><span class="ar">${far?'✈️':'🚶'}</span><div><b>${mtxt(v.d)} away${v.d<6000?` · about ${walkT(v.d)} min walk`:''}</b><small>${far?`GPS is working. It helps once you're in ${PLACE}.`:'Follow Google Maps to get there.'}</small></div>${arrive&&!far?'<small class="full">So this probably isn\'t the right place yet.</small>':''}${poor}</div>${arrive&&!far?gmap(s):''}`;}
+  return `<div class="gps ${arrive&&!far?'bad':''}"><span class="ar">${far?'✈️':'🚶'}</span><div><b>${mtxt(v.d)} away${v.d<6000?` · about ${walkT(v.d)} min walk`:''}</b><small>${far?`GPS is working. It helps once you're in ${PLACE}.`:s.inside?'Follow the words and the photo below.':'Follow Google Maps to get there.'}</small></div>${arrive&&!far?'<small class="full">So this probably isn\'t the right place yet.</small>':''}${poor}</div>${arrive&&!far?gmap(s):''}`;}
 function live(force){ // refresh only the GPS parts, so nothing jumps while someone is reading
   const g=$('#gps');if(g){const s=stop(),h=gpsBox(s,S.v==='check');if(force||g.dataset.h!==h){g.dataset.h=h;g.innerHTML=h;}if(S.v==='check')checkBtn();watchOut();}
   {const b=$('#gpsb');if(b&&S.loc&&fresh())b.remove();}
@@ -88,14 +95,14 @@ let MT=0;
 /* ---------- alerts for the grown-up: you've arrived, or this isn't the place ---------- */
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}};
 function alertBox(kind,icon,title,text,btns){dropPic();shut();const d=document.createElement('div');d.id='sheet';d.className='al '+kind;d.innerHTML=`<div class="in" role="alertdialog" aria-label="${esc(title)}"><div class="ic">${icon}</div><h2>${esc(title)}</h2><p>${text}</p>${btns}</div>`;document.body.append(d);}
-const placeText=(s,v)=>`${v.k==='other'?`GPS says you're at <b>${esc(v.o.name)}</b>. `:''}<b>${esc(s.name)}</b> is ${mtxt(v.d)} away.${s.gps==='poor'?' But GPS is often wrong in these narrow streets, so look at the photo too.':''}`;
+const placeText=(s,v)=>`${v.k==='other'?`GPS says you're at <b>${esc(v.o.name)}</b>. `:''}<b>${esc(s.name)}</b> is ${mtxt(v.d)} away.${s.gps==='poor'?` But ${(T.poor||'GPS is often wrong in these narrow streets.').replace(/\.$/,'')}, so look at the photo too.`:''}`;
 // only when the stop is further away than the GPS could be wrong by
 const wrongPlace=(s,v)=>(v.k==='other'||v.k==='far')&&v.d>s.r+v.a+(s.gps==='poor'?60:0);
 let RED='',ASK=0;
 function watchOut(){const s=stop();if(!s||!s.ll||!S.loc)return;const v=verdict(s);
   if(S.arr===s.id&&v.d>s.r+v.a+80){S.arr=null;save();}
   if(S.v==='walk'&&v.k==='ok'&&S.arr!==s.id){S.arr=s.id;save();buzz([250,120,250,120,500]);ding([660,880,1175,880,1175]);
-    return s.gps==='poor'?alertBox('mid','🤏','You should be there!',`GPS says you're at <b>${esc(s.name)}</b>, but it's often wrong in these narrow streets. Check it against the photo.`,big('Check the photo','check')+lnk('Keep walking','shut'))
+    return s.gps==='poor'?alertBox('mid','🤏','You should be there!',`GPS says you're at <b>${esc(s.name)}</b>, but it can be wrong here. Check it against the photo.`,big('Check the photo','check')+lnk('Keep walking','shut'))
       :alertBox('ok','✅',"You've arrived!",`GPS says you're at <b>${esc(s.name)}</b>, the right place.`,big('Show me where to stand','check')+lnk('Keep walking','shut'));}
   if(S.v==='check'){if(ASK&&v.k!=='none')return ACT.here();
     if(v.k==='ok'&&S.arr!==s.id){S.arr=s.id;save();buzz([250,120,250]);ding([660,880,1175]);}
@@ -119,12 +126,21 @@ const isShut=s=>room(s).k==='shut'&&!S.done[s.id];
 /* ---------- which stop next? outdoors: the nearest one that's probably open. Indoors, or with no GPS: the suggested order, from where they are ---------- */
 const left=()=>ORDER.map(find).filter(s=>!S.done[s.id]&&!S.skip[s.id]&&!isShut(s));
 const hour=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60;};
-const openNow=s=>{const h=hour();return h>=s.open[0]&&h<=s.open[1];};
+const openNow=s=>{if(!s.open)return true;const h=hour();return h>=s.open[0]&&h<=s.open[1];};
+// a chain: stops inside one ticket, always in order, and all of them once the first is done. T.slot: the chain has an entry time
+const slotM=()=>S.slot&&S.slotd===day()?+S.slot.slice(0,2)*60+ +S.slot.slice(3):null;
 function suggest(){const L=left();if(!L.length)return null;
   if(WALK){let O=L.filter(s=>s.ll&&openNow(s));if(!O.length)O=L.filter(s=>s.ll);if(!O.length)return L[0];
-    if(near())return O.slice().sort((a,b)=>dist(POS.ll,a.ll)-dist(POS.ll,b.ll))[0];return O[0];}
+    const CH=T.chain||[],C=L.filter(s=>CH.includes(s.id));
+    if(C.length){if(CH.some(i=>S.done[i]))return C[0];const m=slotM(),w=m==null?null:m-hour()*60,X=O.filter(s=>!CH.includes(s.id));
+      if(w!=null&&w<=25&&w>-60)return C[0];if(w!=null&&w>25&&X.length)O=X;else O=O.filter(s=>!CH.includes(s.id)||s===C[0]);}
+    const n=near()?O.slice().sort((a,b)=>dist(POS.ll,a.ll)-dist(POS.ll,b.ll))[0]:O[0];
+    return n===C[0]&&T.before&&L.find(s=>s.id===T.before)||n;}
   const i=ORDER.indexOf(S.last);return i<0?L[0]:L.find(s=>ORDER.indexOf(s.id)>i)||L[0];}
+function slotNote(){const m=slotM();if(m==null||!T.chain||T.chain.some(i=>S.done[i]))return '';const w=Math.round(m-hour()*60);if(w<-60)return '';return `<div class="note">🕐 ${w>25?`${T.slot} at ${S.slot}: ${w>=60?Math.floor(w/60)+' h ':''}${w%60} min to go.`:w>0?`${T.slot} at ${S.slot}. Walk to the entrance now.`:`${T.slot}: your time was ${S.slot}. Go straight there.`}</div>`;}
 /* ---------- photos and drawings, kept on this phone only ---------- */
+async function carryPhotos(){try{const o=await new Promise((ok,no)=>{const r=indexedDB.open('pepe-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=no;}),g=k=>new Promise(r=>{const q=o.transaction('p').objectStore('p').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r();});
+  for(const s of STOPS)for(const [a,b] of [['','photo-'],['~draw','star-'],['~rec','rec-']]){const x=await g(s.id+a);if(x)await put(b+s.id,x);}o.close();}catch(e){}}
 const DB=new Promise((ok,no)=>{try{const r=indexedDB.open(T.db,1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no();}catch(e){no();}});DB.catch(()=>{});
 const MINE={};
 async function mine(id){if(MINE[id])return MINE[id];try{const d=await DB;const b=await new Promise(r=>{const q=d.transaction('p').objectStore('p').get(id);q.onsuccess=()=>r(q.result);q.onerror=()=>r();});if(b)return MINE[id]=URL.createObjectURL(b);}catch(e){}}
@@ -134,7 +150,7 @@ async function keep(id,file){const im=new Image(),u=URL.createObjectURL(file);aw
 /* ---------- building blocks ---------- */
 let AUTO=[];
 const MORE='<button class="more" id="more" data-a="more" aria-label="Scroll down to see more" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
-function draw(cls,top,main,act){hush();clearInterval(SLT);app.className=cls;app.innerHTML=`<div class="zel"></div>${top}<div class="mid"><div class="main">${main}</div>${MORE}</div>${act?`<div class="act">${act}</div>`:''}`;
+function draw(cls,top,main,act){hush();bellStop();if(REC&&!S.ui.on)GACT.recstop();clearInterval(SLT);app.className=cls;app.innerHTML=`<div class="zel"></div>${top}<div class="mid"><div class="main">${main}</div>${MORE}</div>${act?`<div class="act">${act}</div>`:''}`;
   $('.main').addEventListener('scroll',more,{passive:true});more();setTimeout(more,80);slides();}
 // the bouncing arrow: there is more to see further down
 function more(){const m=$('.main'),b=$('#more');if(m&&b)b.hidden=m.scrollHeight-m.clientHeight-m.scrollTop<=24;}
@@ -152,8 +168,11 @@ const ZOOM='<i class="zi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const zoomB=(src,cap)=>`<button class="zm" data-a="zoom" data-src="${esc(src)}" data-cap="${esc(cap||'')}" aria-label="See the whole photo">${ZOOM}</button>`;
 // the square photo card. o: kick (small line above), title, sub, cap (words in place of the name), tag, step (the four steps on top), pics (more photos that take turns), round (not edge to edge)
 function card(p,s,o={}){const L=[p,...(o.pics||[]).filter(x=>x!==p)],t=o.title||o.cap||s.name;
-  return `<figure class="pc ${o.round?'rnd':''}" ${L.length>1?'data-n="'+L.length+'"':''} ${o.hold?'data-hold="1"':''}>${L.map((x,i)=>`<img class="${i?'':'on'}" src="photos/${x}.jpg" alt="${esc(t)}" data-p="${x}" style="object-position:${FX[x]||'50% 50%'}">`).join('')}`+
-   `<figcaption>${o.kick?`<em>${esc(o.kick)}</em>`:''}${esc(t)}${o.cap||o.sub===0?'':`<small>${loc(s)}</small>`}</figcaption>${o.tag||''}${zoomB(`photos/${p}.jpg`,t)}${L.length>1?`<div class="pdots">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}${o.step!=null?strip(o.step):''}</figure>`;}
+  return `<figure class="pc ${o.round?'rnd':''} ${o.cls||''}" ${L.length>1?'data-n="'+L.length+'"':''} ${o.hold?'data-hold="1"':''}>${L.map((x,i)=>`<img class="${i?'':'on'}" src="photos/${x}.jpg" alt="${esc(t)}" data-p="${x}" style="object-position:${FX[x]||'50% 50%'}">`).join('')}`+
+   `<figcaption>${o.kick?`<em>${esc(o.kick)}</em>`:''}${esc(t)}${o.cap||o.sub===0?'':`<small>${loc(s)}</small>`}</figcaption>${o.ring?`<i class="ring" style="left:${o.ring[0]-o.ring[2]}%;top:${o.ring[1]-o.ring[2]}%;width:${2*o.ring[2]}%;height:${2*o.ring[2]}%"></i>`:''}${o.lab?`<b class="plab" style="left:${o.lab[0]}%;top:${o.lab[1]}%">${esc(o.lab[2])}</b>`:''}${o.tag||''}${zoomB(`photos/${p}.jpg`,t)}${L.length>1?`<div class="pdots">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}${o.step!=null?strip(o.step):''}</figure>`;}
+// the photos of one screen: s.ph in content.js, else the usual ones
+const PL=(s,k,d)=>{const a=(s.ph||{})[k];return a?[].concat(a):d.filter(Boolean);};
+const cardL=(L,s,o={})=>card(L[0],s,{...o,pics:L.slice(1)});
 /* photos that take turns: every 4 seconds, or with a swipe; a touch stops them */
 let SLT=0;
 function slide(f,d){const I=[...f.querySelectorAll('img')],k=I.findIndex(i=>i.classList.contains('on')),n=(k+d+I.length)%I.length;I.forEach((x,i)=>x.classList.toggle('on',i===n));f.querySelectorAll('.pdots i').forEach((x,i)=>x.classList.toggle('on',i===n));const z=f.querySelector('.zm');if(z)z.dataset.src=`photos/${I[n].dataset.p}.jpg`;}
@@ -167,7 +186,7 @@ const backP=t=>`<button class="pill bk" data-a="back" aria-label="Back">‹${t?'
 const childTop=back=>`<div class="top">${back?backP(''):''}${S.met?pawP():''}${S.met?starP():''}<span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`;
 const grownTop=t=>`<div class="top">${t}<span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`;
 /* the parts of a stop, in order: some stops have one question with a right answer (q), before or after the challenge */
-const parts=s=>{const C=s.steps.map((_,i)=>'c'+i);return ['story','spot','spotted',...(s.q&&s.q.at!=='after'?['q']:[]),...C,...(s.q&&s.q.at==='after'?['q']:[]),'win','photo'];};
+const parts=s=>{if(s.parts)return s.parts;const C=s.steps.map((_,i)=>'c'+i);return ['story','spot','spotted',...(s.q&&s.q.at!=='after'?['q']:[]),...C,...(s.q&&s.q.at==='after'?['q']:[]),'win','photo'];};
 const STEPS=['Story','Spot it','Challenge','Photo'];
 const stepOf=p=>p==='story'?0:p[0]==='s'?1:p==='photo'?3:2;
 const stepPh=(s,k)=>{const P=parts(s);return k===0?0:k===1?1:k===3?P.length-1:3;};
@@ -215,9 +234,9 @@ function sheet(){const old=$('#sheet .in'),y=old?old.scrollTop:0;shut();const s=
   const cur=s&&S.v!=='rest'&&!S.done[s.id];
   d.innerHTML=`<div class="in" role="dialog" aria-label="For grown-ups"><div class="gh"><h2>For grown-ups</h2><button class="pill" data-a="shut">Close</button></div>
   ${LOCK?`<button class="opt" data-a="unlock">🔓 Unlock Next (skip ${GUIDE}'s talking)</button>`:''}
-  ${s?`<div class="card"><h2>Where is it?</h2><p>${WALK?'':`<b>Room ${s.room}.</b> `}${esc(s.where)}</p></div>${asked(s)}${history_(s)}`:''}
-  <h3>All the stops: tap one to go there</h3><div class="chips">${ORDER.map((i,k)=>{const x=find(i);return `<button class="${S.done[i]?'ok':''} ${s&&s.id===i?'on':''}" data-a="goto" data-id="${i}"><b>${S.done[i]?'✓':k+1}</b><span>${esc(x.short)}${WALK?'':`<small>${isShut(x)?'Closed':'Room '+x.room}</small>`}</span></button>`;}).join('')}</div>
-  <h3>Change of plan</h3>${cur&&!WALK?`<button class="opt" data-a="closed">🚪 This room is closed</button>`:''}${cur?`<button class="opt" data-a="skip">⏭️ Skip this stop</button>`:''}${S.v!=='map'?`<button class="opt" data-a="map">🗺️ Choose another stop</button>`:''}
+  ${s?`<div class="card"><h2>Where is it?</h2><p>${RM?`<b>Room ${s.room}.</b> `:''}${esc(s.where)}</p></div>${asked(s)}${history_(s)}`:''}
+  <h3>All the stops: tap one to go there</h3><div class="chips">${ORDER.map((i,k)=>{const x=find(i);return `<button class="${S.done[i]?'ok':''} ${s&&s.id===i?'on':''}" data-a="goto" data-id="${i}"><b>${S.done[i]?'✓':k+1}</b><span>${esc(x.short)}${RM?`<small>${isShut(x)?'Closed':'Room '+x.room}</small>`:''}</span></button>`;}).join('')}</div>
+  <h3>Change of plan</h3>${cur&&!WALK?`<button class="opt" data-a="closed">🚪 ${RM?'This room is closed':"It's closed today"}</button>`:''}${cur?`<button class="opt" data-a="skip">⏭️ Skip this stop</button>`:''}${S.v!=='map'?`<button class="opt" data-a="map">🗺️ Choose another stop</button>`:''}
   ${nDone()?`<button class="opt" data-a="endday">🏁 We're done for today<small>You can carry on another day: the stamps are kept.</small></button>`:''}
   <h3>Settings</h3>${togg()}
   <button class="opt" data-a="setup">⚙️ ${WALK?'Location, no signal and tips':'This trail: tips and no signal'}</button>
@@ -242,15 +261,17 @@ const GMAP={key:'AIzaSyCikHEeG5qJmCdxqY5t8A7ImXATaBFUEzQ',id:'4319e18a05e5096fce
 const GMOK=location.hostname===GMAP.host;let GM={st:'',map:null,el:null,marks:[],q:[]};
 const numOf=s=>ORDER.indexOf(s.id)+1;
 const inTown=()=>fresh()&&STOPS.some(s=>s.ll&&dist(POS.ll,s.ll)<3000);
-const mapStops=one=>one?[one]:ORDER.map(find).filter(s=>s.ll);
+const MG=T.map&&T.map.merge,inMG=s=>!!MG&&MG.ids.includes(s.id);
+const mapStops=one=>{if(one)return [one];const L=ORDER.map(find).filter(s=>s.ll);if(!MG)return L;const M=L.filter(inMG),k=M.find(s=>!S.done[s.id])||M[M.length-1];return L.filter(s=>!inMG(s)||s===k);};
+const pinT=(s,one)=>inMG(s)&&!one?MG.icon:numOf(s),pinL=(s,one)=>inMG(s)&&!one?MG.name:s.short;
 // the drawn map: real positions, north at the top, no streets
-function drawnMap(sel,tap){const L=mapStops(),la=L.map(s=>s.ll[0]),lo=L.map(s=>s.ll[1]),a1=Math.max(...la),a0=Math.min(...la),o0=Math.min(...lo),o1=Math.max(...lo),W=360,H=440,px=54,pt=40,pb=52,cs=Math.cos(rad(T.map.at.lat));
+function drawnMap(sel,tap){const L=mapStops().filter(s=>!T.map.out||s.id!==T.map.far),la=L.map(s=>s.ll[0]),lo=L.map(s=>s.ll[1]),a1=Math.max(...la),a0=Math.min(...la),o0=Math.min(...lo),o1=Math.max(...lo),W=360,H=440,px=54,pt=40,pb=52,cs=Math.cos(rad(T.map.at.lat));
   const k=Math.min((W-2*px)/((o1-o0)*cs),(H-pt-pb)/(a1-a0)),x0=(W-(o1-o0)*cs*k)/2,P=ll=>[x0+(ll[1]-o0)*cs*k,pt+(a1-ll[0])*k],mpu=111320/k;
   const n=suggest();let g='';
   const rt=L.map(s=>P(s.ll).map(v=>v.toFixed(1)).join(' '));g+=`<path d="M${rt.join('L')}" fill="none" stroke="#c9a878" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>`;
   const OFFS=T.map.offs;
   L.forEach(s=>{const [x,y]=P(s.ll),dn=S.done[s.id],on=sel&&sel.id===s.id,o=OFFS[s.id]||[0,36,'middle'];
-    g+=`<g ${tap?`class="mp" data-a="pin" data-id="${s.id}" role="button" tabindex="0" aria-label="${esc(s.name)}"`:''}>${tap?`<circle cx="${x}" cy="${y}" r="27" fill="transparent"/>`:''}${on?`<circle cx="${x}" cy="${y}" r="24" fill="#f3b02c"/>`:n&&n.id===s.id?`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#f3b02c" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y}" r="17" fill="${dn?'#1f7a4d':'#fff'}" stroke="${dn?'#1f7a4d':'#137c7b'}" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${dn?'#fff':'#0d5c5e'}">${dn?'✓':numOf(s)}</text><text x="${x+o[0]}" y="${y+o[1]}" text-anchor="${o[2]}" font-size="14" font-weight="800" fill="#33201a" stroke="#fdf3e1" stroke-width="4" paint-order="stroke">${esc(s.short)}</text></g>`;});
+    g+=`<g ${tap?`class="mp" data-a="pin" data-id="${s.id}" role="button" tabindex="0" aria-label="${esc(s.name)}"`:''}>${tap?`<circle cx="${x}" cy="${y}" r="27" fill="transparent"/>`:''}${on?`<circle cx="${x}" cy="${y}" r="24" fill="#f3b02c"/>`:n&&n.id===s.id?`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#f3b02c" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y}" r="17" fill="${dn?'#1f7a4d':'#fff'}" stroke="${dn?'#1f7a4d':'#137c7b'}" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${dn?'#fff':'#0d5c5e'}">${dn?'✓':pinT(s)}</text><text x="${x+o[0]}" y="${y+o[1]}" text-anchor="${o[2]}" font-size="14" font-weight="800" fill="#33201a" stroke="#fdf3e1" stroke-width="4" paint-order="stroke">${esc(pinL(s))}</text></g>`;});
   if(inTown()){const [x,y]=P(POS.ll);if(x>-5&&x<W+5&&y>-5&&y<H+5)g+=`<circle cx="${x}" cy="${y}" r="15" fill="#1a73e833"/><circle cx="${x}" cy="${y}" r="8" fill="#1a73e8" stroke="#fff" stroke-width="3"/>`;}
   const bar=500/mpu;
   return `<svg class="dmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the stops"><rect width="${W}" height="${H}" fill="#f6e6c6"/>${g}<g font-size="12" font-weight="700" fill="#5d4534"><path d="M12 ${H-14}v-5h${bar.toFixed(1)}v5" fill="none" stroke="#5d4534" stroke-width="2"/><text x="12" y="${H-24}">500 m, about 10 min walk</text><text x="${W-22}" y="24" text-anchor="middle">N</text><path d="M${W-22} 30l5 13-5-3-5 3z"/></g></svg>`;}
@@ -261,7 +282,7 @@ function gmLoad(then){if(!GMOK||navigator.onLine===false)return;if(window.google
   s.src=`https://maps.googleapis.com/maps/api/js?key=${GMAP.key}&v=weekly&libraries=marker&loading=async&callback=__gm`;document.head.append(s);}
 function gmDraw(slot){const AM=google.maps.marker.AdvancedMarkerElement,one=slot.dataset.one?find(slot.dataset.one):null,route=slot.dataset.mode==='route';GM.marks.forEach(m=>{m.map=null;});GM.marks=[];
   const B=new google.maps.LatLngBounds(),sel=SEL(),n=suggest();
-  mapStops(one).forEach(s=>{const w=document.createElement('div');w.className='gpw';w.innerHTML=`<div class="gpin ${S.done[s.id]?'done':''} ${!one&&!route&&sel&&sel.id===s.id?'sel':n&&n.id===s.id?'sug':''}"><span>${S.done[s.id]?'✓':numOf(s)}</span></div><b class="glab">${esc(s.short)}</b>`;
+  mapStops(one).forEach(s=>{const w=document.createElement('div');w.className='gpw';w.innerHTML=`<div class="gpin ${S.done[s.id]?'done':''} ${!one&&!route&&sel&&sel.id===s.id?'sel':n&&n.id===s.id?'sug':''}"><span>${S.done[s.id]?'✓':pinT(s,one)}</span></div><b class="glab">${esc(pinL(s,one))}</b>`;
     const m=new AM({map:GM.map,position:{lat:s.ll[0],lng:s.ll[1]},content:w,title:s.name,gmpClickable:!one&&!route});if(!one&&!route)m.addListener('gmp-click',()=>pinTap(s.id));GM.marks.push(m);if(one||!farOut()||s.id!==T.map.far)B.extend({lat:s.ll[0],lng:s.ll[1]});});
   if(GM.line){GM.line.setMap(null);GM.line=null;}
   if(route)GM.line=new google.maps.Polyline({map:GM.map,path:mapStops().map(s=>({lat:s.ll[0],lng:s.ll[1]})),strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:1,strokeColor:'#0d5c5e',scale:3},offset:'0',repeat:'14px'}]});
@@ -289,19 +310,20 @@ function vSetup(){const p=Math.min(1,Math.max(0,(S.ui||{}).p|0)),n=suggest()||fi
   const top=grownTop(S.met||nDone()?`<button class="pill" data-a="map">‹ Stops</button>`:p?backP(''):'<a class="pill" href="../start/#places">‹ All trails</a>');
   if(!p){draw('g',top,`<div><small class="kick">For the grown-up</small><h1>${T.title}</h1><p class="sub">${T.sub}</p></div>
     ${gc('🏅',`${T.num} stamps win the certificate`,'More stamps go on it too. Any order works.')}${T.special.map(x=>gc(...x)).join('')}
+    ${T.slot?`<div class="gc"><i>🕐</i><div><b>${T.slot}: your ticket time</b>We suggest the stops around it.<input type="time" id="slot" value="${slotM()==null?'':esc(S.slot)}" aria-label="${T.slot}: your ticket time"></div></div>`:''}
     ${WALK?`<div class="gc"><i>📍</i><div><b>Location</b><span id="where">${whereTxt()}</span>${S.loc&&fresh()?'':`<button class="mapb" id="gpsb" data-a="gps">${S.loc?'Try again':'Turn on location'}</button>`}<small>It buzzes when you arrive, and warns you if it's the wrong place. Your position stays on this phone.</small></div></div>`:''}
     <div class="gc"><i>📶</i><div id="off">${offTxt()}</div></div>
     ${WALK?`<h3>A suggested route (any order works)</h3>${slot('route')}<p class="sub">${T.map.note}</p>`:''}
     <div class="two">${lnk('How it works','guide')}${S.met||nDone()?lnk('Start again from the beginning','reset'):''}</div>${dots}`,S.met?big('Back to the stops','map'):big('Next: the first stop','spage','data-p="1"'));if(WALK)mapSlot();return;}
-  draw('g',top,card(n.photo,n,{kick:'For the grown-up'+(WALK?'':` · Room ${n.room}`),title:'Find '+n.name.replace(/^The /,'the '),pics:n.pics})+`${WALK?'':roomBox(n)}<div class="card"><h2>Where to go</h2><p>${esc(n.where)}</p></div>${gc('🤝','Keep the phone until you\'re there',`Then your child gets it, and meets ${GUIDE}.`)}<div class="two">${lnk('Start somewhere else','map')}</div>${dots}`,
-    WALK?big('Show me the way','goto',`data-id="${n.id}"`):big('We\'re in Room '+n.room,'arrived',`data-id="${n.id}"`));}
+  draw('g',top,cardL(PL(n,'walk',[n.photo,...(n.pics||[])]),n,{kick:'For the grown-up'+(RM?` · Room ${n.room}`:''),title:'Find '+n.name.replace(/^The /,'the ')})+`${RM?roomBox(n):''}<div class="card"><h2>Where to go</h2><p>${esc(n.where)}</p></div>${gc('🤝','Keep the phone until you\'re there',`Then your child gets it, and meets ${GUIDE}.`)}<div class="two">${lnk('Start somewhere else','map')}</div>${dots}`,
+    WALK?big('Show me the way','goto',`data-id="${n.id}"`):big(RM?'We\'re in Room '+n.room:"We're here!",'arrived',`data-id="${n.id}"`));}
 const roomBox=s=>`<div class="rm"><b>Room ${s.room}</b><span>${esc(s.gallery)}<small>${s.floor==='g'?'⬇️ Ground floor':'⬆️ Upstairs'}</small></span></div>`;
 const noteBox=s=>{const r=room(s);return r.k==='open'||S.done[s.id]?'':`<div class="note">${r.k==='shut'?'🚪':'ℹ️'} ${esc(r.t)}</div>`;};
 const rmB=s=>`<span class="km">Room<b>${s.room}</b></span>`;
 const thumb=s=>`<img src="photos/${s.photo}.jpg" alt="" style="object-position:${FX[s.photo]||'50% 50%'}">`;
 const kmB=s=>`<span class="km" data-km="${s.id}"></span>`;
 const selCard=s=>s?`${thumb(s)}<div><h2>${suggest()===s?(near()&&s.ll?'Nearest: ':'Next: '):''}${esc(s.name)}</h2><p>${loc(s)} ${kmB(s)}</p>${S.done[s.id]?'<p><b>✓ Stamp won</b></p>':openNow(s)?'':'<p>🕔 It may be closed at this time of day.</p>'}${big(S.done[s.id]?'Visit again':'Go here','goto',`data-id="${s.id}"`)}</div>`:'<div><h2>Every stop is done. Bravo!</h2></div>';
-const row=s=>`<button class="row ${S.done[s.id]||isShut(s)?'done':''}" data-a="goto" data-id="${s.id}">${thumb(s)}<span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':isShut(s)?esc(room(s).t):S.skip[s.id]?'Skipped for now':loc(s)}</small></span>${WALK?kmB(s):rmB(s)}</button>`;
+const row=s=>`<button class="row ${S.done[s.id]||isShut(s)?'done':''}" data-a="goto" data-id="${s.id}">${thumb(s)}<span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':isShut(s)?esc(room(s).t):S.skip[s.id]?'Skipped for now':loc(s)}</small></span>${WALK?kmB(s):RM?rmB(s):''}</button>`;
 const mapFoot=()=>`${nDone()>=CERT?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute, for grown-ups. It helps us make it better.</small></button>`:''}<div class="seg" style="margin-top:6px"><button data-a="cert">🏅 Certificate</button><button data-a="album">📷 Photos</button></div>${nDone()?`<div class="two">${lnk("We're done for today",'endday')}</div>`:''}<div class="two"><a class="lnk" href="../start/#places">🌍 All the trails</a></div>`;
 const askLast=l=>l?`<div class="ask">💬 On the way, ask ${esc(who())}:<br>“${esc(l.ask)}”<br><span style="font-weight:500;font-size:16px">Or: “Tell me the best thing you saw.”</span></div>`:'';
 function vMap(){return WALK?vMapWalk():vMapPlace();}
@@ -309,14 +331,14 @@ function vMapPlace(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):
   draw('g',grownTop(`<button class="pill" data-a="book">🐾 ${k} of ${ALL}</button>`),
   `${S.ui.shut?`<div class="note">🚪 ${esc(S.ui.shut)} is marked as closed for today. Here's another stop.</div>`:''}${S.ui.shut?'':askLast(last)}
   <h1>${k||S.met?'Where next?':'Where do you start?'}</h1>
-  ${n?`<div class="card sel">${thumb(n)}<div><h2>Next: ${esc(n.name)}</h2><p>${esc(n.es)}</p>${roomBox(n)}${big('Go here','goto',`data-id="${n.id}"`)}</div></div>`:`<div class="card"><h2>${k===ALL?'Every stop is done. Bravo!':'That\'s every stop for today. Bravo!'}</h2></div>`}
-  <h2 style="margin-top:4px">All the stops</h2>${['g','u'].map(f=>`<h3>${f==='g'?'⬇️':'⬆️'} ${FLOORS[f]}</h3>`+ORDER.map(find).filter(s=>s.floor===f).map(row).join('')).join('')}
+  ${n?`<div class="card sel">${thumb(n)}<div><h2>Next: ${esc(n.name)}</h2><p>${esc(n.es)}</p>${RM?roomBox(n):''}${big('Go here','goto',`data-id="${n.id}"`)}</div></div>`:`<div class="card"><h2>${k===ALL?'Every stop is done. Bravo!':'That\'s every stop for today. Bravo!'}</h2></div>`}
+  <h2 style="margin-top:4px">All the stops</h2>${!RM?Object.keys(AREAS).filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<h3>${AREAS[a]}</h3>`+ORDER.map(find).filter(s=>s.area===a).map(row).join('')).join(''):['g','u'].map(f=>`<h3>${f==='g'?'⬇️':'⬆️'} ${FLOORS[f]}</h3>`+ORDER.map(find).filter(s=>s.floor===f).map(row).join('')).join('')}
   ${T.floorplan||''}
   ${mapFoot()}`,'');}
 function vMapWalk(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):S.cur&&S.done[S.cur]?stop():null,A=Object.keys(AREAS),map=(S.pv||'map')==='map',off=STOPS.filter(s=>!S.done[s.id]&&(!s.ll||s.id===T.map.far&&farOut())),sel=map?SEL()||n:n;
   const close=near()&&!map?left().filter(s=>s.ll&&s!==n).sort((a,b)=>dist(POS.ll,a.ll)-dist(POS.ll,b.ll)).slice(0,2):[];
   draw('g',grownTop(`<button class="pill" data-a="book">🐾 ${nDone()} of ${ALL}</button>`),
-  `${askLast(last)}
+  `${slotNote()}${askLast(last)}
   <h1>${nDone()||S.met?'Where next?':'Where do you start?'}</h1>
   ${S.loc||GERR==='none'?'':`<button class="mapb" data-a="gps">📍 Use my location for the nearest stop</button>${GERR==='denied'?`<p class="sub">${whereTxt()}</p>`:''}`}
   <div class="seg v" role="tablist"><button data-a="pv" data-v="list" role="tab" aria-selected="${!map}">☰ List</button><button data-a="pv" data-v="map" role="tab" aria-selected="${map}">🗺️ Map</button></div>
@@ -325,22 +347,22 @@ function vMapWalk(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):S
   ${map?`${off.length?`<h3>Outside this map</h3>${off.map(row).join('')}`:''}<div class="two">${lnk('Change stop: see the full list','pv','data-v="list"')}</div>`
    :`${close.length?`<h3>Also close by</h3>${close.map(row).join('')}`:''}<h2 style="margin-top:4px">All the stops</h2>${A.filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<div><h3>${AREAS[a]}</h3><p class="sub">${esc(HINTS[a])}</p></div>`+STOPS.filter(s=>s.area===a).map(row).join('')).join('')}`}
   ${mapFoot()}`,'');mapSlot();live();}
-const gmap=s=>s.ll?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=walking">🧭 Directions in Google Maps</a>`:'';
+const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.gm?encodeURIComponent(s.gm[0])+'&destination_place_id='+s.gm[1]:s.ll[0]+','+s.ll[1]}&travelmode=walking">🧭 Directions in Google Maps</a>`:'';
 function vWalk(){return WALK?vWalkOut():vWalkIn();}
 function vWalkOut(){const s=stop();draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
-  `${card(s.photo,s,{kick:nDone()?'Next stop':'Our adventure begins',pics:s.pics})}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
+  `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
   <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${s.ll?slot('one',s.id):''}
-  <div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>
+  ${s.more?`<div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>`:''}${s.skipLbl&&!S.done[s.id]?`<div class="two">${lnk(s.skipLbl,'skip')}</div>`:''}
   ${asked(s)}${history_(s)}
   <div class="two">${lnk('Choose a different stop','map')}${lnk('Closed or too busy: skip it','skip')}</div>`,
   big("We've arrived: check the place",'check'));mapSlot();}
 function vWalkIn(){const s=stop(),r=room(s);draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
-  `${card(s.photo,s,{kick:nDone()?'Next stop':'Our adventure begins',pics:s.pics})}${roomBox(s)}${noteBox(s)}
+  `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}${RM?roomBox(s):''}${noteBox(s)}
   ${s.warn&&!S.done[s.id]?`<div class="card warn"><h2>Before you go in</h2><p>${esc(s.warn)}</p>${lnk('Choose another stop instead','skip')}</div>`:''}
-  <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p><p>Can't find it? Ask a member of staff for Room ${s.room}.</p></div>
+  <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p>${RM?`<p>Can't find it? Ask a member of staff for Room ${s.room}.</p>`:''}</div>
   ${asked(s)}${history_(s)}
-  <div class="two">${lnk('🚪 This room is closed','closed')}${lnk('Choose a different stop','map')}</div>`,
-  big(`We're in Room ${s.room}`,'check'));}
+  <div class="two">${lnk(RM?'🚪 This room is closed':"🚪 It's closed today",'closed')}${lnk('Choose a different stop','map')}</div>`,
+  big(RM?`We're in Room ${s.room}`:"We're here!",'check'));}
 /* are we in the right place? GPS for the building, the photo and two things to look for */
 function vCheck(){return WALK?vCheckOut():vCheckIn();}
 function vCheckOut(){const s=stop();S.ui.t=S.ui.t||{};draw('g',grownTop(backP('Back')),
@@ -349,9 +371,9 @@ function vCheckOut(){const s=stop();S.ui.t=S.ui.t||{};draw('g',grownTop(backP('B
   ${s.see.map((t,i)=>`<button class="tk ${S.ui.t[i]?'on':''}" data-a="see" data-k="${i}" aria-pressed="${!!S.ui.t[i]}"><i>${S.ui.t[i]?'✓':''}</i>${esc(t)}</button>`).join('')}
   ${s.wrong?`<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div>`:''}`,`<button class="big" id="ck" data-a="here"></button>`);checkBtn();}
 function vCheckIn(){const s=stop();S.ui.t=S.ui.t||{};draw('g',grownTop(backP('Back')),
-  `<h1>Are you in the right place?</h1><div><h2>Can you see this?</h2>${card(s.photo,s,{kick:'Room '+s.room})}</div>
+  `<h1>Are you in the right place?</h1><div><h2>Can you see this?</h2>${card(s.photo,s,{...(RM?{kick:'Room '+s.room}:{})})}</div>
   ${s.see.map((t,i)=>`<button class="tk ${S.ui.t[i]?'on':''}" data-a="see" data-k="${i}" aria-pressed="${!!S.ui.t[i]}"><i>${S.ui.t[i]?'✓':''}</i>${esc(t)}</button>`).join('')}
-  ${s.tip?`<div class="card">👉 ${esc(s.tip)}</div>`:''}<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div><div class="two">${lnk('🚪 It\'s closed, or not here','closed')}</div>`,`<button class="big" id="ck" data-a="herenow"></button>`);checkBtn();}
+  ${s.tip?`<div class="card">👉 ${esc(s.tip)}</div>`:''}${s.wrong?`<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div>`:''}<div class="two">${lnk('🚪 It\'s closed, or not here','closed')}</div>`,`<button class="big" id="ck" data-a="herenow"></button>`);checkBtn();}
 function checkBtn(){const b=$('#ck');if(!b)return;const s=stop();if(!WALK){b.textContent=(s.see.every((_,i)=>S.ui.t&&S.ui.t[i])?'Yes!':"We're here!")+` Give the phone to ${who()}`;return;}
   const all=s.see.every((_,i)=>S.ui.t&&S.ui.t[i]),v=verdict(s).k,sure=v==='ok'&&s.gps!=='poor';
   // GPS is sure: nothing to tick, one tap hands the phone over
@@ -360,39 +382,51 @@ function checkBtn(){const b=$('#ck');if(!b)return;const s=stop();if(!WALK){b.tex
 /* a minute of questions for the grown-up. Nothing is sent by the page: the answers go into a message that they send themselves */
 function vFeedback(){draw('g',grownTop(backP('Back')),APP.form(STOPS.filter(s=>S.done[s.id]).map(s=>s.name),S.fb||{}),big('📤 Send my answers','sendfb')+`<p class="sub" id="fbs" style="text-align:center">Opens WhatsApp, email or messages. Send it to whoever gave you the link.</p>`);}
 /* ---------- child screens: the first time ---------- */
-const pgDots=i=>`<div class="pg">${[0,1,2,3].map(k=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
+const pgDots=i=>`<div class="pg">${(T.rules?[0,1,2,3]:[0,1,2]).map(k=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
 // a mystery voice: the guide only appears on the next screen
 function vWelcome(){const w=T.welcome;draw('',`<div class="top"><span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`,card(w.photo,STOPS[0],{title:w.title,sub:0,pics:w.pics})+`<div class="talkrow solo">${bubble(words(LINES.welcome,BOX.welcome))}</div>${pgDots(0)}`,big("Who's talking?",'to','data-v="hello"'));AUTO=['welcome'];}
 function vHello(){draw('',childTop(1),`${cat('wave','catbig')}<div class="talkrow solo">${bubble(words(T.hello.map(k=>LINES[k]).join(' '),BOX.hello))}</div><label class="nm"><b>My name is</b><input type="text" id="nm" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Type your name" value="${esc(S.name)}"></label>${pgDots(1)}`,big("That's me!",'named'));AUTO=[...T.hello];}
-function vHow(){const nm=S.name.trim();draw('',childTop(1),`<p class="hi">${T.hi}, ${esc(nm||'explorer')}!</p><div class="how"><div class="s4">${[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,t],i)=>`<div><em>${i+1}</em><i>${e}</i><b>${t}</b></div>`).join('')}</div><div class="minis one"><figure class="mini"><div style="background-image:url(frames/${T.cg.frame})"><small>${T.city}</small><b>${T.badge}</b><span>${esc(nm||'You!')}</span></div></figure><p>${T.num} stamps<br><b class="sst">=</b><br>your certificate!</p></div></div>${says('talk',words(LINES.how+' '+LINES.how2,BOX.how))}${pgDots(2)}`,big('Next','to','data-v="rules"'));AUTO=['nice','n-hello','how','how2'];}
+function vHow(){const nm=S.name.trim();draw('',childTop(1),`<p class="hi">${T.hi}, ${esc(nm||'explorer')}!</p><div class="how"><div class="s4">${[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,t],i)=>`<div><em>${i+1}</em><i>${e}</i><b>${t}</b></div>`).join('')}</div><div class="minis one"><figure class="mini"><div style="background-image:url(frames/${T.cg.frame})"><small>${T.city}</small><b>${T.badge}</b><span>${esc(nm||'You!')}</span></div></figure><p>${T.num} stamps<br><b class="sst">=</b><br>your certificate!</p></div></div>${says('talk',words(LINES.how+' '+LINES.how2,BOX.how))}${pgDots(2)}`,T.rules?big('Next','to','data-v="rules"'):big("Let's explore!",'met'));AUTO=['nice','n-hello','how','how2'];}
 function vRules(){draw('',childTop(1),`<div style="margin:auto 0;display:grid;gap:14px">${cat(T.rules.pose,'catbig')}<div class="talkrow solo">${bubble(words(LINES[T.rules.k],BOX[T.rules.k]))}</div></div>${pgDots(3)}`,big(T.rules.btn,'met'));AUTO=[T.rules.k];}
 /* ---------- child screens: every stop ---------- */
 const night=(t,p,x='')=>`<div style="margin:auto 0;text-align:center"><button class="cat catbig zz" data-a="${x||'hear'}" aria-label="${GUIDE}, asleep"><img src="chars/sleep.webp" alt=""></button><h1 style="margin-top:16px">${t}</h1>${p?`<p style="font-size:20px">${p}</p>`:''}</div>`;
 function vAsleep(){draw('n','',night(`Shh! ${GUIDE} is asleep.`,'','wake'),big(S.name.trim()?`${esc(S.name.trim())}, wake ${GUIDE} up!`:`Wake ${GUIDE} up!`,'wake'));}
-function vHere(){const s=stop();if(!s)return vMap();const w=S.ui.woke,l=S.ui.back&&S.ui.back!==s.id?find(S.ui.back):null;draw('',childTop(1),card(s.photo,s,{kick:"We're here!",pics:s.pics})+says('wave',(l?l.back+' ':'')+s.here),big("Let's explore!",'start'));AUTO=[...(w?[wakeId()]:[]),...(l?[l.id+'-back']:[]),s.id+'-here'];}
-const wakeId=()=>{const k='n-wake'+(1+S.n%3);return NAMED[k]&&clip(k)?k:'wake';};
+function vHere(){const s=stop();if(!s)return vMap();const w=S.ui.woke,l0=S.ui.back&&S.ui.back!==s.id?find(S.ui.back):null,l=l0&&l0.back?l0:null;draw('',childTop(1),cardL(PL(s,'here',[s.photo,...(s.pics||[])]),s,{kick:"We're here!"})+says('wave',(l?l.back+' ':'')+s.here),big("Let's explore!",'start'));AUTO=[...(w?[wakeId()]:[]),...(l?[l.id+'-back']:[]),s.id+'-here'];}
+const wakeId=()=>{const k='n-wake'+(1+S.n%(T.wakes||3));return NAMED[k]&&clip(k)?k:'wake';};
 function vRest(){draw('n',`<div class="top"><span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`,night(`Give me to ${GU('your grown-up')}! ${hearB()}`,T.rest),big('Grown-up: where next?','map'));AUTO=['handover'];}
 function vBye(){const ok=nDone()>=CERT;draw('',childTop(0),`<div style="margin:auto 0;display:grid;gap:14px">${cat('wave','catbig')}<div class="talkrow solo">${bubble(ok?LINES.bye:LINES['bye-early'])}</div></div>`,`<div class="duo"><button class="big w" data-a="cert">🏅 Certificate</button><button class="big w" data-a="album">📷 Photos</button></div>${big('Carry on exploring','map')}`);AUTO=[ok?'bye':'bye-early'];}
 const gain=n=>n?`<span class="gain">★ +${n}</span>`:'';
 const TWO='<span class="tag two2">👫 For two!</span>';
+// a photo that helps: a close-up, or the same photo with a ring round the thing to find
+const hintCard=(s,h,step)=>{const up=h.ring&&h.ring[1]-h.ring[2]<17,low=h.ring&&h.ring[1]+h.ring[2]>78,cap=h.cap||'It looks like this';return (up?strip(step):'')+card(h.p,s,{step:up?null:step,cap,ring:h.ring,cls:low?'nocap':''})+(low?`<p class="note">👀 ${esc(cap)}</p>`:'');};
+const hintOf=(s,p)=>p==='q'?s.q.hint:p==='spot'?s.spot.hint||(s.close?{p:s.close,cap:s.spot.cap}:null):s.steps[+p.slice(1)].hint;
+/* one Spot it or Challenge screen, whatever its kind */
+function vDo(s,t,id,spot){const u=S.ui,p=parts(s)[S.ph],h=hintOf(s,p),miss=u.miss?`<div class="note">${esc(LINES.missing)}</div>`:'';
+  let o={say:t.say,ids:[id],mid:'',act:'',pose:0};
+  if(u.r)o={say:LINES[id+'-'+u.r],ids:[id+'-'+u.r],pose:/low|high|tell/.test(u.r)?'encourage':'celebrate',mid:u.nt?`<p class="note">${esc(u.nt)}</p>`:'',act:big('Next','next')};
+  else if(GAME[t.k])o={...o,...GAME[t.k]({s,t,u,id})};
+  else if(t.k==='pick'){const W=u.w||[];if(W.length)o={...o,say:LINES[id+'-wrong'],ids:[id+'-wrong'],pose:'encourage'};
+    o.mid=`${W.length&&t.head?`<p class="qh">${esc(t.head)}</p>`:''}<div class="opts ${t.opts.length===3?'o3':''}">${t.opts.map(([e,x,ph],k)=>`<button class="o ${ph?'op':''}" data-a="pick" data-k="${k}" ${W.includes(k)?'disabled':''}>${ph?`<img src="photos/${ph}.jpg" alt="">`:`<i>${W.includes(k)?'✗':e}</i>`}${esc(x)}</button>`).join('')}</div>`;}
+  else if(t.k==='list'){u.t=u.t||{};const n=Object.values(u.t).filter(Boolean).length;o.mid=`<div class="opts ${t.items.length===4?'':'o3'}">${t.items.map(([e,x,ph],k)=>`<button class="o ${ph?'op':''} ${u.t[k]?'on':''}" data-a="tick" data-k="${k}" aria-pressed="${!!u.t[k]}">${ph?`<img src="photos/${ph}.jpg" alt="">`:`<i>${e}</i>`}<b>✓</b>${esc(x)}</button>`).join('')}</div>`;o.act=big(esc(t.btn),'next',n>=t.min?'':'disabled');}
+  else if(t.k==='draw'){o.mid='<canvas class="dr" id="cv" width="800" height="800" aria-label="Star drawing: draw with your finger"></canvas>';o.act=big(esc(t.btn),'star')+`<div class="two">${lnk('Start again','wipe')}</div>`;o.after=star;}
+  else if(t.k==='code'){o.mid='<canvas class="dr code" id="cv" width="960" height="640" aria-label="Three boxes: draw a picture in each one with your finger"></canvas>';o.act=big(esc(t.btn),'star')+`<div class="two">${lnk('Swap: a clean page','wipe')}</div>`;o.nocard=1;o.after=code;}
+  else if(t.k==='still'){if(u.run){draw('',childTop(1),`<div style="margin:auto 0">${cat(t.pose||'think','catbig')}<div class="cd" id="cd">${t.secs}</div></div>`,'');return;}if(u.fin){o.say=t.done;o.ids=[id+'done'];o.act=big('Next','next');}else o.act=big('Go!','still');}
+  else o.act=big(esc(t.btn),'next');
+  if(u.miss)o.ids=['missing',...o.ids];
+  const base=[].concat(t.pic||PL(s,spot?'spot':'do',[s.photo])),step=spot?1:2,X={step,cls:(o.cls||'')+(/gs|nums|opts|cnt|class="dr|recd/.test(o.mid||'')?' low':''),lab:t.lab,...(t.two?{tag:TWO}:{}),...(t.cap?{cap:t.cap}:{})};
+  const link=[h&&!u.c&&!u.r&&(!GAME[t.k]||o.hint||t.k==='count'||t.k==='num')?`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`:'',spot?lnk("Can't see it?",'missing'):T.cant&&!u.r?lnk("Can't do it today?",'missing'):''].join('');
+  draw('',childTop(1),(o.nocard?strip(step):u.c&&h?hintCard(s,h,step):cardL(base,s,X))+miss+(o.nosay?'':says(o.pose||t.pose||(spot?'point':'think'),o.say))+(o.mid||''),(o.act||'')+(link&&t.k!=='climb'?`<div class="two">${link}</div>`:''));
+  if(o.after)o.after();if(u.has)mine('rec-'+s.id).then(x=>{const e=$('#recp');if(e&&x)e.innerHTML=`<audio controls src="${x}"></audio>`;});AUTO=o.ids;}
 function vStop(){const s=stop();if(!s)return vMap();const P=parts(s),p=P[S.ph]||'story',u=S.ui=S.ui||{};let top=childTop(1),miss=u.miss?`<div class="note">${esc(LINES.missing)}</div>`:'';
-  if(p==='story'){const two=!!s.story2;draw('',top,card(s.photo,s,{step:0,pics:two?[s.pic2||(s.pics||[])[0]||s.close]:s.pics,hold:two&&S.voice})+says('talk',words(s.story+(two?' '+s.story2:''),s.box.story),'st'),big('What can I spot?','next'));AUTO=[s.id+'-story',...(two?[s.id+'-story2']:[])];return;}
-  if(p==='spot'){draw('',top,card(u.c?s.close:s.photo,s,{step:1,...(u.c?{cap:s.spot.cap}:{})})+says('point',s.spot.say),big(esc(s.spot.btn),'next')+`<div class="two">${u.c?'':`<span id="clue">${lnk('🔎 Show me a picture','clue')}</span>`}${lnk("Can't see it?",'missing')}</div>`);AUTO=[s.id+'-spot'];return;}
-  if(p==='spotted'){draw('',top,card(s.close,s,{step:1,tag:`<span class="tag">👀 SPOTTED!${u.g?`<small>★ +${u.g}</small>`:''}</span>`})+says('celebrate',s.spotted,'st'),big(P[S.ph+1]==='q'?'Next':'My challenge!','next'));AUTO=[s.id+'-spotted'];return;}
+  if(p==='story'){const two=!!s.story2,L=PL(s,'story',two?[s.photo,s.pic2||(s.pics||[])[0]||s.close]:[s.photo,...(s.pics||[])]);draw('',top,cardL(L,s,{step:0,hold:two&&S.voice&&L.length>1})+says('talk',words(s.story+(s.mid?' '+s.mid:'')+(two?' '+s.story2:''),s.box.story),'st'),big('What can I spot?','next'));AUTO=[s.id+'-story',...(s.mid?[s.id+'-mid']:[]),...(two?[s.id+'-story2']:[])];return;}
+  if(p==='spot')return vDo(s,s.spot,s.id+'-spot',1);
+  if(p==='spotted'){const k=u.sp?s.id+'-spot-'+u.sp:s.id+'-spotted',tp=u.sp&&s.spot.opts&&(s.spot.opts.find(o=>o[3]===u.sp)||[])[2];draw('',top,cardL(tp?[tp]:PL(s,'spotted',[s.close]),s,{step:1,tag:`<span class="tag">👀 SPOTTED!${u.g?`<small>★ +${u.g}</small>`:''}</span>`})+says('celebrate',LINES[k],'st'),big(P[S.ph+1]==='q'?'Next':'My challenge!','next'));AUTO=[k];return;}
   if(p==='q'){const W=u.w||[],ok=u.ok,nx=P[S.ph+1]==='win'?'My stamp!':'My challenge!';
-    draw('',top,card(s.q.pic||s.photo,s,{step:2,kick:s.name,title:ok?'You got it!':'Quick question!',sub:0})+miss+says(ok?'celebrate':W.length?'encourage':'think',ok?LINES.right:W.length?LINES.wrong:s.q.say)+(ok?'':`${W.length?`<p class="qh">${esc(s.q.say.replace('Quick question! ',''))}</p>`:''}<div class="qa">${s.q.opts.map(([e,t],i)=>`<button data-a="answer" data-k="${i}" ${W.includes(i)?'disabled':''}><i>${W.includes(i)?'✗':e}</i>${esc(t)}</button>`).join('')}</div>`),ok?big(nx,'next'):'');
+    draw('',top,(u.c?hintCard(s,s.q.hint,2):cardL(PL(s,'q',[s.q.pic||s.photo]),s,{step:2,kick:s.name,title:ok?'You got it!':'Quick question!',sub:0}))+miss+says(ok?'celebrate':W.length?'encourage':'think',ok?LINES.right:W.length?LINES.wrong:s.q.say)+(ok?'':`${W.length?`<p class="qh">${esc(s.q.say.replace('Quick question! ',''))}</p>`:''}<div class="qa">${s.q.opts.map(([e,t],i)=>`<button data-a="answer" data-k="${i}" ${W.includes(i)?'disabled':''}><i>${W.includes(i)?'✗':e}</i>${esc(t)}</button>`).join('')}</div>${s.q.hint&&!u.c?`<div class="two"><span id="clue">${lnk('🔎 Need a clue?','clue')}</span></div>`:''}`),ok?big(nx,'next'):'');
     AUTO=ok?['right']:W.length?['wrong']:[...(u.miss?['missing']:[]),s.id+'-q'];return;}
-  if(p[0]==='c'){const i=+p.slice(1),t=s.steps[i],id=`${s.id}-c${i+1}`;let say=t.say,ids=[id],mid='',act='';const ps=t.pose||'think',cap={step:2,...(t.two?{tag:TWO}:{}),...(t.cap?{cap:t.cap}:{})},mb=T.cant&&t.k==='do'?`<div class="two">${lnk("Can't do it today?",'missing')}</div>`:'';
-    if(t.k==='do')act=big(esc(t.btn),'next');
-    if(t.k==='pick')mid=`<div class="opts">${t.opts.map(([e,x],k)=>`<button class="o" data-a="pick" data-k="${k}"><i>${e}</i>${esc(x)}</button>`).join('')}</div>`;
-    if(t.k==='list'){u.t=u.t||{};const n=Object.values(u.t).filter(Boolean).length;mid=`<div class="opts o3">${t.items.map(([e,x,ph],k)=>`<button class="o ${ph?'op':''} ${u.t[k]?'on':''}" data-a="tick" data-k="${k}" aria-pressed="${!!u.t[k]}">${ph?`<img src="photos/${ph}.jpg" alt="">`:`<i>${e}</i>`}<b>✓</b>${esc(x)}</button>`).join('')}</div>`;act=big(esc(t.btn),'next',n>=t.min?'':'disabled');}
-    if(t.k==='draw'){mid='<canvas class="dr" id="cv" width="800" height="800" aria-label="Star drawing: draw with your finger"></canvas>';act=big(esc(t.btn),'star')+`<div class="two">${lnk('Start again','wipe')}</div>`;}
-    if(t.k==='code'){mid='<canvas class="dr code" id="cv" width="960" height="640" aria-label="Three boxes: draw a picture in each one with your finger"></canvas>';act=big(esc(t.btn),'star')+`<div class="two">${lnk('Swap: a clean page','wipe')}</div>`;}
-    if(t.k==='still'){if(u.run){draw('',top,`<div style="margin:auto 0">${cat(ps,'catbig')}<div class="cd" id="cd">${t.secs}</div></div>`,'');return;}if(u.fin){say=t.done;ids=[id+'done'];act=big('Next','next');}else act=big('Go!','still');}
-    if(u.miss)ids.unshift('missing');
-    draw('',top,(t.k==='code'?strip(2):card(t.pic||s.photo,s,cap))+miss+says(ps,say)+mid,act+mb);if(t.k==='code')code();if(t.k==='draw')star();AUTO=ids;return;}
-  if(p==='win'){const pic=s.win||s.close,n=nDone();draw('',top,`<div class="hd"><h1>${esc(s.name)}</h1></div>${strip(2)}${miss}<div class="prize">${u.g?`<span class="gain big3">★ +${u.g} stars!</span>`:''}<div class="pola" id="mystar"><img src="photos/${pic}.jpg" alt="${esc(s.name)}" style="object-position:${FX[pic]||'50% 50%'}">${zoomB(`photos/${pic}.jpg`,s.name)}</div>${stampH(s)}<p>${n<CERT?`<b>${n} of ${CERT}</b> stamps for the certificate`:`<b>${n}</b> stamps on your certificate`}<br>★ ${S.stars||0} stars</p></div>${says('celebrate',words(s.fact,s.box.fact))}`,big('Photo time!','next'));
-    AUTO=[...(u.miss?['missing']:['n-well'+(1+S.n%T.wells)]),S.certseen&&LINES.more?'more':'stamp',s.id+'-fact'];if(s.steps.some(t=>t.k==='code'||t.k==='draw'))showStar();return;}
+  if(p[0]==='c'){const i=+p.slice(1);return vDo(s,s.steps[i],`${s.id}-c${i+1}`,0);}
+  if(p==='win'){const pic=PL(s,'win',[s.win||s.close])[0],n=nDone();draw('',top,`<div class="hd"><h1>${esc(s.name)}</h1></div>${strip(2)}${miss}<div class="prize">${u.g?`<span class="gain big3">★ +${u.g} stars!</span>`:''}<div class="pola" id="mystar"><img src="photos/${pic}.jpg" alt="${esc(s.name)}" style="object-position:${FX[pic]||'50% 50%'}">${zoomB(`photos/${pic}.jpg`,s.name)}</div>${stampH(s)}<p>${n<CERT?`<b>${n} of ${CERT}</b> stamps for the certificate`:`<b>${n}</b> stamps on your certificate`}<br>★ ${S.stars||0} stars</p></div>${says('celebrate',words(s.fact,s.box.fact))}`,big('Photo time!','next'));
+    AUTO=[...(u.miss?['missing']:['n-well'+(1+S.n%(T.wells||1))]),S.certseen&&LINES.more?'more':'stamp',s.id+'-fact'];if(s.steps.some(t=>['code','draw','mirror'].includes(t.k)))showStar();return;}
   draw('',top,`<div class="hd"><h1>${esc(s.name)}</h1></div>${strip(3)}${says(s.pic||'camera',s.pose)}${s.pnote?`<p class="note">${esc(s.pnote)}</p>`:''}<div class="post"><div id="mine">${postEmpty}</div><div class="lab"><b>${esc(s.name)}</b><small>${T.city}</small></div></div>`,photoAct(s,!!MINE['photo-'+s.id]));
   AUTO=[s.id+'-pose'];showMine(s.id);}
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="#fff" stroke-width="2"/></svg>';
@@ -402,11 +436,13 @@ const photoAct=(s,has)=>has?big('All done!','finish')+`<div class="two">${take('
 async function showMine(id){const u=await mine('photo-'+id),el=$('#mine');if(u&&el&&S.cur===id){el.innerHTML=`<img src="${u}" alt="Your photo">${zoomB(u,stop().name)}`;$('.act').innerHTML=photoAct(stop(),true);more();}}
 async function showStar(){const u=await mine('star-'+S.cur),el=$('#mystar');if(u&&el)el.innerHTML=`<img src="${u}" alt="My drawing" style="background:#fff;object-fit:contain">${zoomB(u,'My drawing')}`;}
 /* ---------- the notebook, photos and the picture of everything ---------- */
+const QN=T.quizN||3; // questions in the grown-up quiz
 function vBook(){const nm=S.name.trim(),n=nDone();draw('',childTop(1),`<div class="bk1">${cat('wave')}<div>${nm?`<p class="hi">${esc(nm)}'s</p>`:''}<h1>Explorer Notebook</h1><p>${n} stamp${n===1?'':'s'} · ★ ${S.stars||0} stars</p><p><b>${n>=CERT?'🏅 You won your certificate!':`🏅 ${CERT-n} more for your certificate`}</b></p></div></div><h3 class="ink">My stamps: tap one to go there</h3><div class="stamps">${ORDER.map((i,k)=>{const s=find(i),d=S.done[i];return `<button class="${d?'d':''}" data-a="goto" data-id="${i}" aria-label="${esc(s.name)}${d?', stamp won':''}">${d?`<b>${esc(s.stamp)}</b><i>${s.icon}</i>`:`<i>${k+1}</i><small>${esc(s.short)}</small>`}</button>`;}).join('')}</div>`,
-  `<div class="duo"><button class="big w" data-a="album">📷 My photos</button>${n>=3?`<button class="big w" data-a="quizgo">🎯 Quiz ${GU('my grown-up')}</button>`:`<button class="big w" data-a="cert">🏅 Certificate</button>`}</div>${big('Carry on exploring','carry')}`);}
+  `<div class="duo"><button class="big w" data-a="album">📷 My photos</button>${n>=QN?`<button class="big w" data-a="quizgo">🎯 Quiz ${GU('my grown-up')}</button>`:`<button class="big w" data-a="cert">🏅 Certificate</button>`}</div>${big('Carry on exploring','carry')}`);}
 async function vAlbum(){const nm=S.name.trim();draw('',childTop(1),`<h1>${nm?esc(nm)+"'s":'My'} photo album</h1><p>${nDone()} of ${ALL} stamps · ★ ${S.stars||0} stars. The photos stay on this phone only.</p><div id="al"></div><details class="cr"><summary>About this trail, and who took the photos</summary><p>${T.about[0]} ${CREDITS.map(c=>`${c[3]?`<a href="https://commons.wikimedia.org/wiki/${c[3].replace(/"/g,'%22')}" target="_blank" rel="noopener">${esc(c[0])}</a>`:esc(c[0])}: ${esc(c[1])}, ${esc(c[2])}`).join('; ')}.</p>${T.about.slice(1).map(x=>`<p>${x}</p>`).join('')}</details>`,big('🖼️ Make my collage','collage'));
   const g=async k=>{let h='';for(const s of STOPS){const u=await mine(k+s.id);if(u)h+=`<figure><img src="${u}" alt=""><figcaption>${esc(s.name)}</figcaption>${zoomB(u,s.name)}</figure>`;}return h;};
-  const a=await g('photo-'),b=await g('star-'),el=$('#al');if(el)el.innerHTML=(a?`<div class="alb">${a}</div>`:'<div class="card">Photos you take at photo time appear here.</div>')+(b?`<h3 class="ink">My drawings</h3><div class="alb">${b}</div>`:'');more();}
+  let v='';for(const s of STOPS){const u=await mine('rec-'+s.id);if(u)v+=`<div class="card"><b>${esc(s.name)}</b><audio controls src="${u}" style="width:100%;margin-top:6px"></audio></div>`;}
+  const a=await g('photo-'),b=await g('star-'),el=$('#al');if(el)el.innerHTML=(a?`<div class="alb">${a}</div>`:'<div class="card">Photos you take at photo time appear here.</div>')+(b?`<h3 class="ink">My drawings</h3><div class="alb">${b}</div>`:'')+(v?`<h3 class="ink">My voice</h3>${v}`:'');more();}
 const pic=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
 const fonts=()=>Promise.all(['500','700','800'].map(w=>document.fonts.load(`${w} 40px B2`))).catch(()=>{});
 let COL=null;
@@ -443,7 +479,7 @@ async function vCert(){const n=nDone(),ok=n>=CERT,kid=S.ui.kid,D=ok?DID():[],P=(
   const cele=kid&&!S.ui.seen;if(cele){S.ui.seen=1;WAIT=S.voice?1400:0;}save();
   draw('',childTop(1),`<div class="cw"><canvas id="cert" width="900" height="1200" role="img" aria-label="Certificate for ${esc(who())}: ${n} stamps${D.length?'. '+esc(D.join('. ')):''}"></canvas></div><div class="pills">${hearB()}${P('🎯','Quiz your grown-up','quizgo')}${PREVIEW?'':P('📤','Share','share')}${P('📷','Photos and collage','album')}</div>`,
    kid?big('Give me to your grown-up','rest'):big(left().length?'Keep exploring':'My photos and collage',left().length?'map':'album'));
-  AUTO=kid&&S.ui.all?['all']:['n-cert','cert'];
+  AUTO=kid&&S.ui.all?['all']:T.nameCert&&clip('n-cert')?['n-cert']:['n-cert','cert'];
   const im=await pic('frames/'+T.cg.frame).catch(()=>null);await fonts();const c=$('#cert');if(!c||!im)return;const x=c.getContext('2d');
   // the clear cream panel runs from x 140 to 725 and y 150 to 1000; the rosette covers its top left corner and the mouse its bottom right
   const paint=k=>{x.clearRect(0,0,900,1200);x.drawImage(im,0,0,900,1200);x.textAlign='center';const G=T.cg,M=G.x;
@@ -451,7 +487,7 @@ async function vCert(){const n=nDone(),ok=n>=CERT,kid=S.ui.kid,D=ok?DID():[],P=(
     const {R,N,K}=T.cc,Y=G.y;
     line(T.city,Y[0],34,800,G.cityCol?R:N,380,G.cityX);line(T.badge,Y[1],G.badge,800,R);line('This certifies that',Y[2],28,500,K);line(S.name.trim()||'Our explorer',Y[3],84,800,N);
     line(`explored ${PLACE} with ${GUIDE}`,Y[4],30,500,K);line(`and won ${n} stamps!`,Y[5],34,700,K);
-    const ic=STOPS.filter(s=>S.done[s.id]).map(s=>s.icon);x.font='42px sans-serif';x.fillStyle=K;const gap=62,x0=M-(ic.length-1)*gap/2;ic.forEach((e,i)=>x.fillText(e,x0+i*gap,Y[6]));
+    const ic=STOPS.filter(s=>S.done[s.id]).map(s=>s.icon),wide=G.icons||560;const gap=Math.min(62,wide/ic.length);x.font=`${Math.round(gap*.68)}px sans-serif`;x.fillStyle=K;const x0=M-(ic.length-1)*gap/2;ic.forEach((e,i)=>x.fillText(e,x0+i*gap,Y[6]));
     line(`★ ${S.stars||0} stars · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,Y[7],26,700,K,520);
     x.textAlign='left';D.slice(0,k).forEach((t,i)=>{const y=Y[8]+i*46;x.fillStyle='#1f7a4d';x.font='800 34px B2, sans-serif';x.fillText('✓',G.left,y);let z=30;do{x.font=`700 ${z}px B2, sans-serif`;z-=1;}while(x.measureText(t).width>G.w[i]&&z>14);x.fillStyle=K;x.fillText(t,G.left+34,y);});
     x.fillStyle=K;x.font='500 24px B2, sans-serif';x.fillText('signed,',G.left+2,Y[9]);x.font='800 40px B2, sans-serif';x.fillStyle=R;x.fillText(GUIDE+' 🐾',G.left+2,Y[9]+42);};
@@ -480,7 +516,7 @@ function star(){const c=$('#cv'),x=c.getContext('2d'),C=['#137c7b','#1f4fa8','#f
   c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId);}catch(_){}p=at(e);seg(p,[p[0]+.1,p[1]]);};
   c.onpointermove=e=>{if(!p)return;const q=at(e);seg(p,q);p=q;};c.onpointerup=c.onpointercancel=()=>{if(p)n++;p=null;};}
 /* ---------- taps ---------- */
-function nextPart(ui){const s=stop(),P=parts(s),to=S.ph+1;let g=0;
+function nextPart(ui,skipQ){const s=stop(),P=parts(s);let to=S.ph+1,g=0;if(skipQ&&P[to]==='q')to++;
   if(P[to]==='spotted')g=award('s:'+s.id,1);
   if(P[to]==='win'){const nw=!S.done[s.id];S.done[s.id]=S.done[s.id]||Date.now();delete S.skip[s.id];S.last=s.id;S.n++;g=award('w:'+s.id,3);if(nw)ding([659,784,988,1319]);}
   go('stop',{ph:to,ui:{...(ui||{}),...(g?{g}:{})}});}
@@ -513,16 +549,17 @@ const ACT={
   closed(){const s=stop();S.shut=S.shut||{};S.shut[s.id]=day();const kid=['here','stop'].includes(S.v);if(kid)S.sleep=true;go('map',{cur:null,ui:{shut:s.name}});if(kid)play(['closed']);},
   next(){nextPart();},missing(){const P=parts(stop());if(P[S.ph]==='spot'){return go('stop',{ph:S.ph+(WALK&&P[S.ph+2]==='q'?3:2),ui:{miss:1}});}nextPart({miss:1});},
   back(){goBack();},
-  clue(){S.ui.c=1;save();const s=stop();$('.main .pc').outerHTML=card(s.close,s,{step:1,cap:s.spot.cap});$('#clue').remove();$('.main').scrollTo({top:0,behavior:'smooth'});},
-  answer(b){const k=+b.dataset.k,o=stop().q.opts[k];if(o[2]){ding([660,880]);S.ui.ok=1;}else{ding([300,240]);S.ui.w=[...(S.ui.w||[]),k];}save();const y=$('.main').scrollTop;AUTO=[];render();$('.main').scrollTop=y;play(AUTO);},
-  pick(b){ding([660]);b.classList.add('on');setTimeout(()=>nextPart(),350);},
-  tick(b){const k=b.dataset.k,s=stop(),t=s.steps[+parts(s)[S.ph].slice(1)];S.ui.t=S.ui.t||{};const on=S.ui.t[k]=!S.ui.t[k];save();ding([on?740:440]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('.act .big').disabled=Object.values(S.ui.t).filter(Boolean).length<t.min;},
+  clue(){S.ui.c=1;save();const s=stop(),p=parts(s)[S.ph];$('.main .pc').outerHTML=hintCard(s,hintOf(s,p),p==='spot'?1:2);$('#clue').remove();$('.main').scrollTo({top:0,behavior:'smooth'});},
+  answer(b){const k=+b.dataset.k,o=stop().q.opts[k];if(o[2]){ding([660,880]);if(T.quick)return nextPart();S.ui.ok=1;}else{ding([300,240]);S.ui.w=[...(S.ui.w||[]),k];}save();const y=$('.main').scrollTop;AUTO=[];render();$('.main').scrollTop=y;play(AUTO);},
+  pick(b){const t=step_(),k=+b.dataset.k,o=t.opts[k],spot=parts(stop())[S.ph]==='spot';if(t.ok!=null&&k!==t.ok){ding([300,240]);S.ui.w=[...(S.ui.w||[]),k];return again_();}
+    ding([660]);b.classList.add('on');setTimeout(()=>{if(o[3]&&!spot){S.ui.r=o[3];top_();}else nextPart(o[3]?{sp:o[3]}:null);},350);},
+  tick(b){const k=b.dataset.k,s=stop(),t=step_();S.ui.t=S.ui.t||{};const on=S.ui.t[k]=!S.ui.t[k];save();ding([on?740:440]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('.act .big').disabled=Object.values(S.ui.t).filter(Boolean).length<t.min;},
   wipe(){$('#cv')._base();},star(){const c=$('#cv');c.toBlob(async b=>{if(b)await put('star-'+S.cur,b);nextPart();},'image/png');},
-  still(){countdown();},
+  still(){countdown();},...GACT,
   finish(){S.sleep=true;S.ask=S.cur;save();if(nDone()>=CERT&&!S.certseen){S.certseen=true;return go('cert',{ui:{kid:1}});}if(nDone()>=ALL&&LINES.all&&!S.allseen){S.allseen=true;return go('cert',{ui:{kid:1,all:1}});}go('rest',{ui:{}});},
   endday(){S.sleep=true;go('bye',{ui:{}});},
   rest(){go('rest',{ui:{}});},cert(){go('cert',{ui:{}});},album(){go('album',{ui:{}});},share(){share();},collage(){collageUI();},sharecol(){if(COL)send(COL,'collage.jpg');},
-  quizgo(){go('quiz',{ui:{}});},quizstart(){const L=STOPS.filter(s=>S.done[s.id]).map(s=>s.id);for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]];}go('quiz',{ui:{l:L.slice(0,3),i:0,r:0}});},
+  quizgo(){go('quiz',{ui:{}});},quizstart(){const L=STOPS.filter(s=>S.done[s.id]).map(s=>s.id);for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]];}go('quiz',{ui:{l:L.slice(0,QN),i:0,r:0}});},
   peek(b){S.ui.peek=1;save();b.outerHTML=`<p style="font-size:20px">${esc(find(S.ui.l[S.ui.i]).quiz[1])}</p>`;},grade(b){const u=S.ui;u.a=b.dataset.k;if(u.a==='right')u.r=(u.r||0)+1;save();ding(u.a==='right'?[660,880]:[330,280]);AUTO=[];render();play(AUTO);},quiznext(){const u=S.ui;go('quiz',{ui:{l:u.l,i:u.i+1,r:u.r}});},
   reset(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear all the stamps and stars';return;}S=Object.assign(NEW(),{name:S.name,voice:S.voice,words:S.words,loc:S.loc,pv:S.pv});go('setup',{ui:{p:0}});}
 };
@@ -531,7 +568,7 @@ let TMR;function countdown(){clearInterval(TMR);const s=stop(),t=s.steps[+parts(
 function grab(){const n=$('#nm');if(n){S.name=n.value.trim();save();APP.set({name:S.name});}grabFb();}
 function grabFb(){const L=document.querySelectorAll('[data-fb]');if(!L.length)return;S.fb=S.fb||{};L.forEach(e=>{S.fb[e.dataset.fb]=e.value.trim();});save();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a])ACT[b.dataset.a](b);});
-document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.photo&&i.files[0]){const id=i.dataset.photo;await keep('photo-'+id,i.files[0]);award('p:'+id,1);const p=$('.pill.star');if(p)p.outerHTML=starP();showMine(id);play(['photo']);}else if(i.id==='nm'||i.dataset.fb)grab();});
+document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.photo&&i.files[0]){const id=i.dataset.photo;await keep('photo-'+id,i.files[0]);award('p:'+id,1);const p=$('.pill.star');if(p)p.outerHTML=starP();showMine(id);play(['photo']);}else if(i.id==='slot'){S.slot=i.value;S.slotd=day();save();}else if(i.id==='nm'||i.dataset.fb)grab();});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm'){e.preventDefault();e.target.blur();ACT.named();}if(e.key==='Escape')closeOver();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('mp')){e.preventDefault();ACT.pin(e.target);}});
 document.addEventListener('visibilitychange',()=>{awake();if(document.hidden){hush();gpsOff();}else if(WALK&&S.loc&&GROWN.includes(S.v)){gpsOn();live();}});
 if(WALK){setInterval(()=>{if(GROWN.includes(S.v))live();},15000);addEventListener('online',()=>{if($('#mslot'))mapSlot();});}
@@ -557,3 +594,4 @@ if(location.hash==='#feedback'&&nDone())S.v='feedback';
 if(S.name.trim()&&!APP.get().name)APP.set({name:S.name.trim()});
 try{if(!(history.state&&history.state.m)){STACK=[];history.replaceState({m:1},'',location.pathname);}}catch(e){}
 AUTO=[];render();LAST=AUTO;
+if(OLD){save();carryPhotos();}

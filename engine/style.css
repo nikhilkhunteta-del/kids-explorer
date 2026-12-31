@@ -120,3 +120,17 @@ canvas.dr.code{aspect-ratio:3/2;width:100%}.pc .tag.two2{font-size:18px;color:va
 textarea{font:inherit;font-size:17px;width:100%;padding:8px 12px;border:0;border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
 /* the steps for locking the phone to the app */
 .lk3{display:block;text-align:left;font-size:17px;line-height:1.35}.lk3 p{font-size:17px!important;margin:0 0 6px!important}.lk3 ol,.g details ol{margin:4px 0 8px;padding-left:22px}.lk3 li,.g details li{margin-bottom:6px}.g details.card p{margin:0 0 8px}
+/* games: counters, sliders, numbers, bells, recording */
+.plab{position:absolute;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:10px;padding:3px 10px;font-weight:800;font-size:16px;box-shadow:0 2px 8px #0006;pointer-events:none}.ring{border-width:6px;pointer-events:none}
+.pc.upside>img{transform:rotate(180deg)}.pc>img{transition:opacity .7s,transform .6s}
+.rb{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--teal);color:var(--teal2);font-size:36px;font-weight:800;line-height:1;display:grid;place-content:center;flex:none}.rb.plus{background:var(--teal);color:#fff}
+.cnt{display:flex;align-items:center;justify-content:center;gap:22px}.cnt output{font-size:64px;font-weight:800;line-height:1;min-width:88px;text-align:center}
+.gs{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:10px 12px 14px;text-align:center}.gs output{font-size:34px;font-weight:800;color:var(--teal2);line-height:1.1}.gsr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}.gsr .rb{width:50px;height:50px;font-size:28px}.gsr input{width:100%;height:44px;accent-color:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nums button{background:#fff;border:3px solid var(--teal);border-radius:14px;min-height:54px;font-weight:800;font-size:24px;color:var(--teal2)}
+.bells{background:#fff;border:3px solid var(--saff);border-radius:22px;padding:14px;text-align:center}.bells p{font-weight:700;margin:8px 0 0;min-height:48px}.brow{display:flex;justify-content:space-around;align-items:flex-end}.bell{color:#c98612;display:grid;justify-items:center;font-weight:800}.bell svg{display:block}.bb svg{width:128px;height:128px}.bs svg{width:82px;height:82px}.bell:disabled{opacity:.75}.bell.ring svg{animation:rg .5s ease-in-out;transform-origin:50% 10%}@keyframes rg{25%{transform:rotate(16deg)}75%{transform:rotate(-14deg)}}
+.brs{display:flex;gap:10px;justify-content:center;margin-bottom:8px}.brs i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--sand);display:grid;place-content:center;font-weight:800}.brs .on{background:var(--saff)}.brs .done{background:#1f7a4d;color:#fff}
+.recd{text-align:center}.recd p{font-weight:700;margin:8px 0 0}.rec{width:112px;height:112px;border-radius:50%;background:#fff;border:6px solid var(--red);display:inline-grid;place-content:center}.rec i{display:block;width:62px;height:62px;border-radius:50%;background:var(--red)}.rec.on i{border-radius:12px;width:46px;height:46px}.rec.on{animation:bob .7s ease-in-out infinite alternate}.recd audio{width:100%}
+input[type=time]{font:inherit;font-size:20px;display:block;width:100%;margin-top:8px;padding:6px 12px;border:0;border-radius:12px;min-height:48px;background:#fff;color:var(--ink)}
+.o:disabled{opacity:.5}
+.pc.low{aspect-ratio:3/2}
+.pc.nocap figcaption{display:none}

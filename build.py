@@ -1,5 +1,5 @@
 # Makes the files that let each page work with no signal. Run after any change:  python3 build.py
-# Pages built here: start/ (front page), british-museum/, marrakesh/. They share engine/.
+# Pages built here: start/ (front page) and one folder per trail. They share engine/.
 # Seville and the Alcázar (index.html in the main folder) still have their own sw.js and assets.json: this doesn't touch them.
 import os,re,json,hashlib,subprocess
 R=os.path.dirname(os.path.abspath(__file__))
@@ -9,7 +9,8 @@ sec=lambda f:round(float(subprocess.run(['ffprobe','-v','error','-show_entries',
 json.dump({"id":"../start/","name":"Kids Explorer","short_name":"Kids Explorer","start_url":"./","scope":"../","display":"standalone","orientation":"portrait","background_color":"#16305c","theme_color":"#16305c",
  "icons":[{"src":f"icon-{z}.png","sizes":f"{z}x{z}","type":"image/png"} for z in(192,512)]},open(R+'/start/manifest.webmanifest','w'),indent=1)
 SW=open(R+'/engine/sw-template.txt').read()
-for d,pre in(('british-museum','crumb-'),('marrakesh','mishmish-'),('start','front-')):
+for d,pre in(('british-museum','crumb-'),('marrakesh','mishmish-'),('seville','seville-'),('alcazar','alcazar-'),('alhambra','alhambra-'),('start','front-')):
+    if not os.path.isdir(R+'/'+d):continue
     p=R+'/'+d
     if d!='start':
         au=sorted(f[:-4] for f in os.listdir(p+'/audio') if f.endswith('.mp3')) if os.path.isdir(p+'/audio') else []
