@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version front-b6b6423518
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version front-196a3fe3b1
 const PRE='front-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];
