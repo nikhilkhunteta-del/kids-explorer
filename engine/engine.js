@@ -102,6 +102,8 @@ function watchOut(){const s=stop();if(!s||!s.ll||!S.loc)return;const v=verdict(s
     if(!wrongPlace(s,v))RED='';else if(RED!==s.id){RED=s.id;buzz([500]);ding([440,330]);}}}
 function wrongBox(s,v){buzz([500,150,500]);ding([440,330,440,330]);alertBox('bad','✋',v.k==='other'?'Wait! This looks like another place':"Wait! You're not there yet",placeText(s,v),
   (v.k==='other'&&!S.done[v.o.id]?big(`Do ${esc(v.o.name)} now`,'dohere',`data-id="${v.o.id}"`):'')+`<button class="${v.k==='other'&&!S.done[v.o.id]?'big w':'big'}" data-a="walk">Show me the way</button>`+lnk('We are here: carry on','herenow'));}
+// the first time the phone goes to a child (once on each phone, whatever the trail)
+function lockTip(){alertBox('mid','🔒','Lock the phone to this app?','No wandering off into your messages or photos.',big('Show me how','lockhow')+lnk('Not now','locked'));}
 // the screen stays on while the page is guiding the way, so that it can buzz
 let WL=null;async function awake(){const want=(S.v==='walk'||S.v==='check')&&!document.hidden;try{if(want&&!WL&&navigator.wakeLock){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null;});if(!(S.v==='walk'||S.v==='check')){WL.release();}}else if(!want&&WL){const w=WL;WL=null;w.release();}}catch(e){}}
 const near=()=>fresh()&&STOPS.some(s=>s.ll&&dist(POS.ll,s.ll)<15000);
@@ -219,7 +221,7 @@ function sheet(){const old=$('#sheet .in'),y=old?old.scrollTop:0;shut();const s=
   ${nDone()?`<button class="opt" data-a="endday">🏁 We're done for today<small>You can carry on another day: the stamps are kept.</small></button>`:''}
   <h3>Settings</h3>${togg()}
   <button class="opt" data-a="setup">⚙️ ${WALK?'Location, no signal and tips':'This trail: tips and no signal'}</button>
-  <h3>More</h3><button class="opt" data-a="guide">📖 How it works</button>${nDone()?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute. It helps us make it better.</small></button>`:''}<a class="opt lk" href="../start/">🌍 All the trails</a></div>`;
+  <h3>More</h3><button class="opt" data-a="guide">📖 How it works</button>${nDone()?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute. It helps us make it better.</small></button>`:''}<a class="opt lk" href="../start/#places">🌍 All the trails</a></div>`;
   d.onclick=e=>{if(e.target===d)closeOver();};document.body.append(d);d.querySelector('.in').scrollTop=y;}
 /* ---------- the whole photo, full screen: pinch, drag or double tap; ✕ or the phone's back button closes it ---------- */
 let PIC=null;
@@ -281,10 +283,10 @@ let OFF={ok:false,n:0,t:0,none:false};
 const offTxt=()=>OFF.none?'<b>Keep some signal</b>This browser can\'t save the page for use without internet.':OFF.ok?`<b>Ready without signal</b>Everything is saved on this phone.${WALK?' (Google\'s map needs signal; without it you get a simple drawn one.)':''}`:`<b>Saving for no signal: ${OFF.t?Math.floor(100*OFF.n/OFF.t):0}%</b>Keep this open on Wi-Fi until it says Ready.`;
 const gc=(i,b,s)=>`<div class="gc"><i>${i}</i><div><b>${b}</b>${s||''}</div></div>`;
 // the same page on every trail (words in engine/common.js), shown once before the first trail
-function vGuide(){draw('g',grownTop(S.met||nDone()||STACK.length?backP('Back'):'<a class="pill" href="../start/">‹ All trails</a>'),APP.guide(),APP.get().how?big('Back','back'):big('Got it!','gotit'));}
+function vGuide(){draw('g',grownTop(S.met||nDone()||STACK.length?backP('Back'):'<a class="pill" href="../start/#places">‹ All trails</a>'),APP.guide(),APP.get().how?big('Back','back'):big('Got it!','gotit'));}
 // only what is special about this trail, then the first stop
 function vSetup(){const p=Math.min(1,Math.max(0,(S.ui||{}).p|0)),n=suggest()||find(ORDER[0]),dots=`<div class="gdots" aria-label="Page ${p+1} of 2"><i class="${p?'':'on'}"></i><i class="${p?'on':''}"></i></div>`;
-  const top=grownTop(S.met||nDone()?`<button class="pill" data-a="map">‹ Stops</button>`:p?backP(''):'<a class="pill" href="../start/">‹ All trails</a>');
+  const top=grownTop(S.met||nDone()?`<button class="pill" data-a="map">‹ Stops</button>`:p?backP(''):'<a class="pill" href="../start/#places">‹ All trails</a>');
   if(!p){draw('g',top,`<div><small class="kick">For the grown-up</small><h1>${T.title}</h1><p class="sub">${T.sub}</p></div>
     ${gc('🏅',`${T.num} stamps win the certificate`,'More stamps go on it too. Any order works.')}${T.special.map(x=>gc(...x)).join('')}
     ${WALK?`<div class="gc"><i>📍</i><div><b>Location</b><span id="where">${whereTxt()}</span>${S.loc&&fresh()?'':`<button class="mapb" id="gpsb" data-a="gps">${S.loc?'Try again':'Turn on location'}</button>`}<small>It buzzes when you arrive, and warns you if it's the wrong place. Your position stays on this phone.</small></div></div>`:''}
@@ -300,7 +302,7 @@ const thumb=s=>`<img src="photos/${s.photo}.jpg" alt="" style="object-position:$
 const kmB=s=>`<span class="km" data-km="${s.id}"></span>`;
 const selCard=s=>s?`${thumb(s)}<div><h2>${suggest()===s?(near()&&s.ll?'Nearest: ':'Next: '):''}${esc(s.name)}</h2><p>${loc(s)} ${kmB(s)}</p>${S.done[s.id]?'<p><b>✓ Stamp won</b></p>':openNow(s)?'':'<p>🕔 It may be closed at this time of day.</p>'}${big(S.done[s.id]?'Visit again':'Go here','goto',`data-id="${s.id}"`)}</div>`:'<div><h2>Every stop is done. Bravo!</h2></div>';
 const row=s=>`<button class="row ${S.done[s.id]||isShut(s)?'done':''}" data-a="goto" data-id="${s.id}">${thumb(s)}<span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':isShut(s)?esc(room(s).t):S.skip[s.id]?'Skipped for now':loc(s)}</small></span>${WALK?kmB(s):rmB(s)}</button>`;
-const mapFoot=()=>`${nDone()>=CERT?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute, for grown-ups. It helps us make it better.</small></button>`:''}<div class="seg" style="margin-top:6px"><button data-a="cert">🏅 Certificate</button><button data-a="album">📷 Photos</button></div>${nDone()?`<div class="two">${lnk("We're done for today",'endday')}</div>`:''}<div class="two"><a class="lnk" href="../start/">🌍 All the trails</a></div>`;
+const mapFoot=()=>`${nDone()>=CERT?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute, for grown-ups. It helps us make it better.</small></button>`:''}<div class="seg" style="margin-top:6px"><button data-a="cert">🏅 Certificate</button><button data-a="album">📷 Photos</button></div>${nDone()?`<div class="two">${lnk("We're done for today",'endday')}</div>`:''}<div class="two"><a class="lnk" href="../start/#places">🌍 All the trails</a></div>`;
 const askLast=l=>l?`<div class="ask">💬 On the way, ask ${esc(who())}:<br>“${esc(l.ask)}”<br><span style="font-weight:500;font-size:16px">Or: “Tell me the best thing you saw.”</span></div>`:'';
 function vMap(){return WALK?vMapWalk():vMapPlace();}
 function vMapPlace(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):null,k=nDone();
@@ -499,11 +501,12 @@ const ACT={
   see(b){const k=b.dataset.k;S.ui.t=S.ui.t||{};S.ui.t[k]=!S.ui.t[k];save();const on=S.ui.t[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✓':'';checkBtn();},
   arrived(b){go('check',{cur:b.dataset.id,ph:0,ui:{}});},
   // the first time the child meets the guide; after that the guide is only asleep after a hand-over
-  herenow(){S.arr=S.cur;go(!S.met?'welcome':!S.sleep?'here':'asleep',{ph:0,ui:{}});},dohere(b){S.arr=b.dataset.id;go('check',{cur:b.dataset.id,ph:0,ui:{}});},
+  herenow(){if(!APP.get().lock)return lockTip();S.arr=S.cur;go(!S.met?'welcome':!S.sleep?'here':'asleep',{ph:0,ui:{}});},dohere(b){S.arr=b.dataset.id;go('check',{cur:b.dataset.id,ph:0,ui:{}});},
   // outdoors, before the child gets the phone: is this really the place?
   here(){const s=stop(),v=verdict(s);clearTimeout(ASK);ASK=0;if(wrongPlace(s,v))return wrongBox(s,v);
     if(v.k==='none'&&S.loc&&!GERR){alertBox('mid','📡','Checking where you are…','This takes a few seconds.',lnk('Carry on without GPS','herenow'));ASK=setTimeout(()=>{ASK=0;alertBox('mid','📡',"GPS can't find you",`Look at the photo: does it match <b>${esc(s.name)}</b>?`,big('Yes, it matches','herenow')+lnk('Look at the photo again','shut'));},10000);return;}
     ACT.herenow();},
+  locked(){APP.set({lock:1});shut();ACT.herenow();},lockhow(){alertBox('mid','🔒','Lock the phone to this app','',big(`Done: give it to ${who()}`,'locked')+lnk('Carry on without it','locked'));$('#sheet p').outerHTML=`<div class="lk3">${APP.lock()}${WALK?'<p>Unlock it when you get the phone back, so Google Maps can open.</p>':''}</div>`;},
   wake(){ding([523,784]);S.sleep=false;S.n++;go('here',{ph:0,ui:{woke:1,back:S.ask}});S.ask=null;save();},start(){go('stop',{ph:0,ui:{}});},
   step(b){const s=stop();go('stop',{ph:stepPh(s,+b.dataset.k),ui:{}});},
   skip(){S.skip[S.cur]=1;go('map',{cur:null,ui:{}});},

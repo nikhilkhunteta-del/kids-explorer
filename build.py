@@ -16,7 +16,7 @@ for d,pre in(('british-museum','crumb-'),('marrakesh','mishmish-'),('start','fro
         open(p+'/audio.js','w').write('// every recorded clip and its length in seconds (made by build.py)\nconst AUDIO=new Map('+json.dumps([[i,sec(p+'/audio/'+i+'.mp3')] for i in au])+');\n')
     files=walk(d)+[f for f in ENGINE if not f.endswith('sw-template.txt')]
     if d=='start':
-        t=open(p+'/trails.js').read();files=[f for f in files if not f.startswith('../engine/') or f.endswith(('common.js','.woff2'))]
+        t=open(p+'/trails.js').read();files=[f for f in files if not f.startswith('../engine/') or f.endswith(('common.js','how.css','.woff2')) or f.startswith('../engine/how/')]
         files+=sorted(set(re.findall(r"'(\.\./[^'#]+\.(?:jpg|webp|mp3))'",t)))
     h={}
     for f in files:

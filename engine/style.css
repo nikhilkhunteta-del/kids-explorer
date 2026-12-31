@@ -118,3 +118,5 @@ canvas.dr.code{aspect-ratio:3/2;width:100%}.pc .tag.two2{font-size:18px;color:va
 /* the parents' form */
 .fq{display:grid;gap:8px;border:0;margin:0;padding:12px 14px;background:var(--panel);border-radius:16px;color:#fff}.fq legend{float:left;width:100%;padding:0}.fq legend,.fq b{font-weight:800;font-size:18px;line-height:1.2}.fq div{display:flex;flex-wrap:wrap;gap:8px;clear:both}.fq button{background:#fff;color:var(--ink);border:3px solid #fff;border-radius:14px;min-height:46px;padding:4px 14px;font-weight:700;font-size:16px}.fq button.on{background:var(--saff);border-color:var(--saffd)}
 textarea{font:inherit;font-size:17px;width:100%;padding:8px 12px;border:0;border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+/* the steps for locking the phone to the app */
+.lk3{display:block;text-align:left;font-size:17px;line-height:1.35}.lk3 p{font-size:17px!important;margin:0 0 6px!important}.lk3 ol,.g details ol{margin:4px 0 8px;padding-left:22px}.lk3 li,.g details li{margin-bottom:6px}.g details.card p{margin:0 0 8px}
