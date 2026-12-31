@@ -1,10 +1,12 @@
 'use strict';
-/* Page 1: why, and how it works. Page 2 (#places): where are you going today? The same for everyone. */
+/* Page 1, for the grown-up: what it is, why, how it works, and what makes it easy. One button, always at the bottom of the screen. Page 2 (#places): where are you going today? The same for everyone. */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=s=>document.querySelector(s);
-const PICK='<a class="big" href="#places">Choose a place</a>';
 $('#home').innerHTML=`<header><div class="bar"><b>Kids Explorer</b><span>Ages 5 to 8</span></div><h1>Turn sightseeing into your child’s adventure</h1>
-  <div class="why">${WHY.map(([i,h,p,c])=>`<div style="background:${c}"><h2>${esc(h)}</h2><p>${esc(p)}</p><img src="${i}" alt=""></div>`).join('')}</div>${PICK}</header>
-  <section id="how"><h2>How it works</h2>${APP.how()}${PICK}<p class="fine">No adverts and no sign-up. Photos and stamps stay on your phone.</p></section>`;
+  <p>A talking animal guide on your phone, with stories and challenges at every stop.</p><p class="cities">${CITIES.map(esc).join(' · ')}</p>
+  <div class="why">${WHY.map(([i,h,p,c])=>`<div style="background:${c}"><h2>${esc(h)}</h2><p>${esc(p)}</p><img src="${i}" alt=""></div>`).join('')}</div></header>
+  <section id="how"><h2>How it works</h2>${APP.how()}</section>
+  <section id="easy"><h2>Easy for you</h2>${EASY.map(([i,h,p])=>`<div><img src="${i}" alt=""><div class="t"><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('')}<p class="fine">No adverts. Photos and stamps stay on your phone.</p></section>
+  <div class="pick"><a class="big" href="#places">Choose a place</a><p>Free to try · No sign-up needed</p></div>`;
 function places(){$('#places').innerHTML=`<a class="back" href="#" data-back><svg viewBox="0 0 12 18" width="10" height="16" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
   <h1>Where are you going today?</h1><div class="grid">${TRAILS.map(t=>`<a href="${t.url}"><span class="ph"><img src="${t.photo}" alt=""><img class="ch" src="${t.char}" alt=""></span><b>${esc(t.city)}: ${esc(t.name)}</b></a>`).join('')}<div class="more">More places on the way</div></div>`;}
 let IN=false; // came here from page 1: "Back" then goes back, instead of adding a step to the phone's back button

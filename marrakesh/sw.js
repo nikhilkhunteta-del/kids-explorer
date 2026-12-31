@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version mishmish-bf012a98c0
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version mishmish-580b16a4e8
 const PRE='mishmish-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];

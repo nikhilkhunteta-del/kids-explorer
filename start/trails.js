@@ -11,8 +11,17 @@ const TRAILS=[
 ];
 // why parents would use it, understood in ten seconds
 const WHY=[
- ['../british-museum/chars/tiptoe.webp','They explore','Secrets to find, challenges to win.','#ff9b7a'],
- ['../marrakesh/chars/celebrate.webp','You join in','Things to do together.','#93d4f2'],
- ['img/why-pepe.webp','They learn','Real history, told as a story.','#ffd05c'],
- ['img/why-lagarto.webp','You enjoy it','Less “can we go now?”','#98dcb8']
+ ['../alcazar/chars/talk.webp','They learn real history','The guide tells it, so you don’t have to.','#ffd05c'],
+ ['../british-museum/chars/tiptoe.webp','They want to see more','Secrets to find, challenges to win.','#ff9b7a'],
+ ['../marrakesh/chars/celebrate.webp','You do it together','You play too, and the phone goes away between stops.','#93d4f2'],
+ ['../seville/chars/cert.webp','You all remember it','A certificate and photo collage to keep.','#98dcb8']
 ];
+// what makes it easy for the grown-up, with small pieces of the real grown-up screens
+const EASY=[
+ ['img/easy-map.webp','Nothing to prepare','The stops are chosen. Pick a place and go.'],
+ ['img/easy-find.webp','Help finding each stop','Directions outside, photos to match inside.'],
+ ['img/easy-answers.webp','You’ll have the answers','See what they’ll be asked, and read the full history if you like.'],
+ ['img/easy-pace.webp','Go at your own pace','Skip a stop, break for lunch, carry on another day.']
+];
+// the cities named under the headline: add a new city here too
+const CITIES=['London','Seville','Granada','Marrakesh'];

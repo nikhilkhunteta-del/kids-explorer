@@ -6,7 +6,7 @@ const APP={
   get(){try{return JSON.parse(localStorage.getItem(this.KEY)||'{}')||{};}catch(e){return {};}},
   set(x){try{localStorage.setItem(this.KEY,JSON.stringify(Object.assign(this.get(),x)));}catch(e){}},
   /* ---------- for grown-ups: how it works. Six steps with real screens (engine/how/1.webp to 6.webp): on the front page, and once before the first trail for anyone who comes straight to a trail ---------- */
-  HOW:['You find the place','A guide tells the story','They play, and you join in','They take a photo','Phone back to you, walk on','They win a certificate and a photo collage to share'],
+  HOW:['We help you find the place','A guide tells the story','They play, and you join in','They take a photo','Phone back to you, walk on','They win a certificate and a photo collage to share'],
   how(){return `<div class="howto"><div class="scr" aria-hidden="true">${this.HOW.map((t,i)=>`<img src="../engine/how/${i+1}.webp" alt="" class="${i?'':'on'}">`).join('')}</div><div class="sts">${this.HOW.map((t,i)=>`<button type="button" class="${i?'':'on'}" data-how="${i}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div>`;},
   step(h,n){h.querySelectorAll('.scr img').forEach((e,i)=>e.classList.toggle('on',i===n));h.querySelectorAll('.sts button').forEach((e,i)=>{e.classList.toggle('on',i===n);e.setAttribute('aria-pressed',i===n);});},
   guide(){const c=(i,b,s)=>`<div class="gc"><i>${i}</i><div><b>${b}</b>${s}</div></div>`;return `<div><small class="kick">For grown-ups</small><h1>How it works</h1></div>${this.how()}
