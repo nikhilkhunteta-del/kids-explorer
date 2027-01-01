@@ -45,7 +45,7 @@ function next(t){if(t!==TOK)return;const id=QUEUE.shift();if(!id){talking(false)
   AU.onended=end;AU.onerror=()=>{if(over)return;over=true;phone(id,t);};AU.src=`audio/${f}.mp3`;
   const p=AU.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&t===TOK){over=true;talking(false);}});}
 // the story has two parts: the photo and the short words change with the second one
-function cue(id){const n=/^tale(\d)$/.exec(id);if(n&&S.v==='tale'){const k=n[1]-1,b=$('.talkrow.st');document.querySelectorAll('.tl .s4 div').forEach((d,i)=>d.classList.toggle('on',i===k));if(!S.words&&b){b.querySelector('.say').outerHTML=bubble(TALE[k][3]);talking(true);more();}return;}
+function cue(id){if(S.v==='how')howCue(id);const n=/^tale(\d)$/.exec(id);if(n&&S.v==='tale'){const k=n[1]-1,b=$('.talkrow.st');document.querySelectorAll('.tl .s4 div').forEach((d,i)=>d.classList.toggle('on',i===k));if(!S.words&&b){b.querySelector('.say').outerHTML=bubble(TALE[k][3]);talking(true);more();}return;}
   if(!/-story2?$/.test(id)||S.v!=='stop')return;const two=id.endsWith('2'),f=$('.pc[data-n]'),s=stop();if(f){const I=[...f.querySelectorAll('img')],k=I.findIndex(i=>i.classList.contains('on')),n=two?1:0;if(k!==n)slide(f,n-k);}
   if(!S.words){const b=$('.talkrow.st');if(b){b.querySelector('.say').outerHTML=bubble(two?s.box.story2:s.box.story);talking(true);more();}}}
 function phone(id,t){if(!('speechSynthesis' in window)||!VO){pickVoice();if(!VO)return talking(false);}
@@ -358,7 +358,7 @@ const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" hr
 function vWalk(){return WALK?vWalkOut():vWalkIn();}
 function vWalkOut(){const s=stop();draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
   `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}${noteBox(s)}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
-  <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${secretBox(s)}${s.ll?slot('one',s.id):''}
+  <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${secretBox(s)}
   ${s.more?`<div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>`:''}${s.skipLbl&&!S.done[s.id]?`<div class="two">${lnk(s.skipLbl,'skip')}</div>`:''}
   ${asked(s)}${history_(s)}
   <div class="two">${lnk('Choose a different stop','map')}${lnk('Closed or too busy: skip it','skip')}</div>`,
@@ -393,7 +393,13 @@ const pgDots=i=>`<div class="pg">${(T.rules?[0,1,2,3]:[0,1,2]).map(k=>`<i class=
 // a mystery voice: the guide only appears on the next screen
 function vWelcome(){const w=T.welcome;draw('',`<div class="top"><span class="sp"></span><button class="pill" data-a="sheet">Grown-ups</button></div>`,card(w.photo,STOPS[0],{title:w.title,sub:0,pics:w.pics})+`<div class="talkrow solo">${bubble(words(LINES.welcome,BOX.welcome))}</div>${pgDots(0)}`,big("Who's talking?",'to','data-v="hello"'));AUTO=['welcome'];}
 function vHello(){draw('',childTop(1),`${cat('wave','catbig')}<div class="talkrow solo">${bubble(words(T.hello.map(k=>LINES[k]).join(' '),BOX.hello))}</div><label class="nm"><b>My name is</b><input type="text" id="nm" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Type your name" value="${esc(S.name)}"></label>${pgDots(1)}`,big("That's me!",'named'));AUTO=[...T.hello];}
-function vHow(){const nm=S.name.trim();draw('',childTop(1),`<p class="hi">${T.hi}, ${esc(nm||'explorer')}!</p><div class="how"><div class="s4">${[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,t],i)=>`<div><em>${i+1}</em><i>${e}</i><b>${t}</b></div>`).join('')}</div><div class="minis one"><figure class="mini"><div style="background-image:url(frames/${T.cg.frame})"><small>${T.city}</small><b>${T.badge}</b><span>${esc(nm||'You!')}</span></div></figure><p>${T.num} stamps<br><b class="sst">=</b><br>your certificate!</p></div></div>${says('talk',words(LINES.how+' '+LINES.how2,BOX.how))}${pgDots(2)}`,T.rules?big('Next','to','data-v="rules"'):big("Let's explore!",'tale'));AUTO=['nice','n-hello','how','how2'];}
+// the four things at every stop, then the certificate. Each one lights up as the guide says it
+function vHow(){const nm=S.name.trim(),full=LINES.how+' '+LINES.how2;draw('',childTop(1),`<div class="hi2"><p class="hi">${T.hi}, ${esc(nm||'explorer')}!</p>${hearB()}</div><p class="ev">At every stop:</p><div class="s2">${[['📖','Story'],['👀','Spot it'],['🔍','Challenge'],['📷','Photo']].map(([e,t],i)=>`<div><em>${i+1}</em><i>${e}</i><b>${t}</b></div>`).join('')}</div><figure class="mini solo"><div style="background-image:url(frames/${T.cg.frame})"><small>${T.city}</small><b>${T.badge}</b><span>${esc(nm||'You!')}</span></div></figure>${S.words||!S.voice?`<div class="talkrow solo"><div class="say">${esc(full)}</div></div>`:''}${pgDots(2)}`,T.rules?big('Next','to','data-v="rules"'):big("Let's explore!",'tale'));AUTO=['nice','n-hello','how','how2'];}
+let HOWT=0;
+function howCue(id){clearInterval(HOWT);const on=k=>{document.querySelectorAll('.s2 div').forEach((d,i)=>d.classList.toggle('on',i===k));const m=$('.mini.solo');if(m)m.classList.toggle('on',k===4);};
+  if(S.v!=='how'||!/^how2?$/.test(id))return on(-1);if(id==='how2')return on(4);
+  const t=LINES.how,l=t.toLowerCase(),at=[/stor|tell you who/,/you spot|spot it/,/challenge/,/photo/].map(x=>l.search(x)/t.length),c=clip('how');let ms=0;
+  HOWT=setInterval(()=>{if(S.v!=='how')return clearInterval(HOWT);if(!app.classList.contains('talk'))return;ms+=120;const q=c?(AU.duration?AU.currentTime/AU.duration:0):ms/(t.length*66);let k=-1;at.forEach((a,n)=>{if(a>=0&&q>=a-.04)k=n;});on(k);},120);}
 function vRules(){draw('',childTop(1),`<div style="margin:auto 0;display:grid;gap:14px">${cat(T.rules.pose,'catbig')}<div class="talkrow solo">${bubble(words(LINES[T.rules.k],BOX[T.rules.k]))}</div></div>${pgDots(3)}`,big(T.rules.btn,'tale'));AUTO=[T.rules.k];}
 /* ---------- child screens: every stop ---------- */
 const night=(t,p,x='')=>`<div style="margin:auto 0;text-align:center"><button class="cat catbig zz" data-a="${x||'hear'}" aria-label="${GUIDE}, asleep"><img src="chars/sleep.webp" alt=""></button><h1 style="margin-top:16px">${t}</h1>${p?`<p style="font-size:20px">${p}</p>`:''}</div>`;

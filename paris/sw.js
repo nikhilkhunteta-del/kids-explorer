@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version truffle-74d9f3027c
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version truffle-1c91e964ce
 const PRE='truffle-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];

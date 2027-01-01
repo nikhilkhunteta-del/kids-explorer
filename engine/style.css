@@ -138,3 +138,11 @@ input[type=time]{font:inherit;font-size:20px;display:block;width:100%;margin-top
 .tlh{text-align:center;margin:0}.tl .s4 div{padding:10px 2px 8px;border:3px solid transparent;line-height:1.15}.tl .s4 i{font-size:34px}.tl .s4 .on{border-color:var(--terra);background:#fff}
 @media (max-width:345px){.tl{padding:8px 6px}.tl .s4{gap:4px}.tl .s4 div{font-size:12px;letter-spacing:-.2px;padding:10px 0 8px;border-width:2px}}
 .st .cat{align-self:start}@media (min-height:740px){.tl .s4 i{font-size:46px}.tl .s4 div{font-size:15px;padding:22px 2px 14px}}
+/* the "four things" screen */
+.hi2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.hi2 .hear{width:44px;height:44px;margin:0;flex:none}
+.ev{margin:0;font-size:20px;font-weight:800}
+.s2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.s2 div{position:relative;background:#fff;border:3px solid var(--sand);border-radius:22px;padding:12px 8px 10px;text-align:center;transition:transform .25s,border-color .25s,background .25s}
+.s2 em{position:absolute;left:9px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-weight:800;font-size:16px;display:grid;place-content:center}.s2 i{display:block;font-style:normal;font-size:44px;line-height:1.15}.s2 b{display:block;font-size:20px;line-height:1.2}
+.s2 .on{border-color:var(--saff);background:#fff6dc;transform:scale(1.03)}
+.mini.solo{width:min(200px,52vw);margin:4px auto 0;transition:transform .25s}.mini.solo small{font-size:11px}.mini.solo b{font-size:14px;max-width:56%;text-align:center}.mini.solo span{font-size:22px}.mini.solo.on{transform:scale(1.04)}.mini.solo.on div{box-shadow:0 0 0 4px var(--saff)}
+@media (prefers-reduced-motion:reduce){.s2 div,.mini.solo{transition:none}.s2 .on,.mini.solo.on{transform:none}}
