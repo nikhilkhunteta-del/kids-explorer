@@ -1,6 +1,6 @@
 // Settings of this trail. The words are in content.js
 const T={id:'marrakesh',kind:'walk',ver:2,key:'mishmish-marrakesh-v1',db:'mishmish-photos',sk:'mishmish-back',
- cert:5,num:'Five',title:GUIDE+"'s Marrakesh",sub:'8 stops · a full day, or a few stops a day',city:'MARRAKESH',badge:'Marrakesh Explorer',
+ title:GUIDE+"'s Marrakesh",sub:'8 stops · a full day, or a few stops a day',city:'MARRAKESH',badge:'Marrakesh Explorer',
  voiced:true,pitch:1.25,wells:3,hi:'Salam',hello:['reveal','hello','ask'],rules:{k:'cats',pose:'point',btn:"Yalla! Let's go!"},rest:'Eyes up. Hold hands. Watch out for bikes.',cant:1,
  welcome:{photo:'jemaa-2',title:'Marrakesh',pics:['kout','youssef','maj']},mine:'Marrakesh',
  // only what is special about this trail; the rest is on the "How it works" page

@@ -1,6 +1,6 @@
 // Settings of this trail. The words are in content.js
 const T={id:'alhambra',kind:'walk',ver:1,key:'leoncito-alhambra-v3',db:'leoncito-photos',sk:'leoncito-back',
- cert:7,num:'Seven',title:GUIDE+"'s Alhambra",sub:'12 stops · about four hours',city:'GRANADA',badge:'Guardian of the Alhambra',
+ title:GUIDE+"'s Alhambra",sub:'12 stops · about four hours',city:'GRANADA',badge:'Guardian of the Alhambra',
  voiced:true,pitch:1.3,wells:1,wakes:1,quizN:5,quick:1,hi:'Salam',hello:['hello'],rules:null,rest:'Eyes up, and stay close.',cant:1,
  welcome:{photo:'fortress',title:'The Alhambra',pics:['myrtles','partal']},mine:'Alhambra',
  poor:'GPS is weak inside the palaces.',

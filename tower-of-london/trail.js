@@ -1,6 +1,6 @@
 // Settings of this trail. The words are in content.js
 const T={id:'tower-of-london',kind:'place',norooms:1,ver:1,key:'crumb-tower-v1',db:'crumb-tower-photos',sk:'crumb-tower-back',
- cert:4,num:'Four',title:GUIDE+"'s Tower of London trail",sub:'8 stops · about two hours',city:'LONDON',badge:'Castle Explorer',
+ title:GUIDE+"'s Tower of London trail",sub:'8 stops · about two hours',city:'LONDON',badge:'Castle Explorer',
  voiced:false,pitch:1.35,wells:2,hi:'Hello',hello:['hello'],rules:{k:'rules',pose:'point',btn:"Tails up, let's go!"},rest:'Eyes up, and stay close.',cant:1,
  welcome:{photo:'hero',title:'The Tower of London',pics:['raven','warder','beast']},mine:'the Tower',
  // only what is special about this trail; the rest is on the "How it works" page

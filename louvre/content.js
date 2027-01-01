@@ -187,7 +187,7 @@ const SAY={
  photo:"What a brilliant photo!",
  handover:"Give me to your grown-up, please! I need a little nap. Eyes up, stay close, and listen: your grown-up has a question for you!",
  right:"That's right! Clever you!",wrong:"Nearly! Have a little think, and try again.",
- cert:"Bravo! You're an official Louvre Explorer, and this is your certificate! You've found a castle, and a secret smile, and lots of things that grown-ups walk straight past. Magnifique!",
+ cert:"Bravo! You're an official Louvre Explorer, and this is your certificate! You know secrets that lots of grown-ups walk straight past. Magnifique!",
  bye:"Au revoir, explorer! That means goodbye, until we see each other again. Come back soon!",
  'bye-early':"What a lot you've seen! The rest will still be here next time. The Mona Lisa isn't going anywhere. I hope!",
  quiz:"Bonus challenge! Let's quiz your grown-up. I'll ask the questions. Do they know the answers?",

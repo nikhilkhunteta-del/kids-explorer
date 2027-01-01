@@ -400,7 +400,7 @@ const SAY={
  "hello":"Shhh… I'm Leoncito, the little lion cub who lives in the Alhambra!",
  "nice":"What a lovely name! I'll remember it.",
  "how":"At every stop, we do four things. First, I tell you a story. Next, you spot something special. Then comes the challenge: my secret. And last, a photo of you!",
- "how2":"Every secret wins you a tile stamp and shiny stars. There are twelve stamps to find. Collect seven, and you become a Guardian of the Alhambra, with your own certificate!",
+ "how2":"Every secret wins you a tile stamp and shiny stars. There are twelve stamps to find.",
  "wake":"Yaaawn! I'm awake!",
  "wrong":"Mmm, not quite. Look again, slowly, then try again.",
  "right":"That's right!",

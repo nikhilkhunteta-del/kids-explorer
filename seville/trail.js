@@ -1,6 +1,6 @@
 // Settings of this trail. The words are in content.js
 const T={id:'seville',kind:'walk',ver:1,key:'lagarto-seville-v1',db:'lagarto-photos',sk:'lagarto-back',old:{key:'pepe-city-v2',guide:'lagarto'},
- cert:5,num:'Five',title:GUIDE+"'s Seville",sub:'10 stops · a full day, or a few stops a day',city:'SEVILLE',badge:'Seville City Explorer',
+ title:GUIDE+"'s Seville",sub:'10 stops · a full day, or a few stops a day',city:'SEVILLE',badge:'Seville City Explorer',
  voiced:true,pitch:1.05,wells:1,wakes:1,quizN:5,quick:1,hi:'¡Hola',hello:['hello','ask'],rules:null,rest:'Eyes up. Hold hands near the road.',cant:1,
  welcome:{photo:'c17-welcome',title:'Seville',pics:['c17-welcome-2','c17-welcome-3']},mine:'Seville',bellsay:'Tap “Play the tune” and listen!',
  poor:'GPS is weak inside the Cathedral and in narrow streets.',

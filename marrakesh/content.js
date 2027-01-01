@@ -246,7 +246,7 @@ const SAY={
  missing:"It's hiding today! Never mind. Old places need a rest sometimes. The stamp is still yours!",
  photo:"What a brilliant photo!",
  handover:"Time for my catnap. Give me to your grown-up now! Eyes up, watch out for bikes, and listen. Your grown-up has a question for you!",
- cert:"Five stamps! You're an official Marrakesh Explorer, and here's your certificate!",
+ cert:"You're an official Marrakesh Explorer, and here's your certificate!",
  all:"Eight stamps! You found everything! Shukran for exploring with me. You're the best human I know!",
  retell:"How did Marrakesh begin, and who lived here? Look at the pictures, and tell your grown-up the big story!"
 };

@@ -1,6 +1,6 @@
 // Settings of this trail. The words are in content.js
 const T={id:'natural-history',kind:'place',norooms:1,ver:1,key:'crumb-natural-history-v1',db:'crumb-nhm-photos',sk:'crumb-nhm-back',
- cert:4,num:'Four',title:GUIDE+"'s Natural History Museum trail",sub:'8 stops · about an hour and a half',city:'LONDON',badge:'Nature Explorer',
+ title:GUIDE+"'s Natural History Museum trail",sub:'8 stops · about an hour and a half',city:'LONDON',badge:'Nature Explorer',
  voiced:false,pitch:1.35,wells:2,hi:'Hello',hello:['hello'],rules:{k:'rules',pose:'whisper',btn:"Tails up, let's go!"},rest:'Eyes up, and stay close.',
  welcome:{photo:'hall',title:'The Natural History Museum',pics:['trex','steg','dodo']},mine:'museum',
  // only what is special about this trail; the rest is on the "How it works" page
