@@ -121,7 +121,7 @@ function whereTxt(){if(GERR==='denied')return '❌ Location is blocked for this 
 const SHUT_=typeof CLOSED==='undefined'?{}:CLOSED;
 const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',...(d.slice(0,4)!==day().slice(0,4)?{year:'numeric'}:{})});
-function room(s){const t=day();if((S.shut||{})[s.id]===t)return {k:'shut',t:'Closed today'};const c=(SHUT_[s.id]||[]).find(([a,b])=>t>=a&&t<=b);if(!c)return {k:'open'};
+function room(s){const t=day();if((S.shut||{})[s.id]===t)return {k:'shut',t:'Closed today'};const c=(SHUT_[s.id]||[]).find(([a,b])=>t>=a&&t<=b);if(!c)return {k:'open'};if(c[3])return {k:c[2],t:c[3],n:c[4]||''};
   if(c[2]==='maybe')return {k:'maybe',t:s.id==='hoo'?'The treasure may be away in France at the moment.':s.id==='chess'?'Some of the pieces may be away in France. There should still be plenty to see.':'Part of this room may be closed at the moment.'};return {k:'shut',t:`${s.id==='hoo'?'The treasure is in France':'Room closed'} until ${nice(c[1])}`};}
 const isShut=s=>room(s).k==='shut'&&!S.done[s.id];
 /* ---------- which stop next? outdoors: the nearest one that's probably open. Indoors, or with no GPS: the suggested order, from where they are ---------- */
@@ -236,7 +236,7 @@ function sheet(){const old=$('#sheet .in'),y=old?old.scrollTop:0;shut();const s=
   d.innerHTML=`<div class="in" role="dialog" aria-label="For grown-ups"><div class="gh"><h2>For grown-ups</h2><button class="pill" data-a="shut">Close</button></div>
   ${LOCK?`<button class="opt" data-a="unlock">🔓 Unlock Next (skip ${GUIDE}'s talking)</button>`:''}
   ${s?`<div class="card"><h2>Where is it?</h2><p>${RM?`<b>Room ${s.room}.</b> `:''}${esc(s.where)}</p></div>${asked(s)}${history_(s)}`:''}
-  <h3>All the stops: tap one to go there</h3><div class="chips">${ORDER.map((i,k)=>{const x=find(i);return `<button class="${S.done[i]?'ok':''} ${s&&s.id===i?'on':''}" data-a="goto" data-id="${i}"><b>${S.done[i]?'✓':k+1}</b><span>${esc(x.short)}${RM?`<small>${isShut(x)?'Closed':'Room '+x.room}</small>`:''}</span></button>`;}).join('')}</div>
+  <h3>All the stops: tap one to go there</h3><div class="chips">${ORDER.map((i,k)=>{const x=find(i);return `<button class="${S.done[i]?'ok':''} ${s&&s.id===i?'on':''}" data-a="goto" data-id="${i}"><b>${S.done[i]?'✓':k+1}</b><span>${esc(x.short)}${RM||isShut(x)?`<small>${isShut(x)?'Closed':'Room '+x.room}</small>`:''}</span></button>`;}).join('')}</div>
   <h3>Change of plan</h3>${cur&&!WALK?`<button class="opt" data-a="closed">🚪 ${RM?'This room is closed':"It's closed today"}</button>`:''}${cur?`<button class="opt" data-a="skip">⏭️ Skip this stop</button>`:''}${S.v!=='map'?`<button class="opt" data-a="map">🗺️ Choose another stop</button>`:''}
   ${nDone()?`<button class="opt" data-a="endday">🏁 We're done for today<small>You can carry on another day: the stamps are kept.</small></button>`:''}${S.met||nDone()?`<button class="opt" data-a="reset">🔄 Start this trail again<small>Clears its stamps and stars. Your photos stay.</small></button>`:''}
   <h3>Settings</h3>${togg()}
@@ -319,12 +319,13 @@ function vSetup(){const p=Math.min(1,Math.max(0,(S.ui||{}).p|0)),n=suggest()||fi
   draw('g',top,cardL(PL(n,'walk',[n.photo,...(n.pics||[])]),n,{kick:'For the grown-up'+(RM?` · Room ${n.room}`:''),title:'Find '+n.name.replace(/^The /,'the ')})+`${RM?roomBox(n):''}<div class="card"><h2>Where to go</h2><p>${esc(n.where)}</p></div>${gc('🤝','Keep the phone until you\'re there',`Then your child gets it, and meets ${GUIDE}.`)}<div class="two">${lnk('Start somewhere else','map')}</div>${dots}`,
     WALK?big('Show me the way','goto',`data-id="${n.id}"`):big(RM?'We\'re in Room '+n.room:"We're here!",'arrived',`data-id="${n.id}"`));}
 const roomBox=s=>`<div class="rm"><b>Room ${s.room}</b><span>${esc(s.gallery)}<small>${s.floor==='g'?'⬇️ Ground floor':'⬆️ Upstairs'}</small></span></div>`;
-const noteBox=s=>{const r=room(s);return r.k==='open'||S.done[s.id]?'':`<div class="note">${r.k==='shut'?'🚪':'ℹ️'} ${esc(r.t)}</div>`;};
+const noteBox=s=>{const r=room(s);return r.k==='open'||S.done[s.id]?'':`<div class="note">${r.k==='shut'?'🚪':'ℹ️'} ${r.n?`<b>${esc(r.t)}.</b> ${esc(r.n)}`:esc(r.t)}</div>`;};
+const tag=s=>{const r=room(s);return r.n&&!S.done[s.id]?`${r.k==='shut'?'🚪':'ℹ️'} ${r.t}`:'';};
 const rmB=s=>`<span class="km">Room<b>${s.room}</b></span>`;
 const thumb=s=>`<img src="photos/${s.photo}.jpg" alt="" style="object-position:${FX[s.photo]||'50% 50%'}">`;
 const kmB=s=>`<span class="km" data-km="${s.id}"></span>`;
-const selCard=s=>s?`${thumb(s)}<div><h2>${suggest()===s?(near()&&s.ll?'Nearest: ':'Next: '):''}${esc(s.name)}</h2><p>${loc(s)} ${kmB(s)}</p>${S.done[s.id]?'<p><b>✓ Stamp won</b></p>':openNow(s)?'':'<p>🕔 It may be closed at this time of day.</p>'}${big(S.done[s.id]?'Visit again':'Go here','goto',`data-id="${s.id}"`)}</div>`:'<div><h2>Every stop is done. Bravo!</h2></div>';
-const row=s=>`<button class="row ${S.done[s.id]||isShut(s)?'done':''}" data-a="goto" data-id="${s.id}">${thumb(s)}<span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':isShut(s)?esc(room(s).t):S.skip[s.id]?'Skipped for now':loc(s)}</small></span>${WALK?kmB(s):RM?rmB(s):''}</button>`;
+const selCard=s=>s?`${thumb(s)}<div><h2>${suggest()===s?(near()&&s.ll?'Nearest: ':'Next: '):''}${esc(s.name)}</h2><p>${loc(s)} ${kmB(s)}</p>${tag(s)?`<p>${esc(tag(s))}</p>`:''}${S.done[s.id]?'<p><b>✓ Stamp won</b></p>':openNow(s)?'':'<p>🕔 It may be closed at this time of day.</p>'}${big(S.done[s.id]?'Visit again':'Go here','goto',`data-id="${s.id}"`)}</div>`:'<div><h2>Every stop is done. Bravo!</h2></div>';
+const row=s=>`<button class="row ${S.done[s.id]||isShut(s)?'done':''}" data-a="goto" data-id="${s.id}">${thumb(s)}<span>${esc(s.name)}<small>${S.done[s.id]?'✓ Stamp won':tag(s)?esc(tag(s)):isShut(s)?esc(room(s).t):S.skip[s.id]?'Skipped for now':loc(s)}</small></span>${WALK?kmB(s):RM?rmB(s):''}</button>`;
 const mapFoot=()=>`${nDone()>=CERT?`<button class="opt" data-a="feedback">💬 Tell us how it went<small>One minute, for grown-ups. It helps us make it better.</small></button>`:''}<div class="seg" style="margin-top:6px"><button data-a="cert">🏅 Certificate</button><button data-a="album">📷 Photos</button></div>${nDone()?`<div class="two">${lnk("We're done for today",'endday')}</div>`:''}<div class="two"><a class="lnk" href="../start/#places">🌍 All the trails</a></div>`;
 const askLast=l=>l?`<div class="ask">💬 On the way, ask ${esc(who())}:<br>“${esc(l.ask)}”<br><span style="font-weight:500;font-size:16px">Or: “Tell me the best thing you saw.”</span></div>`:'';
 function vMap(){return WALK?vMapWalk():vMapPlace();}
@@ -356,7 +357,7 @@ const via=s=>{const x=secret(s);return x&&x.via?'&waypoints='+x.via.join(','):''
 const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.gm?encodeURIComponent(s.gm[0])+'&destination_place_id='+s.gm[1]:s.ll[0]+','+s.ll[1]}${via(s)}&travelmode=walking">🧭 Directions in Google Maps</a>`:'';
 function vWalk(){return WALK?vWalkOut():vWalkIn();}
 function vWalkOut(){const s=stop();draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
-  `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
+  `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}${noteBox(s)}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
   <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${secretBox(s)}${s.ll?slot('one',s.id):''}
   ${s.more?`<div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>`:''}${s.skipLbl&&!S.done[s.id]?`<div class="two">${lnk(s.skipLbl,'skip')}</div>`:''}
   ${asked(s)}${history_(s)}

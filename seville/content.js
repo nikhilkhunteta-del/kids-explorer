@@ -7,6 +7,11 @@ const HINTS={"cath": "Outdoors, round the Cathedral", "cathin": "Inside the Cath
 // which part of a photo shows in the square card (the whole photo opens with a tap)
 const FX={};
 // ll: position, r: how close (metres) counts as "here". ph: the photos of each screen. ring: [x, y, size] in % of the photo, shown only after "Show me a picture"
+// when a stop can't be seen, or may not be: [from, to, kind, short label, note for the grown-up]. shut = not suggested, but can still be opened; maybe = suggested, with the note. Checked 1 Jan 2027
+const CLOSED={
+ giraldillo:[['2026-04-06','2028-04-16','maybe','Scaffolding on the tower until about Easter 2028','It goes up to the bronze lady\'s feet, so she may be hard to see. If you can\'t find her, tap “Show me a picture” on the child\'s screen, then look for her big copy at the south door.']],
+ giralda:[['2026-04-06','2028-04-16','maybe','Repairs by the bells until about Easter 2028','You can still climb to the top. Some of the bells are being worked on, so look for the ones you can see.']]
+};
 const STOPS=[
 {id:"churros",
  photo:"c17-churros-wake",

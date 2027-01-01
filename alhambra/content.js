@@ -217,7 +217,7 @@ const STOPS=[
  back:"Do you remember what the walls of the throne room were covered in? Writing!",
  quiz:["What is the ceiling of the throne room made of?", "Wood! More than eight thousand pieces, making stars."],
  where:"Through the door at the tower end of the long pool: the biggest, highest room. It's dark inside, so wait a moment for your eyes.",
- more:"This room was closed for a while after the earthquakes in August 2026, and it could close again. If you can't go in, tap “It's closed, or not here”.",
+ more:"",
  see:["One huge square room with a very high ceiling", "Walls covered in patterns, from bottom to top"],
  answers:["Spot it: the curly Arabic writing runs in bands round the walls.", "Challenge: the circle is a piece of the wooden ceiling. Any star that looks like it is right. Salam means hello, and peace."],
  ask:"How do you say hello in Arabic?",

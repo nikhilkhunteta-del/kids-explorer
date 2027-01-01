@@ -7,6 +7,11 @@ const HINTS={};
 // which part of a photo shows in the square card (the whole photo opens with a tap)
 const FX={"navegantes-horse": "50% 40%", "tapestry-map": "100% 50%", "puerta-del-leon-wall": "50% 40%"};
 // ll: position, r: how close (metres) counts as "here". ph: the photos of each screen. ring: [x, y, size] in % of the photo, shown only after "Show me a picture"
+// when a stop can't be seen, or may not be: [from, to, kind, short label, note for the grown-up]. shut = not suggested, but can still be opened; maybe = suggested, with the note. Checked 1 Jan 2027
+const CLOSED={
+ cenador:[['2026-03-26','2027-07-31','shut','Closed for repairs until about July 2027','The date may change. If you find it open, carry on as normal. If not, choose another stop.'],
+  ['2027-08-01','2028-12-31','maybe','May still be closed for repairs','Ask a guard before you walk there. If it is closed, choose another stop.']]
+};
 const STOPS=[
 {id:"lion",
  photo:"gate",
