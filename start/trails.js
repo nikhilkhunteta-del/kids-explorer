@@ -6,6 +6,7 @@ const TRAILS=[
  {name:'Big Sights Walk',city:'London',url:'../big-sights/',photo:'img/big-sights.webp',char:'../big-sights/chars/camera.webp'},
  {name:'Tower of London',city:'London',url:'../tower-of-london/',photo:'img/tower-of-london.webp',char:'../tower-of-london/chars/tiptoe.webp'},
  {name:'Big Sights Walk',city:'Paris',url:'../paris/',photo:'img/paris.webp',char:'../paris/chars/wave.webp'},
+ {name:'The Louvre',city:'Paris',url:'../louvre/',photo:'img/louvre.webp',char:'../louvre/chars/sniff.webp'},
  {name:'Old Town',city:'Marrakesh',url:'../marrakesh/',photo:'img/marrakesh.webp',char:'../marrakesh/chars/wave.webp'},
  {name:'Alcázar',city:'Seville',url:'../alcazar/',photo:'img/alcazar.webp',char:'../alcazar/chars/wave.webp'},
  {name:'City Centre',city:'Seville',url:'../seville/',photo:'img/seville.webp',char:'../seville/chars/wave.webp'},

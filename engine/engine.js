@@ -318,7 +318,8 @@ function vSetup(){const p=Math.min(1,Math.max(0,(S.ui||{}).p|0)),n=suggest()||fi
     <div class="two">${lnk('How it works','guide')}${S.met||nDone()?lnk('Start again from the beginning','reset'):''}</div>${dots}`,S.met?big('Back to the stops','map'):big('Next: the first stop','spage','data-p="1"'));if(WALK)mapSlot();return;}
   draw('g',top,cardL(PL(n,'walk',[n.photo,...(n.pics||[])]),n,{kick:'For the grown-up'+(RM?` · Room ${n.room}`:''),title:'Find '+n.name.replace(/^The /,'the ')})+`${RM?roomBox(n):''}<div class="card"><h2>Where to go</h2><p>${esc(n.where)}</p></div>${gc('🤝','Keep the phone until you\'re there',`Then your child gets it, and meets ${GUIDE}.`)}<div class="two">${lnk('Start somewhere else','map')}</div>${dots}`,
     WALK?big('Show me the way','goto',`data-id="${n.id}"`):big(RM?'We\'re in Room '+n.room:"We're here!",'arrived',`data-id="${n.id}"`));}
-const roomBox=s=>`<div class="rm"><b>Room ${s.room}</b><span>${esc(s.gallery)}<small>${s.floor==='g'?'⬇️ Ground floor':'⬆️ Upstairs'}</small></span></div>`;
+const FI={b:'🔦',g:'⬇️',u:'⬆️'};
+const roomBox=s=>`<div class="rm"><b>Room ${s.room}</b><span>${esc(s.gallery)}<small>${FI[s.floor]} ${FLOORS[s.floor]}</small></span></div>`;
 const noteBox=s=>{const r=room(s);return r.k==='open'||S.done[s.id]?'':`<div class="note">${r.k==='shut'?'🚪':'ℹ️'} ${r.n?`<b>${esc(r.t)}.</b> ${esc(r.n)}`:esc(r.t)}</div>`;};
 const tag=s=>{const r=room(s);return r.n&&!S.done[s.id]?`${r.k==='shut'?'🚪':'ℹ️'} ${r.t}`:'';};
 const rmB=s=>`<span class="km">Room<b>${s.room}</b></span>`;
@@ -334,7 +335,7 @@ function vMapPlace(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):
   `${S.ui.shut?`<div class="note">🚪 ${esc(S.ui.shut)} is marked as closed for today. Here's another stop.</div>`:''}${S.ui.shut?'':askLast(last)}
   <h1>${k||S.met?'Where next?':'Where do you start?'}</h1>
   ${n?`<div class="card sel">${thumb(n)}<div><h2>Next: ${esc(n.name)}</h2><p>${esc(n.es)}</p>${RM?roomBox(n):''}${big('Go here','goto',`data-id="${n.id}"`)}</div></div>`:`<div class="card"><h2>${k===ALL?'Every stop is done. Bravo!':'That\'s every stop for today. Bravo!'}</h2></div>`}
-  <h2 style="margin-top:4px">All the stops</h2>${!RM?Object.keys(AREAS).filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<h3>${AREAS[a]}</h3>`+ORDER.map(find).filter(s=>s.area===a).map(row).join('')).join(''):['g','u'].map(f=>`<h3>${f==='g'?'⬇️':'⬆️'} ${FLOORS[f]}</h3>`+ORDER.map(find).filter(s=>s.floor===f).map(row).join('')).join('')}
+  <h2 style="margin-top:4px">All the stops</h2>${!RM?Object.keys(AREAS).filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<h3>${AREAS[a]}</h3>`+ORDER.map(find).filter(s=>s.area===a).map(row).join('')).join(''):Object.keys(FLOORS).map(f=>`<h3>${FI[f]} ${FLOORS[f]}</h3>`+ORDER.map(find).filter(s=>s.floor===f).map(row).join('')).join('')}
   ${T.floorplan||''}
   ${mapFoot()}`,'');}
 function vMapWalk(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):S.cur&&S.done[S.cur]?stop():null,A=Object.keys(AREAS),map=(S.pv||'map')==='map',off=STOPS.filter(s=>!S.done[s.id]&&(!s.ll||s.id===T.map.far&&farOut())),sel=map?SEL()||n:n;
