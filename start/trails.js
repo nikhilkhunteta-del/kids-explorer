@@ -5,6 +5,7 @@ const TRAILS=[
  {name:'Natural History Museum',city:'London',url:'../natural-history/',photo:'img/natural-history.webp',char:'../natural-history/chars/point.webp'},
  {name:'Big Sights Walk',city:'London',url:'../big-sights/',photo:'img/big-sights.webp',char:'../big-sights/chars/camera.webp'},
  {name:'Tower of London',city:'London',url:'../tower-of-london/',photo:'img/tower-of-london.webp',char:'../tower-of-london/chars/tiptoe.webp'},
+ {name:'Old Town Walk',city:'Edinburgh',url:'../edinburgh/',photo:'img/edinburgh.webp',char:'../edinburgh/chars/wave.webp'},
  {name:'Big Sights Walk',city:'Paris',url:'../paris/',photo:'img/paris.webp',char:'../paris/chars/wave.webp'},
  {name:'The Louvre',city:'Paris',url:'../louvre/',photo:'img/louvre.webp',char:'../louvre/chars/sniff.webp'},
  {name:'Old Town',city:'Marrakesh',url:'../marrakesh/',photo:'img/marrakesh.webp',char:'../marrakesh/chars/wave.webp'},
@@ -27,4 +28,4 @@ const EASY=[
  ['img/easy-pace.webp','Go at your own pace','Skip a stop, break for lunch, carry on another day.']
 ];
 // the cities named under the headline: add a new city here too
-const CITIES=['London','Paris','Seville','Granada','Marrakesh'];
+const CITIES=['London','Edinburgh','Paris','Seville','Granada','Marrakesh'];
