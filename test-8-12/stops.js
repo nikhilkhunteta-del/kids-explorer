@@ -1,51 +1,73 @@
-// The words of the test for ages 8 to 12, "You're in charge". The calls are recorded in audio/: change a call here and its recording must be made again.
+// The words of the test for ages 8 to 12, "Secret missions". The calls are recorded in audio/: change a call here and its recording must be made again.
 const STOPS=[
-{id:'rosetta',name:'The Rosetta Stone',place:'British Museum, Room 4',photo:'../british-museum/photos/rosetta.jpg',look:'../british-museum/photos/rosetta-2.jpg',
+{id:'rosetta',name:'The Rosetta Stone',place:'British Museum, Room 4',photo:'../british-museum/photos/rosetta.jpg',look:'../british-museum/photos/rosetta-2.jpg',title:'Code breaker',mission:'code',
  find:'A dark, broken slab in a glass case, covered in tiny writing.',
  call:[
-  "Hello? Good, you picked up. Don't say anything. Just listen.",
-  "I need a lawyer, and I need one now. Look at the stone in front of you. More than two thousand years ago, Egypt had a new king, called Ptolemy. He was only thirteen. Some priests wanted to tell everybody what a good king he was. So they had this message carved, in three different kinds of writing.",
+  "Hello? Good, you picked up. Don't say anything. Just listen. And sorry, I can't wave at you. I never have a hand free.",
+  "Look at the stone in front of you. More than two thousand years ago, Egypt had a new king, called Ptolemy. He was only thirteen. Some priests wanted to tell everybody what a good king he was. So they had this message carved, in three different kinds of writing.",
   "Then, slowly, people forgot how to read the old picture writing. For more than a thousand years, nobody on earth could read it. Nobody!",
-  "In 1799, French soldiers found this stone in Egypt, in an old wall. Two years later, the British beat the French, and took it. And then somebody noticed. One of the three kinds of writing was Greek, and people could still read Greek! So they used it to crack the code. Suddenly, the pharaohs could speak again.",
-  "Now, here's the problem. Egypt says: it's ours, and we want it back. The museum says: it's safe here, and everybody can see it for free.",
-  "Today, you speak for Egypt. Your grown-up speaks for the museum. So find your proof, and make it good. Off you go."],
- proof:{say:'How many kinds of writing can you count, from top to bottom?',pick:['2','3','4'],right:1,yes:"Three! And here's your best proof. Somebody painted words on the side of the stone: “Captured in Egypt by the British Army in 1801”. Captured!",no:'Look again. The shapes change as you go down.'},
- notes:['King Ptolemy, aged 13','Three kinds of writing','1799: found in Egypt','1801: captured'],
- job:'Lawyer',brief:'You speak for Egypt. Your grown-up speaks for the museum. You go first.',tool:'court',
- secret:['Millions of people see it here, for free.','It was handed over in an agreement, signed in 1801.','Without this museum, would we know what it says?'],
- quiet:'Whisper it, like lawyers planning in secret. Or be the judge, and ask the questions.',
- ask:'Why is this stone so famous?',answer:'It says the same thing in three kinds of writing. People could still read the Greek, so they could work out the picture writing.',
- snap:'Point at your proof, and look very, very serious.'},
-{id:'chess',name:'The Lewis Chessmen',place:'British Museum, Room 40',photo:'../british-museum/photos/chess-close.jpg',look:'../british-museum/photos/chess.jpg',
+  "In 1799, French soldiers found this stone in Egypt, in an old wall. Two years later, the British beat the French, and took it. Many people in Egypt would like it back.",
+  "And then somebody noticed. One of the three kinds of writing was Greek, and people could still read Greek! So they used it to crack the code. And one of the first words they cracked was the king's name.",
+  "Your mission is to crack the code, too. But first, I want to know how good your eyes are. Read my messages."],
+ clue:'I never have a hand free.',
+ intro:"Good, you're in. It gets crowded there, so here's a photo too.",
+ spots:[
+  {q:"Find a tiny bird. Look near the top.",clue:'Like this one.',pic:'../british-museum/photos/rosetta-close.jpg',yes:"Good eyes. Most of those little pictures are sounds, like our letters."},
+  {q:"Find a long ring with signs inside it.",clue:"It's like a rope tied round a word. Try the top part.",yes:"That's the king's name! A ring means: this name is royal."},
+  {q:"Find some words in English. Yes, really.",clue:'Look at the thin sides of the stone, for faint white paint.',yes:"It says: captured in Egypt by the British Army in 1801. Most people never see it."}],
+ snap:"Send me proof. You, pointing at the king's name."},
+{id:'chess',name:'The Lewis Chessmen',place:'British Museum, Room 40',photo:'../british-museum/photos/chess-close.jpg',look:'../british-museum/photos/chess-2.jpg',title:'Mood hunter',mission:'mood',
  find:'A crowd of little cream-coloured people with big, worried eyes.',
  call:[
-  "Hello. Can you talk fast? Good. I need an auctioneer. That's the person with the little hammer, who sells things to whoever pays the most.",
+  "Hello. Can you talk? No, don't talk. Listen.",
   "The little people in front of you are chess pieces. Somebody carved them more than eight hundred years ago, probably in Norway. And guess what from? Walrus tusks!",
   "Then they were taken across the sea, and they vanished. For about six hundred years, nobody saw them. In 1831, they turned up on a Scottish island called Lewis, buried in the sand. Kings, queens, knights, and some very strange soldiers. But a few pieces were missing.",
-  "Now, this is the bit I like. In 1964, a man bought a little carved soldier, for five pounds. He didn't know what it was. His family kept it in a drawer, for years and years. And it was one of the missing pieces! In 2019, it was sold, at a real auction. How much for? I'm not telling you. Not yet.",
-  "Here's your job. Choose one piece, and sell it. Your grown-ups have one million pretend pounds. But they only bid if you give them a good reason. So look very closely, and find out what makes yours special. Good luck. You'll need a loud voice, or a very good whisper."],
- proof:{say:'Look at all of them. Which one will you sell?',choose:[['The king',"He has a sword lying across his knees. What is he waiting for?"],['The queen',"She has one hand on her cheek. Is she worried, or is she thinking? You decide."],['The knight',"Look at his horse. It's tiny! His feet nearly touch the ground."],['The wild soldier',"Look at his teeth. He's biting his own shield! Warriors called berserkers were said to do that before a battle."]]},
- notes:['Carved from walrus tusk','More than 800 years old','Lost for about 600 years','Found in the sand'],
- job:'Auctioneer',brief:'Sell your piece. Your grown-ups have a million pretend pounds. No good reason, no bid!',tool:'auction',
- secret:['Ask: “How old is it?”','Ask: “What is it made of?”','Ask: “Why should I want that one?”'],
- quiet:'Hold a whisper auction. The quieter you are, the closer they have to come.',
- ask:'What are they carved from, and where were they found?',answer:'Walrus tusks. They were found buried in the sand, on a Scottish island called Lewis.',
- snap:'Make the same face as the piece you sold.'},
-{id:'traf',name:'Nelson and the lions',place:'Trafalgar Square',photo:'../big-sights/photos/traf-2.jpg',look:'../big-sights/photos/traf-close.jpg',
+  "Now, this is the bit I like. In 1964, a man bought a little carved soldier, for five pounds. He didn't know what it was. His family kept it in a drawer, for years and years. And it was one of the missing pieces! In 2019, it was sold. For seven hundred and thirty-five thousand pounds!",
+  "I've known some of those people for a very long time. See the king? He just sits there, all day long, with his sword on his knees. He never says a word.",
+  "Your mission is to find out what mood they're in. But first, let's test your eyes. Read my messages."],
+ clue:"I've known some of those people for a very long time.",
+ intro:"Ready? Go and stand close. Here's a photo too.",
+ spots:[
+  {q:"Find a soldier who is biting his own shield.",clue:'Look at the mouths. You want teeth!',pic:'../british-museum/photos/chess-close.jpg',yes:"People said that some warriors did that before a battle. They were called berserkers."},
+  {q:"Find a bishop holding a book. He's the one with the tall, pointed hat.",clue:'Look at their hands. Most of them only hold a long stick with a curly top.',yes:"In even older chess sets, that piece wasn't a bishop. It was an elephant!"},
+  {q:"What does a king's hair look like from behind?",pick:['Long plaits','Short and curly','Hidden in a hood'],right:0,clue:'Walk all the way round the case.',no:'Hmm. Go and look again.',yes:"Long plaits! Most people never walk round the back."}],
+ moods:['Worried','Furious','Bored'],
+ snap:'Send me proof. Get your face level with them, and be the missing piece.'},
+{id:'traf',name:'Nelson and the lions',place:'Trafalgar Square',photo:'../big-sights/photos/traf-2.jpg',look:'../big-sights/photos/traf-close.jpg',title:'Time traveller',mission:'time',
  find:'The tall column with a man on top and four giant lions round the bottom.',
  call:[
-  "Hello? Can you hear me? No, don't speak. Just listen. I need a reporter.",
-  "It's the twenty-first of October, 1805. You're on a ship called the Victory, off the coast of Spain. Britain is at war with France, and the man in charge is Admiral Nelson. He's small. He gets seasick. He's lost one arm, and he can only see with one eye.",
-  "He has twenty-seven ships. The enemy has thirty-three. Everybody thinks he'll line up his ships side by side, and shoot. But he doesn't. He sails straight at the middle of them! It's very brave, and very dangerous. And it works.",
-  "But high up on a mast, an enemy with a gun sees him. One shot. Three hours later, the battle is won, and Nelson is dead.",
-  "His sailors want to take him home, and it will take weeks. So they put him in a barrel of brandy, so that he won't rot. Yes. Really. And later, London built him that column.",
-  "I need you live on air, in a few minutes. But a good reporter needs a witness, and there's one hiding at the bottom of the column, in a bronze picture. Find him, and ask him what he saw."],
- proof:{say:'Go to the side facing the wide road, Whitehall. In the bronze picture, find the Black sailor, on the left, with a gun.',found:'Found him!',yes:"That's your witness. Men from Africa, the Caribbean and America sailed with Nelson. Your grown-up is going to play him.",home:'Trying this at home? Just tap the button.'},
- notes:['21 October 1805','27 ships against 33','Sailed straight at them','Won, but shot','The barrel of brandy'],
- job:'Reporter',brief:"You're live from the battle. Your grown-up is the sailor you found. Ask him what he saw!",tool:'live',
- secret:["You're a sailor on Nelson's ship.",'You were standing near him when he was shot.','Get one thing wrong. Will your reporter notice?'],
- quiet:"Do it as radio: turn your back, and let them hear only your voice.",
- ask:'How did Nelson get home?',answer:"In a barrel of brandy, so that his body wouldn't rot on the long way home.",
- snap:'Hold your microphone, with the battle behind you!'}
+  "Hello? Can you hear me? No, don't speak. Just listen.",
+  "It's the twenty-first of October, 1805. You're on a ship called the Victory, off the coast of Spain. Britain is at war with France, and the man in charge is Admiral Nelson. He's small. He gets seasick. He's lost one arm, and he can only see with one eye. But he never wore an eye patch. Somebody made that up.",
+  "He has twenty-seven ships. The enemy has thirty-three. Everybody thinks he'll line up his ships, and shoot. But he sails straight at the middle of them! And it works.",
+  "Then an enemy, high up on a mast, sees him. One shot. Three hours later, the battle is won, and Nelson is dead. His sailors put him in a barrel of brandy, so that he won't rot on the long way home. Yes. Really.",
+  "I do like a battle. I've been in hundreds. I always stand next to the king.",
+  "Later, London built Nelson that column. And the lions? The artist had a real dead lion in his studio, to copy. It started to rot. Imagine the smell!",
+  "Your mission is to travel in time. But first, let's test your eyes. Read my messages."],
+ clue:"I've been in hundreds of battles. I always stand next to the king.",
+ intro:"Good, you're there. Stay on the square, away from the cars. Here's a photo of Nelson.",
+ spots:[
+  {q:"Look right up at Nelson. Which arm is missing?",pick:['His right arm','His left arm'],right:0,clue:'Zoom in with a camera. One sleeve is empty.',no:"Careful! He's facing you, so your left is his right.",yes:"His right arm. So he learned to write again, with his left hand."},
+  {q:"Go to the side facing the wide road, Whitehall. In the bronze picture, find a Black sailor with a gun.",clue:"He's on the left.",yes:"Men from Africa, the Caribbean and America sailed with Nelson."},
+  {q:"Somewhere on the edge of the square is a lookout box for just one policeman. Find it!",clue:"South-east corner. It looks like a fat stone lamp post with a door.",yes:"A policeman stood inside with a telephone, and watched the crowds."}],
+ snap:'Send me proof. The same photo, from the same place, but today.'}
 ];
-const CUES=['Say who you are, and where you are.','What can you see and hear?','What did Nelson do that surprised everybody?','Now ask your witness a question!','How does it end?'];
+const LEVEL=['Easy','Hard','Nearly impossible'];
+/* the picture alphabet: our letters, the signs, and how a sign is heard */
+const SIGNS=[['A','𓄿'],['B','𓃀'],['CK','𓎡'],['D','𓂧'],['EI','𓇋'],['FV','𓆑'],['G','𓎼'],['H','𓉔'],['J','𓆓'],['L','𓃭'],['M','𓅓𓐝'],['N','𓈖'],['O','𓍯'],['P','𓊪'],['Q','𓈎'],['R','𓂋'],['S','𓋴'],['T','𓏏'],['UW','𓅱'],['Y','𓇌'],['Z','𓊃']];
+const CODE=[
+ {word:'LION',signs:'𓃭𓇋𓍯𓈖',say:'Every sign is a sound. What does this say? Find each sign below, and tap it.',yes:'LION! And look, the first sign is a lion.'},
+ {word:'PTOLMYS',signs:'𓊪𓏏𓍯𓃭𓐝𓇌𓋴',ring:1,say:'Now a real one. This is the name in the ring.',yes:'PTOLMYS. That’s Ptolemy, the king who was thirteen! Here it is on the real stone. It starts on the right.'}];
+const TIME=[
+ {pic:'img/square-1844.jpg',alt:'Trafalgar Square in 1844',say:'You’re in 1844. This is a real photo, and cameras are almost new. Something is missing. What?',pick:['The church','The lions','The column'],right:1,no:'Look again. That’s there!',yes:'The lions! Nelson was up there for more than 20 years before they came.'},
+ {pic:'img/fence.jpg',alt:'The fence in the 1844 photo, close up',say:'Now the fence. In white letters it says: NO BILLS TO BE… A bill is a poster. Did people listen?',pick:['Yes','Not at all'],right:1,no:'Are you sure? Look at the fence!',yes:'Not at all! It’s covered in posters.'},
+ {pic:'img/square-1844.jpg',alt:'Trafalgar Square in 1844',say:'Now find the place where the photographer was. The church must be on the left, and the column on the right.',clue:'Try the south-west corner of the square. Don’t go into the road.'}];
+const FOOL=['Nelson came home in a barrel of brandy.','Nelson wore a black eye patch.','The artist who made the lions had a dead lion in his studio.'];
+const WHO=[
+ {t:'A priest from Egypt',no:'In hundreds of battles? Not a priest.'},
+ {t:'The chess queen',ok:1},
+ {t:'One of Nelson’s sailors',no:'Next to the king? A sailor stands on a ship.'},
+ {t:'The chess king',no:'Him? He never says a word.'}];
+const QUEEN={id:'who',call:[
+  "You found me! Yes, it's me. The queen, from the chess set.",
+  "Look at my right hand. I've been holding it to my face for more than eight hundred years. And everybody asks. Is she worried? Is she bored? Does her tooth hurt? No! I'm on the phone.",
+  "Thank you for today. You've got very good eyes. And next time you see a queen on a chessboard, give her a wave. She won't wave back. Now you know why. Bye!"]};
