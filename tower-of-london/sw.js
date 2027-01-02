@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version crumbtower-eadd64f07e
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version crumbtower-bd39a2c5b9
 const PRE='crumbtower-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];
