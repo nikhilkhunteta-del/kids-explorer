@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version crumb-60e90ffba4
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version crumb-07ca220795
 const PRE='crumb-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];

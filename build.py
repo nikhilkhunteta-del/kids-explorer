@@ -9,7 +9,7 @@ sec=lambda f:round(float(subprocess.run(['ffprobe','-v','error','-show_entries',
 json.dump({"id":"../start/","name":"Kids Explorer","short_name":"Kids Explorer","start_url":"./","scope":"../","display":"standalone","orientation":"portrait","background_color":"#16305c","theme_color":"#16305c",
  "icons":[{"src":f"icon-{z}.png","sizes":f"{z}x{z}","type":"image/png"} for z in(192,512)]},open(R+'/start/manifest.webmanifest','w'),indent=1)
 SW=open(R+'/engine/sw-template.txt').read()
-for d,pre in(('british-museum','crumb-'),('natural-history','crumbnhm-'),('big-sights','crumbsights-'),('tower-of-london','crumbtower-'),('paris','truffle-'),('louvre','trufflelouvre-'),('edinburgh','tattie-'),('barcelona','ploma-'),('marrakesh','mishmish-'),('seville','seville-'),('alcazar','alcazar-'),('alhambra','alhambra-'),('start','front-')):
+for d,pre in(('british-museum','crumb-'),('natural-history','crumbnhm-'),('big-sights','crumbsights-'),('tower-of-london','crumbtower-'),('paris','truffle-'),('louvre','trufflelouvre-'),('edinburgh','tattie-'),('barcelona','ploma-'),('delhi','jalebidelhi-'),('agra','jalebiagra-'),('jaipur','jalebijaipur-'),('marrakesh','mishmish-'),('seville','seville-'),('alcazar','alcazar-'),('alhambra','alhambra-'),('start','front-')):
     if not os.path.isdir(R+'/'+d):continue
     p=R+'/'+d
     if d!='start':

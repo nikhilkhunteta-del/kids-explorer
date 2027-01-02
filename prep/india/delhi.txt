@@ -1,0 +1,305 @@
+@red
+name: The Elephant Rule
+es: The Red Fort, outside
+short: Red Fort
+stamp: ELEPHANT RIDER
+icon: 🐘
+did: Rode up to the emperor's gate
+area: north
+ll: 28.6558, 77.2369
+r: 150
+gq: Red Fort, Lal Qila, Delhi
+where: In front of the Red Fort, facing the big red gate with little white domes on top. It's called the Lahori Gate. You don't need a ticket for this stop.
+more: The road in front is very busy. There are guards and bag checks: stay where visitors are allowed to stand.
+see: A very long, high red wall | A big red gate with two towers, and a row of little white domes between them
+wrong: A red gate, but no row of little white domes on top? That may be the Delhi Gate, further along the same wall. Go back to the side that faces the big bazaar, Chandni Chowk.
+here: Wow! Look how long that wall is! I tried to run along the top once. I needed three naps.
+story: Nearly four hundred years ago, an emperor called Shah Jahan lived here. An emperor rules lots and lots of lands. Behind this red wall there were white palaces. A little stream ran right through the rooms, to keep them cool! And his throne was made of gold, with a jewelled peacock on top.
+story2: Some visitors came on elephants! But at the drum house, everybody had to climb down. Only princes could ride on. And upstairs, musicians played, five times a day! Later, an enemy king took the golden throne away. Then the British came, and their soldiers lived here. But people wanted India to be free. And in 1947, it was! So every summer, India's flag goes up, high above this gate.
+b1: An emperor lived here, with a throne of gold, and a stream in his rooms!
+b2: At the drum house, everybody climbed down from their elephant. Only princes could ride on!
+b3: Put your hands together, and say: namaste! That's how people say hello here.
+spot: Look at the top of the gate. Can you find the little white domes, all in a row?
+sbtn: I see the domes!
+scap: Look right at the top, between the two towers.
+spotted: There they are! They look like eggs in a box. That's how people in the town knew: this is the emperor's front door!
+q: Who could stay on their elephant?
+opts: *👑 The princes | 🎫 Anybody with a ticket | 🍳 The cook
+do: Now ride up to the gate! You're the elephant. Swing one arm, like a trunk, and take ten slow, heavy steps. Your grown-up walks next to you, and plays the drum: dum, dum, dum! On the last drum, stop, and bow. Then swap!
+cbtn: We bowed!
+cpose: celebrate
+fact: What a polite elephant! Here, people say hello like this. Put your hands together, and say: namaste! Say it with me: nuh-muh-STAY!
+pose: Photo time! Stand in front of the gate, put your nose in the air, and be the emperor. Who's allowed in today?
+ask: If you had a palace, what silly rule would you make at the front door?
+back: Do you remember what the visitors had to climb down from? Their elephants!
+ans: Spot it: a row of seven small white domes, between the two towers of the gate. | Challenge: stay on the wide pavement, well away from the road. You're the drummer.
+quizq: At the drum house, who was allowed to stay on their elephant?
+quiza: Only the princes.
+hist: Shah Jahan moved his capital here from Agra, and the fort was built between about 1638 and 1648. He's also the emperor who built the Taj Mahal. The drum house is inside, past the covered market; its other name is Hathi Pol, elephant gate. The stream was called the Stream of Paradise. | Nadir Shah of Persia took the Peacock Throne in 1739. After the uprising of 1857, the British made the fort an army base and pulled down many of the palaces. The prime minister speaks from here every 15 August, Independence Day. | In November 2025, a car bomb near the fort killed 15 people. We leave that out for the children.
+
+@gur
+name: The Kitchen for Everybody
+es: Gurdwara Bangla Sahib
+short: Golden domes
+stamp: KIND HELPER
+icon: 🍲
+did: Did a kind thing, just because
+area: mid
+ll: 28.6266, 77.2086
+r: 140
+gq: Gurdwara Bangla Sahib, Delhi
+where: In the middle of the city, close to Connaught Place, on Ashoka Road. Look for a white building with golden domes, next to a big pool. Hear the story by the pool.
+more: It's a holy place. Everybody covers their head, children too: you can borrow a scarf. Leave your shoes at the shoe stand, and wash your hands and feet. The floor can be very hot in summer. The pool is deep, so hold hands. No photos in the prayer hall. The story is about a boy who died. It's told gently.
+see: A white building with golden domes | A big square pool, with a wide path all around it
+wrong: A golden dome, but no big pool? Delhi has other gurdwaras. This one is on Ashoka Road, near Connaught Place.
+here: Ooh, it's so peaceful here! And look at all that gold.
+story: This is a gurdwara. It's where Sikhs come to pray. Three hundred and sixty years ago, there was a big house here. And a boy came to stay. His name was Har Krishan, and he was only seven. But he was already the Guru, the teacher of all the Sikhs!
+story2: Lots of people in Delhi were very ill. Har Krishan didn't stay away. He helped them, and gave them fresh water from the well. But then he got ill, too, and he died. People never forgot how kind he was. And they're still helping here! Every day, they cook for thousands of people. Anybody can come, rich or poor. Everybody sits on the floor, side by side. And nobody pays!
+b1: A boy called Har Krishan came to stay here. He was only seven, and already the Guru!
+b2: He helped the people who were ill. And today, they still cook here for everybody!
+b3: Seva means helping somebody, just because you want to.
+spot: There's a golden dome up high. And there's another one, upside down! Where is it?
+sbtn: I know where it is!
+scap: Look down, not up.
+spotted: In the water! It's like a giant mirror. If the wind comes, the dome goes all wobbly.
+q: Who can eat here?
+opts: 👑 Only kings | *🍽️ Everybody | 🎫 Only people with a golden ticket
+do: Helping somebody, just because you want to, is called seva. So do one kind thing for your grown-up, right now. Don't say what it is! Can they guess? Then it's their turn to do one for you.
+cbtn: We helped!
+cpose: encourage
+fact: That was kind! You can do seva anywhere, even at home. Say it with me: SAY-vah!
+pose: Photo time! Stand by the pool, on the dry part, next to your grown-up. Hold out both hands, like a bowl. That's how people take their bread here!
+ask: Who cooks for you? What could we do to help them?
+back: Do you remember who can eat in the big kitchen? Everybody!
+ans: Spot it: in the pool. The golden dome is reflected in the water. If it's windy, look for a wobbly yellow patch. | Challenge: small is fine. Carrying something, a hug, or saying something nice.
+quizq: How old was Har Krishan, when he was the teacher of all the Sikhs in Delhi?
+quiza: Only seven.
+hist: The house belonged to Raja Jai Singh, a Hindu prince, and bangla means house: it's where our word bungalow comes from. Har Krishan was the eighth of the ten Sikh Gurus. He became Guru at five and died in Delhi in 1664, during an outbreak of smallpox and cholera. Most sources say he was seven; one historian thinks he was older. Many Sikhs believe that the water heals. | The meal is called langar. You may join in, and you can also help in the kitchen: ask. | Sikhs don't act out their Gurus, so please don't play at being him.
+
+@step
+name: The Upside-Down Tower
+es: Agrasen ki Baoli, the stepwell
+short: Stepwell
+stamp: WATER FINDER
+icon: 🪣
+did: Fetched water, and didn't spill a drop
+area: mid
+ll: 28.6261, 77.2250
+r: 70
+gq: Agrasen ki Baoli, Hailey Road, Delhi
+where: On Hailey Road, a small street near Connaught Place. Go through the gate in the old stone wall. The steps start right behind it.
+more: The steps are steep, and there's no rail in the middle. Hold hands, and go down only as far as it's open. Hear the story at the top.
+see: A long, wide stone staircase going down into the ground | High walls on both sides, with rows of arches
+wrong: Flats and offices all around, and no stairs? Look for the old stone wall. You can't see the steps from the street.
+here: Whoa! Stop! Look down! Somebody built a tower, and they built it the wrong way up!
+story: Guess what this is. It's a well! Long ago, nobody had a tap. And here, nearly all the rain comes in the summer. Then it's dry for months and months. So where do you get water? Deep under the ground! People dug down, and down, and down. And they made stairs, so that they could always get to the water. Lots of water? Just a few steps. Not much water? Keep walking!
+story2: It was cool and shady down there, even on the hottest day. So people stayed for a chat. And who built it? Nobody knows! Some people say that it was a king called Agrasen, long, long ago. And how many steps are there? Some people say a hundred and three. Some say a hundred and eight. Even the grown-ups can't agree!
+b1: It's a well, with stairs! So people could always get down to the water.
+b2: Who built it? Nobody knows! And nobody can agree how many steps there are.
+b3: Paani means water. A very good word on a hot day!
+spot: Look at the arches in the walls, one row on top of the other. How many rows can you see?
+sbtn: I counted them!
+scap: Look at the side walls, from the top to the bottom.
+spotted: Three! People could sit in there, out of the sun. Today, it's mostly pigeons.
+q: Why does the well have stairs?
+opts: 🏁 To race down | 🐦 To hide from pigeons | *💧 To get to the water when it's low
+do: Now fetch the water! Stay at the top, where it's flat. Put an invisible pot on your head. It's full to the top! Take ten slow steps to your grown-up, and don't spill a drop. Then they carry it back to you!
+cbtn: Not a drop!
+cpose: think
+fact: Not one drop! Water is paani. That's a very good word on a hot day. Say it with me: PAH-nee!
+pose: Photo time! Sit down on one of the top steps, hold on to the pot on your head, and smile!
+ask: If we had no tap at home, what would be the hardest thing to do?
+back: Do you remember what people got from the bottom of all those steps? Water!
+ans: Spot it: three rows of arches, one above the other. The lowest may be partly in the dark. | Challenge: only at the top, where the ground is flat.
+quizq: Why did people build stairs down into the well?
+quiza: So that they could always reach the water, even when it was low.
+hist: It's about 60 metres long and 15 metres wide. There's no record of who built it. The link with Agrasen, a legendary king, is a tradition, and the building you see is usually dated to the 1300s or 1400s. | Delhi Tourism counts 103 steps and the Ministry of Tourism 108. The bottom may be dry or closed off. | You may hear that it's haunted: that's a modern story, and we leave it out.
+
+@gate
+name: The Names on the Gate
+es: India Gate
+short: India Gate
+stamp: NAME KEEPER
+icon: 🕊️
+did: Kept a name alive at India Gate
+area: mid
+ll: 28.6130, 77.2285
+r: 260
+gq: India Gate, New Delhi
+where: On the big lawns around India Gate, at the end of the wide, straight road called Kartavya Path. Stand where you can see the whole arch, facing the word at the top.
+more: You may not be allowed right up to the arch. That's fine: this stop works from the lawns. The roads around it are wide and fast. The story is about a war. It's told gently.
+see: A giant stone arch, standing all alone | One big word at the very top
+wrong: A tall, thin stone roof on four legs, with a statue under it? That's just behind India Gate. Turn round, and look for the giant arch.
+here: It looks like a door for a giant! But there's no wall, and no house. So what's it for?
+story: About a hundred years ago, there was a terrible war. It was so big that it's called a world war. Britain ruled India then. So more than a million men from India went to help, far across the sea. Many of them had never seen the sea before, or snow! They were cold, and a long way from home. They wrote letters to their families.
+story2: Lots of them came back. But more than seventy thousand people didn't. So this gate was built, to remember them. Look at the stones. They're covered in names! More than thirteen thousand of them. Every name was somebody's son, or dad, or brother. And when you read a name, you remember somebody.
+b1: More than a million men from India went to help in a big war, far across the sea.
+b2: This gate remembers the ones who didn't come home. It's covered in names.
+b3: Naam means name. It sounds nearly the same!
+spot: Look right at the top of the gate. There's one big word up there. Can you read it?
+sbtn: I can read it!
+scap: Look above the arch. Five letters!
+spotted: India! Those letters are much bigger than they look. Do you think they're taller than you?
+do: Now you keep a name! Think of somebody in your family who's far away, or who lived long ago. Your grown-up can help. Say their name out loud. Then your grown-up tells you one thing about them. Now it's their turn to choose a name!
+cbtn: We kept a name
+cpose: encourage
+fact: Now you're a keeper of names. In Hindi, name is naam. That's nearly the same as in English! Say it with me: nahm!
+pose: Photo time! Stand up tall, with your feet apart. Put your arms up, and press your hands together. You're a gate!
+ask: What would you like people to remember about you?
+back: Do you remember what's written all over the big gate? Names!
+ans: Spot it: INDIA, in big letters above the arch. | Challenge: a grandparent or great-grandparent is a good choice. One small, happy thing about them is enough.
+quizq: What is written all over the stones of India Gate?
+quiza: The names of soldiers who didn't come home.
+hist: It was designed by Edwin Lutyens, started in 1921 and opened in 1931, and is 42 metres high. It stands for about 74,000 soldiers of the Indian Army who died between 1914 and 1921. | About 13,300 names are on it, including one nurse; sources give slightly different numbers. “India” then also meant today's Pakistan and Bangladesh. | The flame that used to burn here was moved in 2022 to the National War Memorial, close by.
+
+@hum
+name: The Emperor's Garden
+es: Humayun's Tomb
+short: Humayun's Tomb
+stamp: GARDEN EXPLORER
+icon: 🌳
+did: Met Jalebi's family in the garden
+area: south
+ll: 28.5933, 77.2491
+r: 190
+gq: Humayun's Tomb, Delhi
+where: In the big garden in front of Humayun's Tomb, in the Nizamuddin area. You need a ticket. Stand on the path with the water channel, facing the huge red and white building with a white dome.
+more: The steps up to the building are steep and high. There are low edges and water along the paths. Don't feed or touch the squirrels. The story is about somebody who died. It's told gently.
+see: A huge red and white building with one big white dome | A straight path through the grass, with a thin line of water in it
+wrong: A smaller building with eight sides and its own round wall? That's another tomb, near the entrance. Keep walking, through the big gate, until you see the white dome.
+here: I'm home! My cousins live in these trees. Look for a tiny squirrel with stripes! But don't chase us, please. We're shy.
+story: This looks like a palace, but it's a tomb. That's a special place for somebody who has died. His name was Humayun, and he was an emperor. He loved books! One evening, he was on the stairs of his library, with his arms full of them. He hurried, and he slipped, and he fell. And a few days later, he died.
+story2: His wife was very sad. So she asked the best builders to make him this, in the middle of a beautiful garden. They wanted it to look like paradise! And many years later, his great-grandson built a tomb, too, for his own wife. It's all white, and it's called the Taj Mahal! And he's the same emperor who built the Red Fort!
+b1: This is a tomb, for an emperor called Humayun. He loved books!
+b2: His wife built him this, in a beautiful garden. And his great-grandson built the Taj Mahal!
+b3: Gilehri means squirrel. You could be my cousin!
+spot: Look above the big arches. There are stars on the walls! How many points does a star have?
+sbtn: I counted the points!
+scap: Look at the corners above the big arch.
+spotted: Six! Somebody cut every one of them out of stone. That's a lot of points.
+q: Which famous building looks a bit like this one?
+opts: 🕰️ Big Ben | *🕌 The Taj Mahal | 🗼 The Eiffel Tower
+do: Now be a squirrel! Nibble your nut. Look left. Look right. Then scamper five tiny steps along the path. But when your grown-up says: hawk! Freeze, like a stone! Did you wobble? Then swap!
+cbtn: No hawk got us!
+cpose: peek
+fact: You could be my cousin! In Hindi, a squirrel is gilehri. Say it with me: gi-LEH-ree!
+pose: Photo time! Stand in the middle of the path, with the tomb behind you. Hold your paws under your chin, and be a squirrel!
+ask: What would you put in the most beautiful garden in the world?
+back: Do you remember what the emperor was carrying on the stairs? Books!
+ans: Spot it: six points. The stars are on both sides, above the big arches. | Challenge: keep to the middle of the path, away from the water.
+quizq: Which famous white building was built by Humayun's great-grandson?
+quiza: The Taj Mahal.
+hist: Humayun was the second Mughal emperor and died in 1556. His widow, usually named as Bega Begum, also called Haji Begum, had the tomb built; it was finished in the early 1570s. Some sources name another wife, Hamida. | It was the first grand garden tomb of the Mughals, and it set the pattern for the Taj Mahal, built by Shah Jahan about sixty years later. Going to Agra? Ask your child there what looks the same. | In 1947, when India and Pakistan were divided, thousands of refugees lived in this garden.
+
+@lotus
+name: The Flower You Can Walk Into
+es: The Lotus Temple, outside
+short: Lotus Temple
+stamp: QUIET KEEPER
+icon: 🪷
+did: Talked without making a sound
+area: south
+ll: 28.5536, 77.2598
+r: 260
+wk: 1
+gq: Lotus Temple, Delhi
+where: In the gardens of the Lotus Temple, in the south of Delhi. Stand on the path where you can see the whole white flower. Do the whole stop out here, and go inside before or after it.
+more: No phones, photos or talking in the hall, and shoes come off. There are pools all around the building, so hold hands.
+see: A huge white building, like a flower that's just opening | Long, straight paths with grass on both sides
+wrong: A temple with pointed towers and lots of colours? That's another temple, close by. Look for the big white flower.
+here: Ooh! That's the biggest flower I've ever seen. I'd need a very big vase!
+story: This is a temple, and it looks like a flower. It's called a lotus. A lotus grows in muddy water. But it comes up clean and beautiful!
+story2: The temple belongs to people called Baha'is. They believe that there's one God, for everybody. So anybody can come in and pray, from any religion. When they wanted to build it, they asked a young man called Fariborz. He travelled all over India, to look for an idea. And everywhere he went, he saw the same flower. So he thought: that's it! Ten years later, it was ready, with twenty-seven giant white petals. And inside, there's one big rule. Nobody talks! Not even the grown-ups. Everybody just sits, and is quiet together.
+b1: This temple looks like a lotus. That's a flower that grows in muddy water!
+b2: Anybody can come in and pray. And there's one big rule inside: nobody talks!
+b3: Kamal means lotus. Shh! That was wonderful.
+spot: Look down, around the bottom of the flower. What's there, all the way round? And why?
+sbtn: I know what it is!
+scap: Look where the petals meet the ground.
+spotted: Water! There are nine pools. So it looks as if the flower is floating, like a real lotus.
+q: What's the big rule inside?
+opts: 😐 No smiling | 🐿️ No squirrels | *🤫 No talking
+do: Now talk without a sound! Tell your grown-up something, but only with your hands and your face. Maybe: I'm hungry! Or: I saw a squirrel! Can they guess? Then swap!
+cbtn: They guessed it!
+cpose: whisper
+fact: Shh! That was wonderful. In Hindi, a lotus is kamal. Say it with me: kuh-MUHL!
+pose: Photo time! Put your hands under your chin, and open your fingers like petals. Your face is the middle of the flower!
+ask: Where do you go when you want it to be quiet?
+back: Do you remember which flower the white temple looks like? A lotus!
+ans: Spot it: water. Nine pools go all the way round. You may only see them when you're close to the building. | Challenge: silly faces are allowed.
+quizq: Why are there pools all around the Lotus Temple?
+quiza: So that it looks like a flower floating on water.
+hist: It opened in 1986. The architect, Fariborz Sahba, is from Iran and was asked in 1976. The petals are concrete, covered in white marble from Greece. | The number nine comes back everywhere: nine sides, nine doors, nine pools. | The Baha'i faith began in Iran in the 1800s. The lotus is India's national flower, and it matters to Hindus and Buddhists, too.
+
+@qut
+name: The Tower and the Wishing Pillar
+es: Qutub Minar
+short: Qutub Minar
+stamp: WISH MAKER
+icon: ⭐
+did: Made a wish at a tower 800 years old
+area: south
+ll: 28.5246, 77.1853
+r: 150
+gq: Qutub Minar, Delhi
+where: At the Qutub Minar, in the Mehrauli area in the south of Delhi. You need a ticket. See the tower first. Then walk into the old courtyard next to it, and look for a dark iron pillar with a fence around it. Hear the story by the pillar.
+more: You can't climb the tower. The old stones on the ground are uneven, so watch your feet.
+see: A dark iron pillar in an old stone courtyard, with a low fence around it | The giant red tower, close by
+wrong: A very wide, rough stump of a tower? That's another one, which was never finished. Walk back towards the tall one.
+here: Oh my tail! That's the tallest tree I've ever seen. Wait. That isn't a tree!
+story: This tower is eight hundred years old. A sultan started it. That's a Muslim king. But when he died, only the first part was ready! So the next sultan made it taller, and taller. Then, crash! Lightning hit the top. So another sultan mended it, with white stone.
+story2: Now look at the iron pillar. It's twice as old as the tower! A king had it made, for a Hindu god called Vishnu. When iron gets wet, it goes brown and crumbly. That's called rust. But this pillar has stood in the rain for sixteen hundred years, and it's still strong! It has a very thin skin that protects it. People used to hug it, and make a wish. But that rubbed the skin away. So now it has a fence!
+b1: Three sultans built this tower. And then, crash! Lightning hit the top.
+b2: The iron pillar is twice as old! People hugged it, and made a wish.
+b3: Phir milenge! That means: see you again.
+spot: Look at the tower again. Most of it is red. Where does it change colour?
+sbtn: I see where!
+scap: Follow the tower up, nearly to the top.
+spotted: Near the top! That's the white stone, from after the lightning. So now you can see where they mended it.
+q: Why is there a fence round the pillar?
+opts: 🦷 It bites | *🤗 Too many hugs rubbed its skin away | 🔥 It's very hot
+do: Now your grown-up is the wishing pillar! Stand with your back to them, and reach behind you, all the way round. Can your fingers touch? That's hard! Make a wish anyway, and keep it secret. Then you're the pillar!
+cbtn: I made a wish!
+cpose: whisper
+fact: I hope your wish comes true! When friends say goodbye here, they often say: see you again! That's phir milenge. Say it with me: fir mi-LAIN-gay!
+pose: Photo time! Hold out one flat hand, and let your grown-up move the phone. Look! You're holding the whole tower on your hand!
+ask: What would you build, if you wanted people to see it in eight hundred years?
+back: Do you remember why people hugged the iron pillar? To make a wish!
+ans: Spot it: near the top. The two highest parts have bands of white marble. | Challenge: hardly anybody's fingers touch. The wish counts anyway.
+quizq: What hit the top of the giant tower?
+quiza: Lightning.
+hist: The tower is 72.5 metres high. Qutb-ud-din Aibak began it, Iltutmish added three storeys, and Firoz Shah Tughlaq repaired the top after lightning in the 1300s. | The pillar is over 7 metres high, weighs about 6 tonnes and was made around the year 400, probably for King Chandragupta II. It was brought here from somewhere else, but nobody is sure when, or by whom. There's a lot of phosphorus in the iron, and that helps the protective layer to form. The fence went up in 1997. | The mosque next to it was built partly with stones from Hindu and Jain temples that were pulled down: you can see carved temple columns all around. We leave that out for the children. If yours asks about the carvings, you can say: “These stones came from older temples.”
+
+@yum
+name: Something Yummy
+es: Something Indian to eat or drink, anywhere
+short: Something yummy
+stamp: TASTE EXPLORER
+icon: 😋
+did: Ordered something yummy in Hindi
+area: any
+skip: Not hungry? Skip this stop
+where: Any café, sweet shop or restaurant, whenever you're hungry. Choose something your child hasn't tried before: a samosa, a lassi, a jalebi, or ice cream with an Indian flavour, like mango, pistachio or kulfi.
+more: Ask for it not spicy. Hot oil and syrup burn, so let hot food cool down. Many of these have milk, wheat or nuts in them: ask first if your child has an allergy. Be careful with ice and tap water.
+see: Something Indian that your child hasn't tried before | Or the counter where you can choose it
+here: My tummy is rumbling! Exploring makes me so hungry. What can you smell?
+story: India is huge, and it's full of yummy things! Some of them came from far away. Like the samosa. Long ago, traders brought the idea here. And a king in Delhi ate them at his feasts, with nuts and spices inside. Today, there's usually potato!
+story2: And some things were invented right here. The emperor's cooks had thick, sweet milk. They put it into little metal cups, and froze it in ice. That's called kulfi. It's India's very own ice cream! And on hot days, people drink lassi. That's made of yoghurt. And then there's jalebi, of course. It's a sweet that goes round and round. It has the best name in the world! So, what are you going to try?
+b1: The samosa came from far away, long ago. Today, there's usually potato inside!
+b2: Kulfi is India's very own ice cream. And jalebi has the best name in the world!
+b3: Mazedaar! That means: it tastes really good.
+spot: What did you choose? Tap it! Then look closely. What shape is it? And can you see anything tiny on it, or inside it?
+food: sam=Samosa | lassi=Lassi | jal=Jalebi | kulfi=Ice cream
+spotted: Maybe it's a nut, or a seed, or a spice! Spices are little bits of plants. They make food taste exciting.
+do: Now order it, all by yourself! Say: ek samosa, please! Or: ek lassi, please! Ek means one. It sounds like this: ake. And when you get it, say: shukriya! SHOOK-ree-yah. That means thank you.
+solo: 1
+cbtn: I ordered it!
+cpose: encourage
+fact: You sound like you live here! When something tastes really good, people say: mazedaar! Say it with me: muh-zay-DAR!
+pose: Photo time! Hold up what you're trying, and show me your yummiest face!
+ask: Was it sweet, or salty, or spicy? What would you give a friend from India to try at our house?
+back: Do you remember how to say thank you in Hindi? Shukriya!
+ans: Spot it: every answer is right. Look for nuts, seeds or green cardamom. | Challenge: “ek” sounds like “ake”. Pointing and smiling works too. Already ordered? Your child can say thank you, or order one more thing.
+quizq: Which sweet has the same name as me?
+quiza: Jalebi!
+hist: The samosa came from Persia and Central Asia. Around 1340, the traveller Ibn Battuta saw little pies with meat, nuts and spices served at the sultan's court in Delhi. Potatoes came from America much later. | Kulfi was probably invented in Delhi in the 1500s, in the Mughal emperors' kitchens. Jalebi came from the west, too: a sweet like it is in a cookbook from Baghdad from the 900s. | Dhanyavaad also means thank you, and it's more formal. Hindi has no everyday word for please, so “please” is fine.

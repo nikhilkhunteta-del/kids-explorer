@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version crumbsights-7dd6fe0e13
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version crumbsights-2c50b2d94e
 const PRE='crumbsights-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];

@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version alcazar-12515509de
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version alcazar-1de8a02106
 const PRE='alcazar-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];

@@ -1,0 +1,305 @@
+@hawa
+name: The Palace for Peeking
+es: Hawa Mahal, from across the street
+short: Hawa Mahal
+stamp: WINDOW WATCHER
+icon: 🪟
+did: Peeked like the ladies of the palace
+area: old
+ll: 26.9239, 75.8272
+r: 90
+gq: Hawa Mahal, Jaipur
+where: In the old town, on the pavement across the street from the Hawa Mahal. Stand where you can see the whole pink front with all its windows. You don't need a ticket for this stop.
+more: The street is very busy, with cars, motorbikes and sellers. Stay on the pavement, well back from the road, and hold hands. A café across the street is a calmer place for this stop.
+see: A tall pink wall full of little windows and domes | Shops along the bottom, and a busy street in front
+wrong: A courtyard with fountains? That's the inside, at the back. For this stop, go round to the main street.
+here: Wow! Look at all those windows! Imagine having to clean them.
+story: This is the Hawa Mahal. That means: palace of the winds! A maharaja built it, more than two hundred years ago. That's a great king. And he built it for the ladies of the palace. They had a problem. In those days, there was a rule: nobody outside was allowed to see them. So they couldn't just go out and play, or go to the shops. That doesn't sound fair, does it?
+story2: But they loved watching parades! So they got hundreds of tiny windows. From behind them, they could see everything: elephants, and drummers, and people selling bangles. But nobody could see them! And when the wind blows, it comes in through all the little holes. Whoosh! That kept them nice and cool.
+b1: The ladies of the palace had a rule: nobody outside was allowed to see them!
+b2: So they got hundreds of tiny windows. They could see everybody, but nobody could see them!
+b3: Hawa means wind. Whoosh!
+spot: Count the floors, from the street right up to the top. How many can you find?
+sbtn: I counted them!
+scap: Start just above the shops, and go up.
+spotted: Five! And the higher you go, the smaller it gets. I'd live at the very top. Best view, and no stairs for a squirrel!
+q: Why are the windows so tiny?
+opts: ✉️ For posting letters | 🧌 To keep giants out | *👀 To look out without being seen
+do: Now make your own tiny window! Curl your fingers into a little hole, and peek through. Find something in the street. Don't point! Just say: I can see something red. Or: something with wheels. Can your grown-up find it? Then swap!
+cbtn: They found it!
+cpose: peek
+fact: Sharp eyes! Hawa means wind. Say it with me: huh-VAH!
+pose: Photo time! Stand with the palace behind you. Put your hands in front of your face, open your fingers a little, and peek out!
+ask: If nobody could see you for a whole day, what would you do?
+back: Do you remember what the Palace of the Winds has hundreds of? Tiny windows!
+ans: Spot it: five floors. The top two are much narrower than the others. | Challenge: stay well back from the road, and choose things that don't drive away.
+quizq: Who were all the tiny windows for?
+quiza: The ladies of the palace, so that they could look out without being seen.
+hist: Maharaja Sawai Pratap Singh had it built in 1799; the architect was Lal Chand Ustad. Most guides say 953 windows, but the state's own ticket page says 365, so we say hundreds. | What you see from the street is really the back: the way in is round the other side. Inside there are ramps between the floors. | The rule that kept royal women out of sight is called purdah. The shape is often said to be the crown of the Hindu god Krishna.
+
+@city
+name: The King Who Packed His Own Water
+es: City Palace
+short: City Palace
+stamp: ROYAL PACKER
+icon: 🏺
+did: Packed for a trip like a maharaja
+area: old
+ll: 26.9257, 75.8236
+r: 110
+gq: City Palace, Jaipur
+where: Inside the City Palace, in the open hall in the middle of the courtyards, called Diwan-i-Khas or Sarvato Bhadra. You need a ticket. Look for two giant silver jars.
+more: Don't touch the jars. Photos aren't allowed in some of the museum rooms: look at the signs. Part of the palace is private, because the royal family still lives there.
+see: A pink hall with open arches, in the middle of a courtyard | Two giant silver jars, nearly as tall as a grown-up
+wrong: A cream-coloured building, all alone in a courtyard? That's the Welcome Palace. Go through the big gate with the bronze doors, into the next courtyard.
+here: Ooh, a real palace! Wipe your paws. Shoes. I mean shoes!
+story: More than a hundred years ago, a letter came from London. There was a new king, and a big party for the day he got his crown! And the maharaja was invited. That's a great king, and he lived right here.
+story2: But he was worried. He was a Hindu, and for Hindus, one river in India is very holy. It's called the Ganges. He wanted to drink only that water. But London is far, far away! So he took the water with him, in giant silver jars. There were three! But on the way, people say, there was a terrible storm. So they gave one jar to the god of the sea, to calm him down. Splash! The other two came home again. They're probably taller than you!
+b1: The maharaja was invited to London, for a party for the new king!
+b2: He took his own water with him, in giant silver jars. And one of them fell into the sea!
+b3: Chaandi means silver. Good packing!
+spot: Find the giant silver jars. Look closely, but don't touch. What can you see in the shiny silver?
+sbtn: I see something!
+spotted: Is it you, all wobbly? I can see a squirrel with a very fat tail. That can't be me.
+q: What was in the silver jars?
+opts: 🍋 Lemonade | *💧 River water | 🧦 The king's socks
+do: Now you're going to meet a king! What's the one thing that you have to take with you? Don't say it. Your grown-up asks questions, and you can only say yes or no. Can they guess it? Then it's their turn to pack!
+cbtn: We're packed!
+cpose: think
+fact: Good packing! In Hindi, silver is chaandi. Say it with me: CHAHN-dee!
+pose: Photo time! Go out into the courtyard. Put your arms round a giant invisible jar, and lift! Oof, it's heavy!
+ask: If you went far away for months, what would you miss most?
+back: Do you remember what the king took to London in silver jars? Water!
+ans: Spot it: themselves, like in a wobbly mirror. The jars stand in the open hall in the middle. We have no picture of them here, because the museum has to say yes first. | Challenge: good first questions are: “Can you eat it?” and “Is it bigger than a shoe?”
+quizq: Why did the maharaja take giant silver jars to London?
+quiza: They were full of water from the Ganges, because he didn't want to drink anything else.
+hist: Maharaja Sawai Madho Singh II sailed in 1902 for the coronation of Edward VII. Each jar is about 1.6 metres high and holds about 4,000 litres. They were made from about 14,000 silver coins; sources don't agree whether that's for one jar or for all of them. | They're in the Guinness World Records. Sources give different weights and dates. Several tell how the third jar went overboard in a storm in the Red Sea. | Also worth finding: the courtyard with four painted gates, one for each season. The Peacock Gate is the famous one.
+
+@jan
+name: The Clock With No Batteries
+es: Jantar Mantar
+short: Giant clock
+stamp: SUN READER
+icon: ☀️
+did: Read the time from the sun
+area: old
+ll: 26.9248, 75.8245
+r: 90
+gq: Jantar Mantar, Jaipur
+where: Inside Jantar Mantar, next to the City Palace. You need a ticket. Look for the tallest thing there: a giant stone triangle with stairs up the middle. Stand next to the big curved stone at its side.
+more: Never look straight at the sun. There's very little shade. Don't climb on anything. No sun? Tap “Can't see it?”.
+see: A giant yellow stone triangle, as high as a house, with stairs up the middle | A big curved stone at its side, with thin lines on it
+wrong: A smaller triangle that you can nearly see over? That's its little brother. The giant one is at the far end.
+here: Is this a playground for giants? Look at those stairs! They go up, and up, and then they just stop!
+story: Three hundred years ago, a maharaja called Jai Singh ruled here. That's a great king. And he loved the sky! He wanted to know exactly where the sun was, and the stars. But his little instruments weren't good enough. So he thought: I'll build my own, out of stone. And I'll make them huge!
+story2: Now look at the giant triangle. It's a clock! It's called a sundial, and it works with the sun. It has no batteries, and it never goes tick-tock. The sun shines on the big wall. The wall makes a shadow. And the shadow creeps along the curved stone, and shows what time it is. And here's the best bit. This one is so big that you can really see the shadow move!
+b1: Jai Singh loved the sky. So he built giant instruments, out of stone!
+b2: It's a clock that works with the sun. And you can really see the shadow move!
+b3: Suraj means sun. You can read the sun!
+spot: Find the edge of the shadow on the curved stone. Look which line it's touching. Now count slowly to thirty. What happened?
+sbtn: I know what happened!
+scap: Look at the curved stone next to the big triangle.
+spotted: It moved! But guess what. It's really us who are moving. The whole Earth is turning round, and you're on it! Hold on to your tail.
+q: What makes the giant clock work?
+opts: *☀️ The sun | 🔋 A very big battery | 🐿️ Forty squirrels
+do: Now you be the sundial! Stand up tall, and put your arms up. Where's your shadow? Is it long, or short? Now guess: what time is it? Your grown-up guesses, too. Then look at a watch. Who was closer?
+cbtn: We guessed the time!
+cpose: point
+fact: You can read the sun! In Hindi, the sun is suraj. Say it with me: SOO-ruj!
+pose: Photo time! Put your arms up in a big circle over your head. You're the sun! Now shine!
+ask: If there were no clocks at all, how would you know when it's bedtime?
+back: Do you remember what the giant stone clock needs to work? The sun!
+ans: Spot it: the shadow has moved, about three centimetres in thirty seconds. In the morning it's on one side of the triangle, in the afternoon on the other. | Challenge: short shadow, near lunchtime. Long shadow, morning or evening.
+quizq: Why can you see the shadow on the giant clock move?
+quiza: Because the Earth is turning, and the clock is so big.
+hist: Sawai Jai Singh II built five of these observatories, one of them in Delhi. Jaipur's is the largest, with 19 instruments. He found the small brass ones not exact enough: their moving parts wore down. | The big sundial, the Samrat Yantra, is about 27 metres high and can show local time to about two seconds. Its shadow moves about 1 mm a second, or roughly 6 cm a minute. | It won't match your watch: it shows Jaipur's own sun time, not the time for all of India.
+
+@amb
+name: The Room Full of Stars
+es: Amber Fort
+short: Amber Fort
+stamp: STAR MAKER
+icon: 🌟
+did: Made stars in the Mirror Palace
+area: hill
+ll: 26.9855, 75.8507
+r: 200
+gq: Amber Palace, Amer, Jaipur
+where: Inside Amber Fort, about 11 km from the city. You need a ticket. Go through the big painted gate (Ganesh Pol) to the courtyard with the garden. Stand in front of the Mirror Palace (Sheesh Mahal).
+more: You may not be allowed inside the mirror rooms: you can see them from the front. There are a lot of steps and steep paths, and some walls are low, so hold hands.
+see: White arches, with thousands of tiny mirrors on the walls and ceiling | A garden shaped like a star, in the middle of the courtyard
+wrong: A hall with lots of pillars, and a big painted gate? You're one courtyard too early. Go through the painted gate.
+here: Phew, what a climb! My paws are tired. Ooh! What's that twinkling?
+story: Before there was a city down there, the maharajas lived up here. That's a great king. From outside, it's a big, strong fort. But inside, they had a secret: a palace made of mirrors! Look at the walls. Look at the ceiling. There are thousands and thousands of tiny mirrors, and somebody put in every single one by hand.
+story2: Now imagine that it's night. It's dark. Then somebody lights one candle. Just one! And suddenly: twinkle, twinkle! The little flame shines in all the mirrors. People say it looked like a sky full of stars, indoors! And in the hot summer, the family had another clever room, just across the garden. Cool water ran right through it, and the wind blew over the water. So they had a fan, with no plug!
+b1: From outside, it's a strong fort. But inside, there's a palace made of mirrors!
+b2: One candle, and the whole room was full of stars. Twinkle, twinkle!
+b3: Tara means star. You lit up the whole palace!
+spot: Choose one tiny mirror, and look at it. Now move your head a little bit, from side to side. What does the mirror do?
+sbtn: I saw it!
+scap: Look at the walls and the ceiling, behind the white arches.
+spotted: It twinkles! When you move, the light moves, too. So the stars only dance if you dance.
+q: How many candles did you need to make the room sparkle?
+opts: 🎂 A million | *🕯️ Just one | 🐿️ None, the squirrels glow
+do: Now make your own stars! Draw a star picture in the air with your finger. Go from star to star: dot, dot, dot. Is it a cat? Is it a boat? Can your grown-up guess? Then they draw one for you!
+cbtn: Our sky is full!
+cpose: point
+fact: You lit up the whole palace! In Hindi, a star is tara. Say it with me: TAH-rah!
+pose: Photo time! Hold your hands up next to your face, and wiggle all your fingers. Twinkle, twinkle!
+ask: If you could have a secret room, what would be in it?
+back: Do you remember what the walls of the secret palace were covered in? Mirrors!
+ans: Spot it: it twinkles, because the light jumps from mirror to mirror when you move. | Challenge: big, slow dots are easier to guess.
+quizq: What covers the walls and the ceiling of the secret palace in the fort?
+quiza: Thousands of tiny mirrors.
+hist: Raja Man Singh began the palace in 1592; he was one of Emperor Akbar's generals. Jai Singh I added the mirror palace and the painted gate in the 1600s. The house in Delhi where the boy Guru stayed (now Gurdwara Bangla Sahib) belonged to a Raja Jai Singh, too: almost certainly the same man. | The cool room is called Sukh Niwas. The court moved down to the new city of Jaipur in 1727. | The single candle is what guides tell: nobody lights one today.
+
+@jai
+name: The Cannon That Went Boom Once
+es: Jaigarh Fort
+short: Giant cannon
+stamp: TALL STORY TELLER
+icon: 💥
+did: Told a tall, tall story
+area: hill
+ll: 26.9800, 75.8437
+r: 190
+gq: Jaigarh Fort, Jaipur
+where: In Jaigarh Fort, on the hill above Amber. It has its own ticket. Follow the signs to the giant cannon, Jaivana. It stands under a roof.
+more: The walls are high and some edges are open: hold hands. Don't climb on the cannon. There are often monkeys: keep food in the bag and don't get close. Photos of the cannon may not be allowed: look for a sign, or ask.
+see: A giant cannon on very big wheels | A roof over it, and walls with a view over the hills
+wrong: A row of smaller cannons? Keep going. The giant one stands on its own, at the end of the fort.
+here: Whoa! That's not a cannon. That's a whale on wheels!
+story: This cannon has its own name. It's called Jaivana! Three hundred years ago, people made it right here, in this fort. When it was ready, it was one of the biggest cannons on wheels in the whole world. It's as heavy as about ten elephants!
+story2: And guess how many times they fired it. Once! Just to try it out. BOOM! Now, people tell a story about that. They say that the cannonball flew for miles and miles. And it landed so hard that it made a hole. And the hole filled up with water, and now it's a lake! Is that true? No, it can't be. But it's a very good story! And the cannon never went to a war. It just stood here, and looked scary.
+b1: This is Jaivana, one of the biggest cannons on wheels in the world!
+b2: They fired it just once. BOOM! Did it make a lake? No, but it's a good story!
+b3: Bada means big. That story was enormous!
+spot: There are animals hiding on the cannon. Walk slowly along it. Who can you find?
+sbtn: I found one!
+scap: Look along the top of the barrel, from the front to the back.
+spotted: There's an elephant near the front, and peacocks in the middle. And did you see the ducks at the back? No squirrels. I've complained.
+q: How often did they fire the cannon?
+opts: 📅 Every Tuesday | 💯 A hundred times | *1️⃣ Once
+do: Now tell a tall story! Start with something that really happened today. Like: I saw a goat. Now your grown-up makes it bigger: I saw a goat as big as a bus! Then you make it even bigger. Keep going, until somebody laughs!
+cbtn: Somebody laughed!
+cpose: talk
+fact: That story was enormous! In Hindi, big is bada. Say it with me: buh-RAH!
+pose: Photo time! Put your hands over your ears, open your eyes wide, and your mouth, too. BOOM!
+ask: How can you find out if a story is true?
+back: Do you remember how often they fired the giant cannon? Once!
+ans: Spot it: an elephant near the front, two peacocks in the middle, two ducks at the back. They're small, and part of the metal. | Challenge: the sillier, the better.
+quizq: Did the cannonball really make a lake?
+quiza: No, it can't be true. But it's a very good story.
+hist: It was made in 1720, under Sawai Jai Singh II. The barrel is about 6 metres long and the weight is usually given as 50 tonnes. Most sources say that it was test-fired once, with about 100 kg of gunpowder. | The shot is said to have gone as far as Chaksu, about 35 km away, and made a pond there: that isn't physically possible. | The fort was there to protect the palace at Amber below. A passage links the two.
+
+@jal
+name: The Palace With Wet Feet
+es: Jal Mahal, from the lakeside
+short: Water palace
+stamp: BIRD WATCHER
+icon: 🦆
+did: Stood on one leg like a bird
+area: hill
+ll: 26.9537, 75.8438
+r: 320
+gq: Jal Mahal, Amer Road, Jaipur
+where: On the wide path beside the lake, on the road from Jaipur to Amber. Stand where you can see the palace in the water. You don't need a ticket, and nobody can go inside.
+more: Hold hands: there's deep water on one side and a fast road on the other. Many sellers stand here. Please don't feed the fish or the birds. In a dry year you may see more of the building.
+see: A yellow palace in the middle of a lake | A wide path along the water, next to the road
+wrong: A lake with a garden in the middle, below a big fort? That's Amber. Drive back towards Jaipur for about ten minutes.
+here: Oh no! Somebody left their palace in the bath!
+story: This is Jal Mahal. That means: water palace! And it's playing a trick on you. You can see one floor. And there are four more, hidden under the water!
+story2: Why is there a lake? Long ago, it hardly rained here, and people had no water. So they built a big wall between the hills, to catch the rain. That's called a dam. And behind it, there was a lake! Later, maharajas came here in boats, for parties, and to hunt ducks. A maharaja is a great king. Then, for a long time, nobody looked after the lake. It got dirty and smelly, and the birds went away. But people worked very hard to clean it. And guess who came back? The birds! Now nobody lives in the palace. So it's all theirs.
+b1: You can see one floor. But four more are hiding under the water!
+b2: The lake got dirty, and the birds went away. People cleaned it, and they came back!
+b3: Chidiya means little bird. Not bad, for somebody with no feathers!
+spot: Look at the roof of the palace. Something's growing up there! What is it?
+sbtn: I know what it is!
+scap: Look between the little towers on the roof.
+spotted: Trees! It's a garden, on a roof, in a lake. Perfect for a squirrel. But I can't swim!
+q: Where are the other four floors?
+opts: *🌊 Under the water | 🏖️ On holiday | 🍳 In the kitchen
+do: Some birds sleep on one leg! So let's see who can do it. Move well back from the water, and hold your grown-up's hand. Now lift up one foot. Your grown-up does it, too! Count together. Who wobbles first?
+cbtn: Somebody wobbled!
+cpose: encourage
+fact: Not bad, for somebody with no feathers! In Hindi, a little bird is chidiya. Say it with me: CHI-ree-yah!
+pose: Photo time! Stand back from the water, with the palace behind you. Open your wings, as wide as you can!
+ask: If our house had a floor under water, what would you see out of the window?
+back: Do you remember how many floors are hiding under the lake? Four!
+ans: Spot it: trees and bushes, in a garden on the roof. | Challenge: by the wall, not by the water, and hold hands.
+quizq: How many floors of the water palace are hidden under the lake?
+quiza: Four.
+hist: The lake is called Man Sagar. The dam was built after a terrible drought in the 1590s, and is older than most of the palace. Sources don't agree about who built the palace or when: most say the 1700s. The lower floors are under water when the lake is full. | The city's dirty water ran into the lake for years. It was led away, and the mud was dug out. Now about 170 kinds of bird have been seen here, more of them in winter, when some fly in from far away. | The palace has been closed to visitors for years, and there's no official boat.
+
+@alb
+name: The Day the City Turned Pink
+es: Albert Hall, from the garden
+short: Albert Hall
+stamp: ROYAL WELCOMER
+icon: 🎨
+did: Gave a visitor a royal welcome
+area: old
+ll: 26.9123, 75.8195
+r: 170
+gq: Albert Hall Museum, Jaipur
+where: In the garden in front of Albert Hall, just outside the old town. Stand where you can see the whole building with its domes. You don't need a ticket for this stop.
+more: There are often hundreds of pigeons, and cars drive round the garden. Going in afterwards? There's a real Egyptian mummy inside: decide first if your child would like that.
+see: A big, cream-coloured building with lots of domes and arches | An open space in front of it, often full of pigeons
+wrong: Pink walls and a big gate? You're at the edge of the old town. Cross at the lights, and go into the garden on the other side.
+here: It looks like a cake! With towers! Can I have the top bit?
+story: Jaipur is called the Pink City. But it wasn't always so pink! A hundred and fifty years ago, Britain ruled India. And a British prince was coming to visit! The maharaja wanted the city to look wonderful. That's a great king. So the shops were painted, street after street, all in the same colour. Pink!
+story2: And here, in this garden, the prince put down the very first stone of a big new building. But there was a funny problem. Nobody was sure what it was for! They thought about it, and they built, and they thought some more. It took eleven years! And then they filled it with beautiful things: pots, and carpets, and shiny brass. Everybody could come and look, and learn how to make them. So now it's a museum!
+b1: A prince was coming to visit! So the shops were painted, all in the same colour. Pink!
+b2: They built this, and nobody was sure what it was for. Now it's a museum!
+b3: Gulabi means pink. What a welcome!
+spot: Look up at the roof. Can you find little domes, standing on thin legs? They look like umbrellas!
+sbtn: I see the umbrellas!
+scap: Look along the edge of the roof, and on the towers.
+spotted: They're called chhatris. And guess what that means. Umbrellas! Somebody was ready for rain.
+q: Who was coming to visit when the city was painted?
+opts: 🐉 A dragon | *🤴 A prince | 👵 The king's grandma
+do: Now your grown-up is the royal visitor! Roll out an invisible carpet. Bow down low. Give them a flower that nobody can see. And then show them the best thing here! Were they impressed? Then you come to visit them!
+cbtn: They were impressed!
+cpose: celebrate
+fact: What a welcome! In Hindi, pink is gulabi. Say it with me: goo-LAH-bee!
+pose: Photo time! Hold up a giant paintbrush, and paint the sky pink. Don't drip on the pigeons!
+ask: If you could paint our whole street one colour, which would you choose?
+back: Do you remember which colour the maharaja's city was painted? Pink!
+ans: Spot it: small domes on thin pillars, all over the roof. In Hindi, chhatri means umbrella. | Challenge: be a very fussy prince or princess.
+quizq: What was the funny problem with the big new building?
+quiza: Nobody was sure what it was for!
+hist: Maharaja Sawai Ram Singh II welcomed Albert Edward, later King Edward VII, in February 1876. UNESCO's experts write that the bazaars were lemon yellow before and were repainted around that time. | But the historian Giles Tillotson thinks that the city was pinkish much earlier, to look like the red sandstone of Delhi and Agra. That's why the story says “not always so pink”. | The building was first meant as a town hall. In 1880 the next maharaja decided on a museum, and it opened in 1887. The architect was Samuel Swinton Jacob.
+
+@yum
+name: Something Yummy
+es: Something Indian to eat or drink, anywhere
+short: Something yummy
+stamp: TASTE EXPLORER
+icon: 😋
+did: Ordered something yummy in Hindi
+area: any
+skip: Not hungry? Skip this stop
+where: Any sweet shop, café or restaurant, whenever you're hungry. Jaipur is famous for ghewar. No ghewar? Choose anything Indian that your child hasn't tried before.
+more: Ghewar has wheat, milk and butter in it, and often nuts: ask first if your child has an allergy. For other food, ask for it not spicy. A kachori can be very hot and spicy inside. Be careful with ice and tap water.
+see: Ghewar: a round, flat sweet full of tiny holes | Or something else Indian that your child hasn't tried before
+here: My tummy is rumbling! It always does that when we get near a sweet shop. What can you smell?
+story: Jaipur has a very special sweet. It's called ghewar! It's round, and it's full of tiny holes, like a sponge. But how do you get holes into a sweet? Here's the trick. First, somebody makes butter very, very hot. Then they pour in the runny dough, a little bit at a time. Tsss! It bubbles like mad! And where the bubbles were, there are holes. Then comes sweet syrup on top. And guess where the syrup goes? Into all the holes!
+story2: People love ghewar most of all when the rain comes. After months of hot, dusty days, it finally rains! So there's a festival called Teej, with swings, and songs, and lots of ghewar. Not in the mood for ghewar? That's fine. So, what are you going to try?
+b1: Ghewar is full of tiny holes. That's where the bubbles were. Tsss!
+b2: When the rain comes, there's a festival, with swings, and songs, and ghewar!
+b3: Aur means more. More, please!
+spot: What did you choose? Tap it! Then look closely. Has it got holes, or bubbles, or layers? What does it look like?
+food: ghe=Ghewar | lassi=Lassi | kach=Kachori | kulfi=Kulfi
+spotted: I think ghewar looks like a beehive. Or a very tasty hat! What does yours look like?
+do: Now order it, all by yourself! Say: ek ghewar, please! Ek means one. It sounds like this: ake. And when you get it, say: shukriya! SHOOK-ree-yah. That means thank you.
+solo: 1
+cbtn: I ordered it!
+cpose: encourage
+fact: Was it good? Do you want more? Then say: aur! That means more. Say it with me: OR!
+pose: Photo time! Hold up what you're trying, and show me your yummiest face!
+ask: If you invented a sweet, what shape would it be? And what would you call it?
+back: Do you remember what Jaipur's special sweet is full of? Holes!
+ans: Spot it: every answer is right. Ghewar has holes, a kachori has thin, crispy layers, and a lassi may have a skin of cream on top. | Challenge: “ek” sounds like “ake”. Already ordered? Your child can say thank you, or order one more thing.
+quizq: How do the tiny holes get into ghewar?
+quiza: From the bubbles, when the runny dough goes into the hot butter.
+hist: Ghewar is made from flour, ghee (clarified butter), milk and sugar syrup. It belongs to the rainy season and the festivals of Teej and Raksha Bandhan, about July and August. Many shops in Jaipur now make it all year. | It's often said to come from the royal kitchens, but nobody can prove it. | It's best eaten fresh, before it goes soft.

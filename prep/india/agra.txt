@@ -1,0 +1,310 @@
+@taj
+name: The Towers That Lean
+es: The Taj Mahal, in the garden
+short: Taj Mahal
+stamp: TOWER DETECTIVE
+icon: 🕌
+did: Found out why the towers lean
+area: taj
+ll: 27.1727, 78.0421
+r: 190
+wk: 5
+hush: This is a quiet place, so Jalebi whispers. Turn the sound right down now, and hold the phone close. If anybody minds, switch the voice off (Grown-ups, at the top) and read her words softly. Headphones aren't allowed.
+gq: Taj Mahal, Agra
+where: Inside the Taj Mahal, through the big red gate, on the path by the long pool. You need a ticket. Stand where you can see the whole white building, with all four towers.
+more: This is a quiet place, so Jalebi whispers here. Turn the sound right down and hold the phone close. The official rule is phones on silent, so if anybody minds, switch the voice off and read her words softly. Headphones aren't allowed. No food inside. There's water along the path. The story is about somebody who died. It's told gently.
+see: The whole white building, with a tall white tower at each corner | A long, thin pool in front of it
+wrong: A big red gate with white patterns? You're nearly there. Go through it, and down the steps to the pool.
+here: Shh! Let's whisper here. Ooh! I've seen it a hundred times. And my tail still goes all fluffy!
+story: This looks like a palace. But it's a tomb. That's a special place for somebody who has died. Nearly four hundred years ago, there was an emperor called Shah Jahan. An emperor rules lots and lots of lands. He loved his wife, Mumtaz, more than anything. But one day, Mumtaz died, and he was very, very sad.
+story2: So he said: I'll build her the most beautiful place in the world! Twenty thousand people came to help. The white stone came from far away. It took about twenty years! And the builders thought of everything. Look at the four tall towers. They look straight, don't they? But they lean out, just a tiny bit. So if the ground ever shook, they'd fall away from Mumtaz's tomb, and not on top of it.
+b1: An emperor loved his wife, Mumtaz. And when she died, he was very, very sad.
+b2: So he built her this! And the four towers lean out, just a tiny bit.
+b3: Taj means crown. Shh! Say it very softly.
+spot: Hold up one finger, right in front of the middle of the Taj Mahal. Now look at one side, and then at the other side. What do you notice?
+sbtn: I noticed!
+scap: Count the towers on each side of your finger.
+spotted: They're the same! Two towers here, and two towers there. It's like a butterfly with its wings open.
+q: Why do the towers lean out?
+opts: 😴 They're sleepy | *🏛️ So they'd fall away from the tomb | 🐿️ They're looking for squirrels
+do: Both sides match, like in a mirror. So now your grown-up is your mirror! Stand face to face. Move one arm, very slowly. Tilt your head. Make a funny face! They have to copy everything. And shh, mirrors don't talk! Then swap.
+cbtn: We matched!
+cpose: whisper
+fact: Nothing gets past you! Taj means crown. Say it with me, very softly: TAHJ!
+pose: Photo time! Taj means crown, so make one. Put your hands on your head, with your fingers pointing up. Chin up, Your Majesty!
+ask: If you built something for somebody you love, what would it look like?
+back: Do you remember what the four towers do? They lean out!
+ans: Spot it: both sides are the same, like a mirror. Stand in the middle of the path. | Challenge: silent, and slow. Step to the side, so that others can pass.
+quizq: Why do the four towers of the Taj Mahal lean out a tiny bit?
+quiza: So that they'd fall away from the tomb, and not on top of it.
+hist: Mumtaz Mahal died in 1631, when her fourteenth child was born. Work began around 1632 and went on for about twenty years. The architect was probably Ustad Ahmad Lahori. The marble came from Makrana in Rajasthan, and a French traveller wrote of 20,000 workers. | Shah Jahan is buried here too, and his tomb is the one thing inside that isn't in the middle. No photos inside the main tomb. | You may hear that he had the builders' hands cut off: historians think that's a legend, so we leave it out.
+
+@wall
+name: The Flowers That Never Get Thirsty
+es: The Taj Mahal, at the white wall
+short: Stone flowers
+stamp: FLOWER FINDER
+icon: 🌸
+did: Found flowers made of tiny stones
+area: taj
+ll: 27.1747, 78.0421
+r: 120
+wk: 5
+hush: Jalebi whispers here too. Keep the sound right down, or switch the voice off (Grown-ups, at the top) and read her words softly. No sound at all inside the tomb.
+gq: Taj Mahal, Agra
+where: Up on the white platform, outside the tomb, next to one of the big arches. Do the whole stop out here, before or after you go in.
+more: Jalebi whispers here too. Keep the sound right down, or switch the voice off and read her words softly. No sound when you go inside the tomb. Look, but don't touch: touching the walls isn't allowed. Wear the shoe covers, or take your shoes off. The floor can be hot and slippery, and the platform has high edges: hold hands.
+see: White walls with flowers on them, made of coloured stones | A very big pointed arch, with black writing all around it
+wrong: Red stone all around you? That's one of the two buildings at the side. Go up the steps to the white platform in the middle.
+here: Squirrel whisper! Come close to the wall, and look. But paws behind your back!
+story: From far away, everything looks white. But up close, it's a garden! Look at the coloured flowers. They aren't painted. They're made of tiny stones! Red ones, green ones, blue ones. Some of them came from countries far, far away.
+story2: Here's how they did it. First, somebody drew a flower on the white stone. Next, somebody carved out the shape, very carefully. Then, somebody cut a coloured stone, smaller and smaller, until it fitted exactly. That's one petal! Then they glued it in, and made it smooth and shiny. And then came the next petal. And the next one. For years and years! Some people in Agra can still do it today. Real flowers get thirsty, and then they droop. But these flowers have been here for nearly four hundred years!
+b1: The coloured flowers aren't painted. They're made of tiny stones!
+b2: They cut a stone for every single petal. And these flowers never get thirsty!
+b3: Phool means flower. It sounds nearly like fool!
+spot: There are two kinds of flower on these walls. One kind is made of coloured stones. Can you find the other kind?
+sbtn: I found them!
+scap: Look low down on the wall, for flowers with no colour.
+spotted: The white ones! They aren't coloured at all. Somebody carved them, so they stick out of the wall a little bit.
+q: What are the coloured flowers made of?
+opts: *💎 Tiny stones | 🎨 Paint | 🍬 Jelly beans
+do: Now you make a flower! Ask your grown-up to hold out one hand, flat. Draw a flower on it with your finger, one petal at a time. No talking! How many petals did they feel? Then it's their turn to draw one for you.
+cbtn: Our flowers are done
+cpose: whisper
+fact: What a careful artist! In Hindi, a flower is phool. It sounds nearly like fool. But you're not one! Say it with me, softly: FOOL!
+pose: Photo time! Stand near the wall, with your hands behind your back. Lean forward, close your eyes, and smell a stone flower. Mmm!
+ask: What's the longest time you've ever worked on one thing?
+back: Do you remember what the coloured flowers are made of? Tiny stones!
+ans: Spot it: white flowers carved into the white stone, low on the walls by the big arches. | Challenge: stay close to the wall, away from the edge of the platform.
+quizq: How did they make the coloured flowers on the Taj Mahal?
+quiza: They cut tiny stones, and fitted them into the white wall, petal by petal.
+hist: The technique is called pietra dura, or parchin kari in India. The stones include jade, crystal, lapis lazuli, amethyst and turquoise. | The big black writing round the arches is from the Quran, the holy book of Islam. It gets larger towards the top, so that from the ground it all looks the same size. | In the 1800s, after the uprising of 1857, soldiers chiselled out some of the stones; many were put back in the early 1900s.
+
+@meh
+name: The Mystery Across the River
+es: Mehtab Bagh, the Moonlight Garden
+short: Moonlight Garden
+stamp: MYSTERY SOLVER
+icon: 🌙
+did: Solved the mystery of the black palace
+area: river
+ll: 27.1785, 78.0422
+r: 170
+gq: Mehtab Bagh, Agra
+where: In Mehtab Bagh, the garden on the other side of the river from the Taj Mahal. You need a ticket. Go to the end of the garden, near the river, where there's a big old stone pool and you can see the Taj Mahal.
+more: Stay on the garden side of the fence: the river is close. There isn't much shade. On Fridays, when the Taj Mahal is closed, you can still see it from here. In winter, mist can hide it in the morning.
+see: The Taj Mahal, straight across the river | The stone edge of a very big old pool, near the fence
+wrong: A garden, but no Taj Mahal? Walk to the far end, towards the river.
+here: Psst! There's a mystery in this garden. And I know how it ends!
+story: This is the Moonlight Garden. It was probably made for an emperor called Shah Jahan, so that he could look across at the Taj Mahal. He'd built that for his wife, Mumtaz, after she died.
+story2: And for hundreds of years, people told a story. They said: he wanted another Taj Mahal, right here. But all black! And look, there are black stones in the ground! Was it true? Some detectives came to find out. They're called archaeologists, and they dig up very old things. They looked closely at the black stones. And they were white! They'd just gone dark, because they were so old. But under the mud, there was a surprise. A huge pool, with twenty-five fountains! And when the water was still, you could see the Taj Mahal in it, upside down.
+b1: An emperor could sit here, and look across at the Taj Mahal.
+b2: Did he want a black one, too? No! But under the mud, there was a pool with twenty-five fountains.
+b3: Chaand means moon. Mystery solved!
+spot: Find the old pool. Walk along the edge with your eyes. How many sides has it got?
+sbtn: I counted them!
+scap: Start at one corner, and go all the way round.
+spotted: Eight! That's as many as a spider has legs. Oh. Let's not think about spiders.
+q: What did the detectives find under the mud?
+opts: 🏰 A black palace | 🐊 A sleepy crocodile | *⛲ A pool with fountains
+do: Now you're the archaeologist! Kneel down, and dig up something invisible. Brush off the mud. Is it big? Is it heavy? Show your grown-up, without saying what it is. Can they guess? Then they dig!
+cbtn: We dug it up!
+cpose: peek
+fact: Mystery solved! In Hindi, the moon is chaand. Say it with me: CHAHND!
+pose: Photo time! Make a big round moon with your arms. Your grown-up moves the phone, until the Taj Mahal is right inside your moon!
+ask: What would somebody find, if they dug up our garden in four hundred years?
+back: Do you remember what colour the black stones really were? White!
+ans: Spot it: eight sides. The pool is wide and low, and usually dry, so you may have to work it out from two or three corners. | Challenge: stay away from the edge of the pool.
+quizq: Did the emperor build a second Taj Mahal, all black?
+quiza: No. The black stones were really white ones that had gone dark.
+hist: The tale of a black Taj goes back to the French traveller Jean-Baptiste Tavernier. Indian and American archaeologists dug here in the 1990s and found the eight-sided pool and its fountains, but no second tomb. | The pool is probably there to hold the reflection of the Taj Mahal. There's usually no water in it today. Some sources say that an older garden was here first. | Floods were a problem from early on: a letter from 1652 already says that the garden was under water.
+
+@fort
+name: The Golden Bells
+es: Agra Fort
+short: Agra Fort
+stamp: FAIR JUDGE
+icon: 🔔
+did: Was a fair judge at Agra Fort
+area: river
+ll: 27.1786, 78.0234
+r: 200
+gq: Agra Fort, Amar Singh Gate, Agra
+where: Inside Agra Fort. You need a ticket. Go through the red buildings to the white marble palaces on the river side. Stop near the eight-sided white tower (Musamman Burj), where you can see the Taj Mahal far away.
+more: The walls are very high, and some openings are low: hold hands. Part of the fort belongs to the army, so don't go in or take photos there. The story is about an emperor who was locked up. It's told gently. In mist, you may not see the Taj Mahal: tap “Can't see it?”.
+see: White marble rooms with carved stone screens | The river side, and far away, the Taj Mahal
+wrong: Red stone all around you? Keep going, through the courtyards, to the side with the river.
+here: Phew! That was a lot of gates. This fort is made to keep everybody out. Except squirrels!
+story: Emperors lived in this fort. One was called Jahangir, and he had an idea. What if somebody is treated badly, and nobody listens? So he had a long chain made, all of gold, with sixty bells on it! It hung from the fort, right down to the river. Anybody could come and shake it. Ting-a-ling! Then the emperor knew: somebody needs help.
+story2: Later, his son Shah Jahan was emperor. He built the Taj Mahal, for his wife. But when he was old and ill, his sons fought about who'd be next. One of them won. And he locked his own father up, in here, for eight years! But his daughter Jahanara stayed, and looked after him. And from this side of the fort, he could still see the Taj Mahal.
+b1: The emperor had a golden chain, with sixty bells. Anybody could shake it, and ask for help!
+b2: Later, another emperor was locked up in here. But he could still see the Taj Mahal.
+b3: Ghanti means bell. Ting-a-ling!
+spot: Look out, past the walls, and along the river. Can you find something white, far, far away?
+sbtn: I see it!
+scap: Look along the river, to the left or to the right of the tower.
+spotted: The Taj Mahal! It looks tiny from here. Hold up your thumb. Can you hide it?
+q: What happened when somebody shook the chain?
+opts: 🚪 The gate fell off | *👂 The emperor knew somebody needed help | ❄️ It snowed
+do: Now you're the ruler! Your grown-up shakes the golden chain: ting-a-ling! Then they tell you something that isn't fair. Maybe: somebody ate my last biscuit! You listen. And then you decide: what would be fair? Then swap!
+cbtn: That's fair!
+cpose: think
+fact: That was very fair! In Hindi, a bell is ghanti. Say it with me: GHUN-tee!
+pose: Photo time! Reach up high, and pull the golden chain with both hands. And open your mouth: ting-a-ling!
+ask: What's something that isn't fair? What could we do about it?
+back: Do you remember what was on the golden chain? Sixty bells!
+ans: Spot it: the Taj Mahal, about two kilometres away, across the bend of the river. | Challenge: start with something silly. Any answer that your child can explain is a good one.
+quizq: How many bells were on the emperor's golden chain?
+quiza: Sixty.
+hist: Jahangir describes the chain in his own memoirs, as the first order he gave in 1605. Nobody can say how often it was really used. Akbar, his father, built the red fort; Shah Jahan added the white palaces. | His son Aurangzeb took power in 1658 and had two of his brothers killed: we leave that out for the children. Shah Jahan died here in 1666 and was taken to the Taj Mahal by boat. | The huge stone bowl in front of the red palace is called Jahangir's bath.
+
+@baby
+name: The Empress's Jewel Box
+es: Itimad-ud-Daulah, the “Baby Taj”
+short: Baby Taj
+stamp: COIN MAKER
+icon: 🪙
+did: Made a coin like the empress's
+area: river
+ll: 27.1928, 78.0311
+r: 150
+gq: Tomb of I'timad-ud-Daulah, Agra
+where: In the garden of Itimad-ud-Daulah, on the other side of the river from the fort. You need a ticket. Taxi drivers know it as the Baby Taj. Stand close to one of the white walls with patterns.
+more: Shoes come off, or go into covers, on the platform. Look, but don't touch the walls. The river side has a wall with a drop behind it. The story is about a mum and dad who died. It's told gently.
+see: A small white building with a short, round tower at each corner | Walls covered all over in brown, yellow and grey patterns
+wrong: A big red building with white patterns? That's one of the gates. Go into the garden, to the small white building in the middle.
+here: Ooh, look at all those patterns! Somebody forgot to stop. I like it!
+story: It looks like a jewel box! But it's a tomb, a special place for people who have died. And an empress had it built. Her name was Nur Jahan. That means: light of the world!
+story2: Her mum and dad came here from Persia. Today, that's called Iran. It was a very long journey, and Nur Jahan was born on the way! Later, she married the emperor, Jahangir. In those days, emperors made all the rules. But Nur Jahan helped to rule, too. Her name was even on the coins! When her mum and dad died, she was very sad. So she built them this, all in white stone, with colourful stones set into it. That was quite new! And a few years later, another emperor built something white. It's a lot bigger. The Taj Mahal!
+b1: An empress had this built. Her name means: light of the world!
+b2: She helped to rule, and her name was on the coins! She built this for her mum and dad.
+b3: Nur means light. That's worth more than gold!
+spot: Look closely at the patterns on the walls. Can you find a vase, a cup, or a tall pointy tree?
+sbtn: I found one!
+scap: Look at the big panels next to the arches.
+spotted: Well done! It's like a garden party that never ends. I'd bring the nuts.
+q: Who had this built?
+opts: 🧌 A giant | 🐿️ A very rich squirrel | *👸 An empress
+do: Now make a coin! Curl your finger and thumb into a little circle. That's your coin. Hold it up to your grown-up. What should it say about them? Choose something they're really good at! Then they make a coin for you.
+cbtn: Our coins are ready!
+cpose: encourage
+fact: That's worth more than gold! Nur means light. Say it with me: NOOR!
+pose: Photo time! Be the face on a coin. Turn sideways, put your chin up, and look very important!
+ask: If you could make one rule for everybody, what would it be?
+back: Do you remember where the empress's name was? On the coins!
+ans: Spot it: vases, cups, fruit, and dark pointed trees called cypresses, made of coloured stone. | Challenge: “best pancake maker” is a perfectly good coin.
+quizq: What was the name of the empress whose name was on the coins?
+quiza: Nur Jahan, light of the world.
+hist: It was built between 1622 and 1628. Her father, Mirza Ghiyas Beg, became the emperor's chief minister; Itimad-ud-Daulah, pillar of the state, was his title. It's often called the first Mughal tomb covered entirely in white marble with so much stone inlay. | Nur Jahan was also Mumtaz Mahal's aunt. The coins carried her name, not her face. | She was a famous shot and hunted tigers from the back of an elephant: we leave that out for the children.
+
+@sik
+name: The Emperor Who Loved Stories
+es: Akbar's Tomb, Sikandra
+short: Akbar's Tomb
+stamp: STORY KEEPER
+icon: 📖
+did: Told a story fit for an emperor
+area: out
+ll: 27.2192, 77.9504
+r: 190
+gq: Akbar's Tomb, Sikandra, Agra
+where: In the garden of Akbar's Tomb at Sikandra, about 10 km from the middle of Agra. You need a ticket. Stop on the wide path, just after the big gate, and turn round to look at it.
+more: Antelopes live on the grass, and there can be monkeys, too. Don't feed or touch any of them, and keep food in the bag. The story is about somebody who has died. It's told gently.
+see: A huge red gate covered in patterns, with white towers on top | A very wide stone path, with grass on both sides
+wrong: A ruined gate with trees around it? There are four gates. Come back to the big one where you bought your ticket.
+here: Shh, look at the grass! Can you see somebody with four legs? We share this garden. They get the grass, and I get the trees.
+story: This garden belongs to an emperor called Akbar. He's buried here. Akbar was only thirteen when he became emperor! And here's a surprise. He couldn't read. But he loved books! So in the evenings, somebody read to him. He had thousands of books, and he listened, and listened.
+story2: And he was very curious. In his land, people believed different things. There were Muslims, like him, and Hindus, and Christians, and Jains, and many more. So Akbar invited them all. They sat down together, and he asked them lots of questions. What do you believe? And why? He wanted people to get on with each other. When he died, his son Jahangir finished this tomb. And today, antelopes live in the emperor's garden. I think he'd like that!
+b1: Akbar was only thirteen when he became emperor. He couldn't read, but he loved books!
+b2: He asked everybody lots of questions: what do you believe? And why?
+b3: Kahani means story. What a storyteller!
+spot: Look right up at the top of the big gate. What can you see on the corners?
+sbtn: I can see them!
+scap: Look at the roof, on the left and on the right.
+spotted: Four white towers! The Taj Mahal has four white towers, too. But this gate had them first.
+q: How did Akbar enjoy his books?
+opts: *👂 Somebody read to him | 😋 He ate them | 🛏️ He used them as pillows
+do: Now tell your grown-up a story! It needs an emperor, a squirrel, and something that goes wrong. Your grown-up listens, just like Akbar. Then they tell it back to you. Did they remember everything?
+cbtn: The end!
+cpose: talk
+fact: What a storyteller! In Hindi, a story is kahani. Say it with me: kuh-HAH-nee!
+pose: Photo time! Be an antelope. Put two fingers up on your head, for your horns. Now stand very still, and listen!
+ask: What's the best story anybody ever read to you?
+back: Do you remember what the emperor couldn't do? Read!
+ans: Spot it: four white towers, one on each corner of the gate. | Challenge: when you tell it back, leave something out on purpose. Does your child notice?
+quizq: How old was Akbar when he became emperor?
+quiza: Only thirteen.
+hist: Akbar ruled from 1556 to 1605. Why he never learned to read isn't known; some people today think he may have been dyslexic. His talks between religions were held at Fatehpur Sikri. | The tomb was finished around 1613, about twenty years before the Taj Mahal was begun. The tops of the gate's towers were broken later, and rebuilt by 1905. | The antelopes are blackbuck: grown-up males are dark with long twisted horns, females and young ones are light brown.
+
+@fat
+name: The Giant Board Game
+es: Fatehpur Sikri
+short: Fatehpur Sikri
+stamp: GAME PLAYER
+icon: 🎲
+did: Played on an emperor's giant board
+area: out
+ll: 27.0973, 77.6663
+r: 230
+gq: Fatehpur Sikri, Jodha Bai Palace
+where: In the palaces of Fatehpur Sikri, about 40 km from Agra. You need a ticket. Go to the big open courtyard next to the building with five floors. Look for a large cross with squares, marked on the ground.
+more: There's very little shade, and the stones get hot. The pool in the courtyard has open edges. Don't climb on anything.
+see: A red building with lots of pillars, and floors that get smaller towards the top | A wide stone courtyard with a big cross marked on the ground
+wrong: A huge gate at the top of very steep steps? That's the mosque, next door. The palaces have their own entrance, with a ticket office.
+here: Hello? Hellooo! Nobody's home. A whole palace, and nobody in it. Except us!
+story: An emperor called Akbar had nearly everything. But he didn't have a son, and he wished for one so much. So he visited a holy man on this hill, called Salim. And Salim said: you'll have a son! And it came true! Akbar was so happy that he called the baby Salim, too. And he built a whole new city, right here!
+story2: Now look at the ground. Can you see the big cross, with squares? That's a board game, called pachisi. People say that Akbar played it with real people, instead of pieces! They had to walk from square to square. But after only about fourteen years, he moved away. Maybe there wasn't enough water. Maybe he had to go and fight, far away. And the palaces have been empty for hundreds of years.
+b1: Akbar wished for a son. And when it came true, he built a whole new city!
+b2: The big cross is a board game. People say he played it with real people!
+b3: Khel means game. Good game!
+spot: Look for the building with lots of pillars, and no walls. What happens to the floors, from the bottom to the top?
+sbtn: I know!
+scap: Start at the bottom, and go up, floor by floor.
+spotted: They get smaller and smaller! Right at the top, there's only room for one emperor. And one squirrel.
+q: Who were the pieces in the giant game, people say?
+opts: 🥥 Coconuts | *🧍 Real people | 🐘 Elephants on tiptoe
+do: Now you're the piece! Stand next to the board. Your grown-up holds up some fingers. That's how many steps you take. Forwards, or sideways, you choose! After three turns, stop. Now your grown-up is the piece. Where will you send them?
+cbtn: Good game!
+cpose: celebrate
+fact: Good game! In Hindi, a game is khel. Say it with me: KAYL!
+pose: Photo time! Stand as still as a piece on a board. Put one hand on your hip. Whose turn is it?
+ask: If you built a new city, what would it need first?
+back: Do you remember what was drawn on the ground in the empty palace? A giant game!
+ans: Spot it: each of the five floors is smaller than the one below, with just a tiny pavilion at the top. | Challenge: keep well away from the pool.
+quizq: What is the big cross on the ground at Fatehpur Sikri?
+quiza: A giant board game, called pachisi.
+hist: Akbar lived here from about 1571 to 1585. The baby became the emperor Jahangir. Before him, twin boys had died: we leave that out for the children. Historians still argue about why Akbar left. | Sheikh Salim Chishti's white tomb is in the mosque next door, and people still come to make wishes: cover your shoulders and knees there. | Pachisi is the game that Ludo comes from. That Akbar played with people as pieces is a well-known story, not a proven fact. It isn't even certain that the board was here in his time.
+
+@yum
+name: Something Yummy
+es: Something Indian to eat or drink, anywhere
+short: Something yummy
+stamp: TASTE EXPLORER
+icon: 😋
+did: Ordered something yummy in Hindi
+area: any
+skip: Not hungry? Skip this stop
+where: Any sweet shop, café or restaurant, whenever you're hungry. Agra is famous for petha. No petha? Choose anything Indian that your child hasn't tried before.
+more: Petha is very sweet, and some kinds have nuts in them: ask first if your child has an allergy. For other food, ask for it not spicy. Be careful with ice and tap water. Don't take any food into the Taj Mahal: it isn't allowed.
+see: Petha: shiny white or yellow pieces, in a box or on a tray | Or something else Indian that your child hasn't tried before
+here: My tummy is rumbling! And it knows exactly what it wants. What can you smell?
+story: Agra has its very own sweet. It's called petha! It looks like a lump of ice, or a little white stone. But guess what it's made of. A vegetable! It's a huge gourd, a bit like a pumpkin. You cut it into pieces, and cook it in sugar, until you can nearly see through it.
+story2: And there's a story about it. People say that the emperor's cooks invented it, when he was building the Taj Mahal. A sweet as white as his white stone! Is it true? Probably not. There are cookbooks from that time, and they don't say one word about petha! But it's a good story. And today there's yellow petha, and pink petha, and even chocolate petha! Not in the mood for petha? That's fine. So, what are you going to try?
+b1: Petha looks like a lump of ice. But it's made of a vegetable!
+b2: Did the emperor's cooks invent it? Probably not. But it's a good story!
+b3: Meetha means sweet. Petha is meetha!
+spot: What did you choose? Tap it! Then look closely. What colour is it? And what happens when you hold it up to the light?
+food: petha=Petha | lassi=Lassi | sam=Samosa | dal=Dalmoth
+spotted: If it's petha, the light shines through a little bit, like a window! If it's something else, did you find a spice, or a seed?
+do: Now order it, all by yourself! Say: ek petha, please! Ek means one. It sounds like this: ake. And when you get it, say: shukriya! SHOOK-ree-yah. That means thank you.
+solo: 1
+cbtn: I ordered it!
+cpose: encourage
+fact: Was it sweet? Then say: meetha! That means sweet. Petha is meetha. It rhymes! Say it with me: MEE-tah!
+pose: Photo time! Hold up what you're trying, and show me your yummiest face!
+ask: Which vegetable would you turn into a sweet?
+back: Do you remember what petha is made of? A vegetable!
+ans: Spot it: every answer is right. White petha lets a little light through. | Challenge: “ek” sounds like “ake”. Petha is often sold by weight, so the shopkeeper may smile. Already ordered? Your child can say thank you, or order one more thing.
+quizq: What is petha made of?
+quiza: A vegetable: a huge gourd, a bit like a pumpkin.
+hist: The vegetable is ash gourd, also called winter melon or white pumpkin. The pieces are first soaked in lime water, so that they stay firm. That's the mineral lime, not the fruit. | Petha made in Agra has a protected name. | Agra's savoury snack is dalmoth: it's crunchy, and can be spicy.
