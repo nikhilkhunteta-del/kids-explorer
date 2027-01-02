@@ -1,93 +1,113 @@
 'use strict';
 /* if anything goes wrong on a real phone, say so on the screen instead of showing nothing */
-addEventListener('error',e=>{if(!e.message)return;let d=document.getElementById('err');if(!d){d=document.createElement('p');d.id='err';document.body.append(d);}d.textContent='Something went wrong. Please send Claude a screenshot: '+e.message+' ('+(e.lineno||'')+')';});
-/* Calls from the past, Trafalgar Square. Tom rings from 1805; the child looks around, and rings back.
-   start > quiet > ring1 > c1 > hunt1 > dial1 > c2a (asks) > c2b (cut off) > hunt2 > dial2 (no answer) > ring2 > c3a (asks) > c3b > silence > ring3 > c4 > photo > end */
-const app=document.getElementById('app'),$=q=>app.querySelector(q),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='kids-8-12-calls';
-const NEW=()=>({v:'start',at:''});let S=NEW();
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));for(const k of['charge','missions','dares','story'])for(const e of['','-pics','-pic'])localStorage.removeItem('kids-8-12-'+k+e);}catch(e){}
+const oops=m=>{let d=document.getElementById('err');if(!d){d=document.createElement('p');d.id='err';document.body.append(d);}d.textContent='Something went wrong. Please send Claude a screenshot: '+m;};
+addEventListener('error',e=>{if(e.message)oops(e.message+' ('+(e.lineno||'')+')');});addEventListener('unhandledrejection',e=>oops(e.reason&&e.reason.message||e.reason));
+/* start (grown-up) > name > home (the book, as pages) > stop: ask > a (story) > look > b (story) > make > done > home; also lie, book.
+   One page per stop: it starts empty, and the child fills it. Nothing is locked. */
+const app=document.getElementById('app'),$=q=>app.querySelector(q),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='kids-8-12-book';
+const NEW=()=>({v:'start',id:'',name:'',date:'',cover:'',at:{},lie:{},n:0,read:0});let S=NEW();
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));for(const k of['charge','missions','dares','story','calls'])for(const e of['','-pics','-pic'])localStorage.removeItem('kids-8-12-'+k+e);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-const TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
-const big=(t,a,x='')=>`<button class="big" data-a="${a}" ${x}>${t}</button>`,lnk=(t,a,x='')=>`<button class="lnk" data-a="${a}" ${x}>${t}</button>`,lnks=(...l)=>`<div class="lnks">${l.filter(Boolean).join('')}</div>`;
-const card=(src,cap,pos='50% 50%',c='')=>`<button class="ph ${c}" data-a="zoom" data-src="${src}" aria-label="See the whole picture: ${esc(cap)}"><img src="${src}" alt="${esc(cap)}" style="object-position:${pos}"><span>${esc(cap)}</span></button>`;
-const snap=(t,c)=>`<label class="${c}">${c==='big'?CAM:''}<b>${t}</b><input type="file" accept="image/*" capture="environment"></label>`;
-/* sounds, made in the page */
-let AC=null;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}return AC;};
-function tone(f,at,len,vol=.18,type='sine'){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(c.destination);o.start(t);o.stop(t+len+.05);}
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}},ding=()=>{tone(880,0,.5);tone(1320,.12,.7);},nope=()=>{tone(200,0,.25);buzz(40);},ping=()=>{tone(1180,0,.18,.09);tone(1570,.09,.22,.07);};
-/* timers of this screen only */
-let TM=[];const later=(f,ms)=>TM.push(setTimeout(f,ms)),every=(f,ms)=>TM.push(setInterval(f,ms));
-/* keep the screen on, or a waiting call would never ring */
-let WL=null;const awake=()=>{try{navigator.wakeLock&&!WL&&navigator.wakeLock.request('screen').then(w=>{WL=w;w.onrelease=()=>{WL=null;};},()=>{});}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.v!=='start'&&S.v!=='end')awake();});
-/* the next call comes by the clock, so a phone that pauses the page catches up; a tap brings it at once */
-const soon=(v,ms)=>{const d=Date.now()+ms,from=S.v;every(()=>{if(Date.now()>=d&&S.v===from)go(v);},250);};
-const ringing=()=>{const r=()=>{for(const a of[0,.45]){tone(440,a,.38,.16);tone(480,a,.38,.16);}buzz([400,150,400]);};r();every(r,2400);},dialling=()=>{const r=()=>{tone(400,0,.4,.07);tone(450,0,.4,.07);tone(400,.6,.4,.07);tone(450,.6,.4,.07);};r();every(r,2200);},dead=()=>{for(let i=0;i<4;i++)tone(480,i*.5,.25,.06);};
-/* one sound player for everything: a phone lets it speak later because the first tap started it */
-const AU=new Audio();let CUR='';AU.preload='auto';
-const src=id=>`audio/${id}.mp3?7`;
-function hush(){AU.onended=AU.ontimeupdate=AU.onerror=null;AU.pause();}
-function say(id,done){hush();CUR=id;AU.src=src(id);AU.muted=false;KN=0;let last=-1;const C=CLIPS[id];
-  AU.ontimeupdate=()=>{const t=TIMES[id];let k=0;while(k+1<t.length&&AU.currentTime>=t[k+1]-.1)k++;if(k!==last){last=k;show(C[k][3],C[k][4]);KN=k;upto();}};
-  AU.onended=()=>done();AU.onerror=()=>{KN=99;S.read=1;words(id);const b=$('.acts');if(b&&!$('.opts'))b.innerHTML=big('Go on','skip');};show(C[0][3],C[0][4]);words(id);AU.play().catch(()=>{});}
-function show(s,pos){const b=$('.bg');if(!b||b.dataset.src===s+pos)return;b.dataset.src=s+pos;const o=[...b.children],n=document.createElement('img');n.src=s;n.alt='';n.style.objectPosition=pos;n.className='in';b.append(n);setTimeout(()=>o.forEach(x=>x.remove()),900);}
-/* the words appear as he says them, so that nothing is given away */
-let KN=0;const upto=()=>{const w=$('.says');if(!w)return;[...w.children].forEach((e,i)=>{e.hidden=i>KN;e.classList.toggle('now',i===KN);});w.scrollTop=w.scrollHeight;};
-function words(id){const w=$('.says');if(!w)return;w.hidden=!S.read;w.innerHTML=CLIPS[id].map((l,k)=>`<p data-k="${id+k}">${esc(l[0])}</p>`).join('');upto();const r=$('#rt');if(r)r.textContent=S.read?'Hide the words':'Show the words';}
-/* screens */
-const call=(name,sub,body,acts)=>{app.innerHTML=`<div class="call"><div class="bg"></div><div class="who"><p id="st">${sub}</p><h1>${name}</h1></div><div class="mid">${body}</div><div class="acts">${acts}</div></div>`;};
-const page=(main,act)=>{app.innerHTML=`<div class="main">${main}</div>${act?`<div class="act">${act}</div>`:''}`;};
-const clock=()=>{let s=CALL;const f=()=>{const e=$('#st');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};f();every(()=>{s++;CALL=s;f();},1000);};let CALL=0;
-const hang=`<div class="says" hidden></div>`,hangB=`<button class="end" data-a="hang" aria-label="Hang up">${TEL}</button><button class="lnk" id="rt" data-a="read">Show the words</button>`;
-const incoming=(name,next,bg)=>{call(name,name==='Tom'?'HMS Victory, 1805':'Incoming call','',`<div class="pair"><button class="no" data-a="decline" data-v="${S.v}"><i>${TEL}</i>Not now</button><button class="yes" data-a="go" data-v="${next}"><i>${TEL}</i>Answer</button></div>`);if(bg)show(...bg);CALL=0;ringing();};
-const talk=(id,next,name='Tom')=>{call(name,'0:00',hang,hangB);clock();say(id,()=>go(next));};
-/* Tom asks, the child taps */
-function ask(id){const q=ASK[id];call('Tom','0:00',hang,hangB);clock();const opts=()=>{$('.acts').innerHTML=`<div class="opts ${q.pick.length>2?'one':'two'}">${q.pick.map((t,i)=>`<button data-a="pick" data-n="${i}" data-q="${id}">${t}</button>`).join('')}</div>`;};say(id,opts);later(()=>{if(!$('.opts'))opts();},12000);}
-function hunt(v){const h=HUNT[v],c=S.clue===v;app.innerHTML=`<div class="hunt"><div class="bg"><img src="${h.back}" alt="" style="object-position:${h.pos}"></div><div class="task"><h1>${h.t}</h1><p>${c?h.clue:h.n}</p>${c?card(h.pic,'Tap to zoom','50% 30%','low'):''}</div><div class="acts"><button class="yes wide" data-a="go" data-v="${v==='hunt1'?'dial1':'dial2'}"><i>${TEL}</i>${h.btn}</button>${c?'':lnk('I need a clue','clue')}</div></div>`;}
-const V={
- start(){S.at='';page(`<div class="hero"><img src="${T}traf-2.jpg" alt="Nelson’s Column and a lion"><div><p class="kick">Test page · For the grown-up</p><h1>Trafalgar Square</h1><p class="say">London</p></div></div><p class="say">Stand in the square, near the big column. Turn the sound up. Then tap the button, give them the phone, and say nothing.</p><p class="sub">Somebody is going to ring them.</p>
-  <details><summary>What's going to happen?</summary><p>A boy called Tom rings from 1805. He needs your child to look around the square for him, and ring him back. It takes about ten minutes, with about two and a half minutes of listening.</p><p>Tom is invented. What he tells them is true. It's the story of a battle, and Nelson dies in it. There's nothing gory.</p><p>Headphones work too, and help if the square is noisy. Stay on the square, away from the traffic.</p><p>At home, ask for a clue each time: you'll get a picture to look at.</p><p>It's a computer voice, just for this test.</p></details>
-  <details><summary>Who made the pictures</summary>${[['Nelson’s Column, statue, lions','see the London Big Sights credits'],['Napoleon, 1812','Jacques-Louis David, public domain'],['Nelson, about 1800','Lemuel Francis Abbott, public domain'],['The Battle of Trafalgar, 1822 to 1824','J. M. W. Turner, public domain'],['The bronze picture by J. E. Carew','photo by Eluveitie, CC BY-SA 3.0, Wikimedia Commons (cropped)']].map(c=>`<p><b>${c[0]}:</b> ${c[1]}.</p>`).join('')}</details>`,big('Start, and give them the phone','begin'));},
- quiet(){const t=()=>new Date().toTimeString().slice(0,5);app.innerHTML=`<div class="hunt lock" data-a="now" data-v="ring1"><div class="bg"><img src="${HUNT.hunt1.back}" alt="" style="object-position:30% 30%"></div><p class="time" id="tm">${t()}</p><p>Trafalgar Square, London</p></div>`;soon('ring1',3000);},
- ring1(){incoming('Unknown number','c1',[HUNT.hunt1.back,'30% 30%']);},
- c1(){talk('c1','hunt1','Unknown number');},
- hunt1(){hunt('hunt1');},
- dial1(){call('Tom','Calling…','','');show('img/battle.jpg','55% 50%');dialling();later(()=>go('c2a'),3600);},
- c2a(){ask('c2a');},
- c2b(){talk('c2b','cut');},
- cut(){call('Tom','Call lost','','');show('img/battle.jpg','55% 50%');dead();buzz([300,100,300]);later(()=>go('hunt2'),3200);},
- hunt2(){hunt('hunt2');},
- dial2(){call('Tom','Calling…','','');show('img/battle.jpg','55% 50%');dialling();later(()=>go('noans'),7000);},
- noans(){app.innerHTML=`<div class="hunt"><div class="bg"><img src="${HUNT.hunt2.back}" alt="" style="object-position:50% 100%"></div><div class="task"><h1>${SAILOR.t}</h1><p>${SAILOR.n}</p></div><div class="acts">${big('Found him','found')}</div></div>`;dead();soon('ring2',22000);},
- ring2(){incoming('Tom','c3a',['img/battle.jpg','55% 50%']);},
- c3a(){ask('c3a');},
- c3b(){talk('c3b','still');},
- still(){app.innerHTML=`<div class="hunt lock" data-a="now" data-v="ring3"><div class="bg"><img src="img/battle.jpg" alt="" style="object-position:10% 50%"></div><div class="task"><h1>The line has gone quiet.</h1><p>Wait for Tom.</p></div></div>`;soon('ring3',5000);},
- ring3(){incoming('Tom','c4',['img/battle.jpg','10% 50%']);},
- c4(){talk('c4','photo');},
- missed(){app.innerHTML=`<div class="black"><h2>Missed call</h2><p>${S.from==='ring1'?'Unknown number':'Tom'}</p><button class="yes wide" data-a="go" data-v="${({ring1:'c1',ring2:'c3a',ring3:'c4'})[S.from]||'c1'}"><i>${TEL}</i>Call back</button></div>`;},
- photo(){page(`${PIC?`<img class="shot" src="${PIC}" alt="Your photo">`:card(T+'traf-close.jpg','Nelson, up there','50% 30%','tall')}<h1>${PIC?'Tom would love that.':'A picture for Tom'}</h1><p class="say">${PIC?'':'You, with Nelson up there behind you. '}And ask the oldest person here: is there still a king?</p>`,PIC?big('Done','finish')+snap('Take it again','lnk'):snap('Take the picture','big')+lnk('Skip the picture','finish'));},
- end(){page(`${PIC?`<img class="shot" src="${PIC}" alt="Your photo">`:card('img/battle.jpg','The Battle of Trafalgar','55% 50%','mid')}<h1>Was it true?</h1><p class="say">Tom isn't real. But there were 42 boys on that ship, and the youngest was about 12. And what he told you about the battle is true.</p><div class="look"><p class="kick">For the walk: test a grown-up</p>${QUIZ.map(q=>`<p class="qa"><b>${esc(q[0])}</b><br>${esc(q[1])}</p>`).join('')}</div><details><summary>For the grown-up: what to tell Claude</summary><p>1. What did their face do when it rang?</p><p>2. Did they talk to Tom? Did they want to ring him back?</p><p>3. Ask in an hour: who was Nelson, and why is he up there?</p><p>4. Was anything hard to follow, too long, or too sad?</p></details>`,big('From the beginning','begin')+lnk('Clear everything on this phone','zero'));}
+const st=()=>STOPS.find(s=>s.id===S.id),me=()=>S.at[S.id]=S.at[S.id]||{step:'ask',pics:[],title:''},isDone=id=>id==='lie'?!!S.lie.done:!!(S.at[id]||{}).done,nm=()=>S.name.trim();
+const svg=(d,x='')=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" ${x}>${d}</svg>`;
+const CAM=svg('<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>'),PLAY=svg('<path d="M6 3l15 9-15 9z" fill="currentColor"/>'),PAUSE=svg('<path d="M8 4v16M16 4v16" stroke-width="5" stroke-linecap="butt"/>'),BACK=svg('<path d="M15 4l-8 8 8 8" stroke-width="2.6"/>'),PEN=svg('<path d="M4 20l1-5L16 4l4 4L9 19z"/>');
+const big=(t,a,x='',c='')=>`<button class="big ${c}" data-a="${a}" ${x}>${t}</button>`,lnk=(t,a,x='')=>`<button class="lnk" data-a="${a}" ${x}>${t}</button>`,lnks=(...l)=>`<div class="lnks">${l.filter(Boolean).join('')}</div>`;
+const cam=(k,inner,c,roll)=>`<label class="${c}">${inner}<input type="file" accept="image/*" ${roll?'':'capture="environment"'} data-k="${k}"></label>`;
+const pic=p=>PICS[p]||p;
+const page=(title,main,act,keep)=>{const y=keep&&$('.main')?$('.main').scrollTop:0;app.innerHTML=`${title===null?'':`<div class="top"><button data-a="back" aria-label="Back">${BACK}</button>${title}</div>`}<div class="main">${main}</div>${act?`<div class="act">${act}</div>`:''}`;$('.main').scrollTop=y;};
+/* keep the screen on while the story plays */
+let WL=null;const awake=on=>{try{if(on&&navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(w=>{WL=w;w.onrelease=()=>{WL=null;};},()=>{});if(!on&&WL){WL.release().catch(()=>{});WL=null;}}catch(e){}};
+/* one sound player for everything */
+const AU=new Audio();AU.preload='auto';let CUR='';
+const hush=()=>{AU.ontimeupdate=AU.onended=AU.onerror=AU.onplay=AU.onpause=null;AU.pause();CUR='';awake(0);};
+/* ---------- the story on the page ---------- */
+function tell(k){const s=st(),L=s[k],id=s.id+'-'+k,T0=TIMES[id],len=T0[T0.length-1];
+  page(esc(s.name),`<figure class="ph fr" id="pc"></figure><p class="cap" id="cp"></p>${k==='a'?'<p class="say">Listen, and look at the real thing.</p>':''}<div class="bar"><i></i></div><div class="words" ${S.read?'':'hidden'}>${L.map(l=>`<p hidden>${esc(l[0])}</p>`).join('')}</div>`,
+   `<button class="big q" data-a="pp" id="pp">${PAUSE}Pause</button>${lnks(lnk('Back 10 seconds','b10'),lnk(S.read?'Hide the words':'Show the words','read'),lnk('Skip','nx'))}`);
+  let last=-1;const at=t=>{let i=0;while(i+2<T0.length&&t>=T0[i+1]-.1)i++;if(i===last)return;last=i;show(L[i]);[...$('.words').children].forEach((p,j)=>{p.hidden=j>i;p.classList.toggle('now',j===i);});};
+  at(0);if(CUR!==id){CUR=id;AU.src=`audio/${id}.mp3?8`;}
+  AU.ontimeupdate=()=>{at(AU.currentTime);const b=$('.bar i');if(b)b.style.width=Math.min(100,AU.currentTime/len*100)+'%';};
+  AU.onplay=AU.onpause=()=>{const b=$('#pp');if(b)b.innerHTML=AU.paused?PLAY+'Play':PAUSE+'Pause';awake(!AU.paused);};
+  AU.onended=()=>step(k==='a'?'look':'make');
+  AU.onerror=()=>{S.read=1;const w=$('.words');if(w){w.hidden=false;[...w.children].forEach(p=>{p.hidden=false;p.className='now';});}const a=$('.act');if(a)a.innerHTML=big('Go on','nx');};
+  AU.play().catch(()=>{const b=$('#pp');if(b)b.innerHTML=PLAY+'Play';});}
+function show(l){const f=$('#pc'),src=pic(l[1]),key=src+l[3];if(!f||f.dataset.k===key)return;f.dataset.k=key;f.innerHTML=`<img class="in" src="${src}" alt="${esc(l[2])}" style="object-position:${l[3]}">`;$('#cp').textContent=l[2];}
+/* ---------- a stop: one page that fills up ---------- */
+const ringSize=t=>{const n=[...hiero(t)].length||1;return Math.max(15,Math.min(50,Math.floor((Math.min(innerWidth,520)-130)/n/1.05)));};
+const ring=()=>nm()&&hiero(nm())?`<div class="ring" style="--s:${ringSize(nm())}px" role="img" aria-label="${esc(nm())} in hieroglyphs">${hiero(nm())}</div>`:'';
+const abc=()=>`<details><summary>All the letters, for a secret message</summary><div class="abc">${SIGNS.map(([a,h])=>`<div><i>${h}</i>${[...a].join(' ')}</div>`).join('')}</div><p class="sub">This is how visitors write their names. The real Egyptians had no exact letters for some of our sounds.</p></details>`;
+const STEP={
+ ask(s){const t=Math.round((TIMES[s.id+'-a'].at(-1))/5)*5;page(esc(s.name),`${s.paper?`<div class="e fr sm">Your name in hieroglyphs goes here</div>`:''}<div class="e fr ${s.paper?'sm':''}">Your photo goes here</div><h1 class="q1">${esc(s.q)}</h1><p class="sub">${esc(s.where)}</p>`,`${big(PLAY+`Listen, ${t} seconds`,'step','data-v="a"')}`);},
+ a(){tell('a');},
+ look(s){page(esc(s.name),`<h1 class="q1" style="margin-top:4vh">${esc(s.look.t)}</h1><p class="say">${esc(s.look.n)}</p>${me().clue?`<button class="ph fr" data-a="zoom" data-src="${s.look.pic}"><img src="${s.look.pic}" alt="${esc(s.look.cap)}" style="object-position:50% 30%"></button><p class="cap">${esc(s.look.cap)}. Tap it to make it bigger.</p>`:''}`,`${big(s.look.btn,'step','data-v="b"')}${lnks(me().clue?'':lnk('I can’t find it','clue'),lnk('Hear the story again','step','data-v="a"'))}`);},
+ b(){tell('b');},
+ async make(s){const m=me(),P=[];for(const k of m.pics){const b=await get(k);if(b)P.push([k,URL.createObjectURL(b)]);}const pb=s.paper&&m.paper?await get(s.id+'-paper'):null;if(S.v!=='stop'||S.id!==s.id||m.step!=='make')return;
+  const needP=s.paper&&!pb,lit=x=>x?'lit':'';
+  const paper=!s.paper?'':pb?`<div class="ph"><img src="${URL.createObjectURL(pb)}" alt="Your name in hieroglyphs" style="max-height:30vh;object-fit:contain;background:#fff"></div><div class="lnks">${lnk('Do my name again','nopaper')}</div>`
+   :`<div class="box"><h2>Your name, like a king’s</h2><div id="rg">${ring()||'Type your name, and see it in hieroglyphs.'}</div><input class="field" id="nm" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off" value="${esc(S.name)}"><p>Copy it onto paper, with the ring round it.</p>${cam('paper',CAM+'Take a picture of my paper','big')}<button class="big q o" data-a="pad">${PEN}No paper? Write it here</button></div>`;
+  const pics=P.length?`<div class="pics n${P.length}">${P.map(([k,u],i)=>`<div class="ph"><img src="${u}" alt="Your photo ${i+1}"><button data-a="rm" data-k="${k}" aria-label="Take this photo out">✕</button></div>`).join('')}</div>${P.length<3?`<div class="lnks">${cam('new','Add another photo','lnk')}${cam('new','Pick one from the phone','lnk',1)}</div>`:''}`
+   :`${cam('new',`${CAM}<span>${esc(s.photo)}</span>`,`e fr ${lit(!needP)}`)}<div class="lnks">${cam('new','Pick one from the phone','lnk',1)}</div>${s.alt?`<p class="sub" style="text-align:center;margin-top:-10px">${esc(s.alt)}</p>`:''}`;
+  page(esc(s.name),`${paper}${paper&&needP?abc():''}${pics}<textarea class="ttl ${lit(P.length&&!m.title)}" id="tt" rows="${m.title?2:1}" maxlength="60" placeholder="Give your page a title" aria-label="The title of your page" autocomplete="off">${esc(m.title)}</textarea>`,`${big('Finish my page','finish')}${lnks(lnk('Hear the story again','step','data-v="a"'))}`,1);},
+ async done(s){page(esc(s.name),`<div class="sheets"><img id="sh" alt="Your finished page"></div>`,`${big(me().done?'Back to my book':'Put it in my book','stick')}${lnks(lnk('Change something','step','data-v="make"'))}`);const p=await pageOf(s.id,S),e=$('#sh');if(e)e.src=p.url;}
 };
-let PIC='';try{PIC=localStorage.getItem(KEY+'-pic')||'';}catch(e){}
-function shrink(f){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);PIC=c.toDataURL('image/jpeg',.8);try{localStorage.setItem(KEY+'-pic',PIC);}catch(e){}URL.revokeObjectURL(u);ding();render();};im.onerror=()=>URL.revokeObjectURL(u);im.src=u;}
-function render(){TM.forEach(clearTimeout);TM=[];hush();buzz(0);(V[S.v]||V.start)();save();}
-function go(v){const a=S.v;S.v=v;if(a==='start'&&v!=='start')try{history.pushState({},'');}catch(e){}render();}
-addEventListener('popstate',()=>{const z=document.getElementById('zoom');if(z){z.remove();return;}S.v='start';render();});
+function step(v){hush();me().step=v;save();STEP[v](st());}
+/* writing with a finger */
+function pad(){hush();page('Write your name',`${ring()}<canvas id="pad" class="paper" width="1050" height="560" aria-label="Squared paper. Write with your finger."></canvas><p class="sub">Use your finger. Don’t forget the ring!</p>`,`${big('Stick it in','padok')}${lnks(lnk('Start again','padno'),lnk('Go back','padx'))}`);
+  const c=$('#pad'),x=c.getContext('2d');x.save();x.translate(525,280);squared(x,1050,560);x.restore();x.strokeStyle='#1b2a6b';x.lineWidth=11;x.lineCap=x.lineJoin='round';let on=null,used=0;const at=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*1050/r.width,(e.clientY-r.top)*560/r.height];};
+  c.onpointerdown=e=>{on=at(e);try{c.setPointerCapture(e.pointerId);}catch(_){}x.beginPath();x.moveTo(...on);x.lineTo(on[0]+.1,on[1]);x.stroke();c.dataset.used=1;e.preventDefault();};c.onpointermove=e=>{if(!on)return;const p=at(e);x.beginPath();x.moveTo(...on);x.lineTo(...p);x.stroke();on=p;};c.onpointerup=c.onpointercancel=()=>{on=null;};}
+/* ---------- the other screens ---------- */
+const V={
+ start(){page(null,`<div class="hero"><img src="${T}traf-2.jpg" alt="Nelson’s Column and a lion"><div><p class="kick">Test page, ages 8 to 12. For the grown-up</p><h1>My London</h1></div></div>
+  <p class="say">Your child makes their own book of the day: one page for each place, with their photos and their words.</p>
+  <p class="say">Give them the phone when you reach a place. They listen, look, and make their page. You can look round nearby.</p>
+  <details><summary>The two places in this test</summary><p>The Rosetta Stone, in Room 4 of the British Museum. Trafalgar Square. They’re about 20 minutes’ walk apart, and either can come first.</p><p>Each has about a minute and a half of listening, in two parts. At the Rosetta Stone, a pencil and a piece of paper help.</p><p>At Trafalgar Square, stay on the square, away from the traffic.</p></details>
+  <details><summary>Trying it at home?</summary><p>Everything works. Tap “I can’t find it” to see what they’d be looking for, and photograph anything you like.</p></details>
+  <details><summary>Good to know</summary><p>The photos stay on this phone. Nothing is sent anywhere, unless you share the book yourself.</p><p>Nelson is shot and dies in one of the stories. Nothing gory.</p><p>It’s a computer voice, just for this test.</p></details>
+  <details><summary>Who made the pictures</summary>${CREDITS.map(c=>`<p><b>${c[0]}:</b> ${c[1]}.</p>`).join('')}</details>
+  ${S.date?lnks(lnk(S.ask?'Yes, delete this book for good':'Start a new book','fresh')):''}`,big(S.date?'Carry on with the book':'Start, and give them the phone','begin'));},
+ name(){page('',`<h1 class="q1" style="margin-top:3vh">Whose book is this?</h1><input class="field" id="nm" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off" value="${esc(S.name)}"><p class="say">You’re going to make a book about today. It’s empty. Every place gets a page, and you fill it.</p>`,big('Start my book','named'));},
+ async home(){const any=STOPS.some(s=>isDone(s.id)),lieOK=['make','done'].includes((S.at.tra||{}).step)||isDone('tra');
+  const card=(id,name,sub,inner,a,x='')=>`<button class="pg" data-a="${a}" data-id="${id}" ${x}><span class="sheet" data-sheet="${id}">${inner}</span><span><b>${name}</b><br><small>${sub}</small></span></button>`;
+  page(nm()?esc(nm())+'’s book':'My book',`<div class="grid">${card('cover','The cover',any?'Your photos':'It fills up as you go','','openbook')}${STOPS.map(s=>card(s.id,esc(s.name),esc(s.where),esc(s.q),'goto')).join('')}${card('lie','Fool a grown-up',lieOK?'Three things, and one lie':'After Trafalgar Square','Can you catch the lie?','golie',lieOK?'':'disabled')}</div>`,any?big('Open my book','openbook'):`<p class="sub" style="text-align:center">Tap the place where you are.</p>`);
+  for(const id of['cover',...STOPS.map(s=>s.id),'lie'])if(id==='cover'||isDone(id)){const p=await pageOf(id,S),e=$(`[data-sheet="${id}"]`);if(e){e.className='sheet done';e.innerHTML=`<img src="${p.url}" alt="">`;}}},
+ stop(){STEP[me().step](st());},
+ lie(){const w=S.lie.who||[];page('Fool a grown-up',`<p class="say">Read these three things about Nelson to a grown-up. One of them is a lie. Keep a straight face.</p><ol class="lies paper">${LIE.l.map((l,i)=>`<li>${i+1}. ${esc(l)}</li>`).join('')}</ol>${S.lie.see?`<p class="box">${esc(LIE.truth)}</p>`:lnks(lnk('Only for you: which one is the lie?','truth'))}
+   ${w.length?`<p class="say">${w.map(p=>`${esc(p.n)}: ${p.ok?'got it':'fooled!'}`).join('<br>')}</p>`:''}${w.length<3?`<input class="field" id="who" maxlength="12" placeholder="Who did you try it on?" aria-label="Who did you try it on?" autocomplete="off"><div class="two">${big('Fooled!','who','data-ok="0"')}${big('They got it','who','data-ok="1"','q')}</div>`:''}`,w.length?big('Put it in my book','liedone'):'');},
+ async book(){const ids=['cover',...STOPS.map(s=>s.id).filter(isDone),...(isDone('lie')?['lie']:[])];page(nm()?esc(nm())+'’s book':'My book',`<div class="sheets">${ids.map(i=>`<img data-sheet="${i}" alt="${i==='cover'?'The cover':i==='lie'?'Can you catch the lie?':esc(STOPS.find(s=>s.id===i).name)}">`).join('')}</div>${allPhotos(S).length>1?lnks(lnk('Use another photo on the cover','cover')):''}`,`${big('Save or share my book','share')}${lnks(lnk('Save it as pictures','pics'),lnk('Keep filling it','back'))}`);
+  BOOK=null;const L=[];for(const i of ids){const p=await pageOf(i,S),e=$(`[data-sheet="${i}"]`);if(e)e.src=p.url;L.push(p.b);}const f=new File([await pdf(L)],fname('')+'.pdf',{type:'application/pdf'});BOOK={pdf:[f],pics:L.map((b,i)=>new File([b],`${fname(' page '+(i+1))}.jpg`,{type:'image/jpeg'}))};}
+};
+let BOOK=null;const fname=x=>`${(nm().replace(/[^\p{L}\p{N} ]/gu,'')||'My')} London book${x}`;
+/* made before the tap, as a phone only lets a page share straight after one */
+async function share(k){if(!BOOK)return;const files=BOOK[k];try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});return;}}catch(e){if(e.name==='AbortError')return;}
+  for(const f of files){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);await new Promise(r=>setTimeout(r,350));}}
+/* ---------- moving about; the phone's back button works too ---------- */
+function render(){hush();save();(V[S.v]||V.start)();}
+function go(v,id=''){if(S.v===v&&S.id===id)return render();S.v=v;S.id=id;const d=(history.state&&history.state.d||0)+1;try{history.pushState({v,id,d},'');}catch(e){}render();}
+function back(){if(history.state&&history.state.d)history.back();else{S.v=S.v==='home'||S.v==='name'?'start':'home';S.id='';try{history.replaceState({v:S.v,id:'',d:0},'');}catch(e){}render();}}
+addEventListener('popstate',e=>{const z=document.getElementById('zoom');if(z){z.remove();return;}const t=e.state||{v:'start',id:''};S.v=t.v;S.id=t.id;render();});
 const A={
- begin(){ac();awake();AU.src=src('c1');AU.muted=true;const p=AU.play();p&&p.then(()=>{if(S.v==='quiet'){AU.pause();AU.currentTime=0;}},()=>{});S.clue='';S.v='quiet';if(!history.state)try{history.pushState({on:1},'');}catch(e){}TM.forEach(clearTimeout);TM=[];V.quiet();save();},
- go(b){go(b.dataset.v);},skip(){AU.onended&&AU.onended();},
- decline(b){S.from=b.dataset.v;go('missed');},read(){S.read=S.read?0:1;words(CUR);},
- hang(b){if(!b.dataset.sure){b.dataset.sure=1;b.nextElementSibling.textContent='Hang up on him? Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;words(CUR);}},3000);return;}const n={c1:'hunt1',c2a:'hunt1',c2b:'cut',c3a:'hunt2',c3b:'still',c4:'photo'}[S.v];go(n||'start');},
- pick(b){const q=ASK[b.dataset.q];if(+b.dataset.n===q.right){go(q.next);}else{b.classList.add('bad');b.disabled=true;buzz(40);say(q.wrong,()=>{});}},
- clue(){S.clue=S.v;ping();render();},found(){ding();const b=$('.acts');b.innerHTML='<p>Well spotted.</p>';TM.forEach(clearTimeout);TM=[];soon('ring2',2500);},now(b){go(b.dataset.v);},
- finish(){S.v='end';ding();render();},
- zero(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear everything';return;}S=NEW();PIC='';try{localStorage.removeItem(KEY+'-pic');}catch(e){}render();},
- zoom(b){const z=document.createElement('div');z.id='zoom';z.setAttribute('role','dialog');z.setAttribute('aria-label','The whole photo');z.innerHTML=`<img src="${b.dataset.src}" alt=""><button data-a="unzoom" aria-label="Close the photo">✕</button>`;document.body.append(z);
-  const im=z.firstChild,fit=()=>{const k=Math.max(z.clientHeight/im.naturalHeight,z.clientWidth/im.naturalWidth);im.style.height=Math.round(im.naturalHeight*k)+'px';z.scrollLeft=(z.scrollWidth-z.clientWidth)/2;};im.complete?fit():im.onload=fit;try{history.pushState({v:S.v,i:S.i},'');}catch(e){}},
- unzoom(){history.back();}
+ back,begin(){if(!S.date)S.date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});S.ask=0;go(nm()?'home':'name');},
+ named(){S.v='home';S.id='';try{history.replaceState({v:'home',id:'',d:history.state&&history.state.d||0},'');}catch(e){}render();},
+ async fresh(){if(!S.ask){S.ask=1;return render();}await wipe();for(const k in MADE)delete MADE[k];S=NEW();render();},
+ goto(b){const id=b.dataset.id;S.id=id;const m=me();S.id='';if(m.done)m.step='done';go('stop',id);},golie(){go('lie');},openbook(){if(STOPS.some(s=>isDone(s.id)))go('book');else go('name');},
+ step(b){step(b.dataset.v);},nx(){step(me().step==='a'?'look':'make');},
+ pp(){AU.paused?AU.play().catch(()=>{}):AU.pause();},b10(){AU.currentTime=Math.max(0,AU.currentTime-10);if(AU.paused)AU.play().catch(()=>{});},
+ read(b){S.read=S.read?0:1;save();$('.words').hidden=!S.read;b.textContent=S.read?'Hide the words':'Show the words';},
+ clue(){me().clue=1;step('look');},
+ zoom(b){const z=document.createElement('div');z.id='zoom';z.innerHTML=`<img src="${b.dataset.src}" alt=""><button data-a="unzoom" aria-label="Close">✕</button>`;document.body.append(z);z.scrollLeft=(z.scrollWidth-z.clientWidth)/2;try{history.pushState(Object.assign({},history.state,{d:(history.state&&history.state.d||0)+1}),'');}catch(e){}},unzoom(){history.back();},
+ pad(){if(!nm()){const i=$('#nm');i.placeholder='Type your name first';i.focus();return;}pad();},padno(){pad();},padx(){step('make');},
+ async padok(){const c=$('#pad');if(!c.dataset.used)return step('make');await put(S.id+'-paper',await blob(c,'image/jpeg',.92));me().paper=++S.n;step('make');},
+ nopaper(){me().paper=0;step('make');},
+ async rm(b){const m=me();m.pics=m.pics.filter(k=>k!==b.dataset.k);if(S.cover===b.dataset.k)S.cover='';await put(b.dataset.k,null);step('make');},
+ finish(){step('done');},stick(){me().done=1;save();back();},
+ truth(){S.lie.see=1;render();},who(b){const i=$('#who'),n=i.value.trim();if(!n){i.placeholder='Write who it was first';i.focus();return;}(S.lie.who=S.lie.who||[]).push({n,ok:+b.dataset.ok});S.lie.see=1;render();},liedone(){S.lie.done=1;save();back();},
+ cover(){const l=allPhotos(S),i=l.indexOf(S.cover||firstPhoto(S));S.cover=l[(i+1)%l.length];save();pageOf('cover',S).then(()=>render());},
+ share(){return share('pdf');},pics(){return share('pics');}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b);});
-document.addEventListener('change',e=>{if(e.target.type==='file'&&e.target.files[0])shrink(e.target.files[0]);});
-if(!['start','hunt1','hunt2','photo','end'].includes(S.v))S.v='start'; // opened again in the middle of a call
-render();
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='tt'){me().title=t.value.replace(/\s*\n\s*/g,' ');t.rows=t.value?2:1;save();}if(t.id==='nm'){S.name=t.value;save();const r=$('#rg');if(r)r.innerHTML=ring()||'Type your name, and see it in hieroglyphs.';}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input,textarea')){e.preventDefault();if(e.target.id==='nm'&&S.v==='name')A.named();else e.target.blur();}});
+document.addEventListener('change',async e=>{const i=e.target;if(i.type!=='file'||!i.files[0])return;const f=i.files[0],id=S.id,m=S.at[id];let b;try{b=await shrink(f);}catch(_){const p=document.createElement('p');p.className='box';p.textContent='That picture didn’t work. Please try another one.';i.closest('.main').append(p);p.scrollIntoView();return;}
+  if(i.dataset.k==='paper'){await put(id+'-paper',b);m.paper=++S.n;}else{const k=id+'-'+(++S.n);await put(k,b);m.pics.push(k);}save();if(S.v==='stop'&&S.id===id)step('make');});
+try{history.replaceState({v:S.v,id:S.id,d:history.state&&history.state.d||0},'');}catch(e){}
+FONTS();render();
