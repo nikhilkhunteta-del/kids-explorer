@@ -2,7 +2,7 @@
 /* The scrapbook. Each page is drawn once on a canvas (900 by 1200 units), and that picture is what the child sees, shares and prints.
    The child's photos are kept in this phone's own storage (IndexedDB) and never sent anywhere. */
 const PW=900,PH=1200,SC=1.2;
-const DB=new Promise((ok,no)=>{try{const r=indexedDB.open('kids-8-12-book',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});DB.catch(()=>{});
+const DB=new Promise((ok,no)=>{try{const r=indexedDB.open('kids-8-12-scrap',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});DB.catch(()=>{});try{indexedDB.deleteDatabase('kids-8-12-book');}catch(e){} // the earlier test's pictures
 const MEM={}; // also kept here, in case the phone refuses to store pictures (private browsing)
 const put=async(k,b)=>{MEM[k]=b;try{const d=await DB;await new Promise((ok,no)=>{const t=d.transaction('p','readwrite');b?t.objectStore('p').put(b,k):t.objectStore('p').delete(k);t.oncomplete=ok;t.onerror=()=>no(t.error);});}catch(e){}};
 const get=async k=>{if(k in MEM)return MEM[k];try{const d=await DB;return MEM[k]=await new Promise(ok=>{const q=d.transaction('p').objectStore('p').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});}catch(e){return null;}};
@@ -30,9 +30,9 @@ function ringed(x,cx,cy,w,h,t){let s=h*.5;x.font=`400 ${s}px Hi`;while(x.measure
 /* ---------- the pages ---------- */
 const DRAW={
  async cover(x,S){const k=S.cover||firstPhoto(S),b=k&&await get(k),nm=(S.name||'').trim();
-  if(b){photo(x,await img(b),90,70,720,740,-1.6);tape(x,455,84,3);}else{turn(x,450,430,-1.6,()=>{shadow(x,1);squared(x,720,420);shadow(x,0);ringed(x,0,0,620,220,hiero(nm||'London'));});tape(x,455,222,3);}
+  if(b){const [,h]=photo(x,await img(b),90,70,720,740,-1.6);tape(x,455,440-h/2+10,3);}else{turn(x,450,430,-1.6,()=>{shadow(x,1);squared(x,720,420);shadow(x,0);ringed(x,0,0,620,220,hiero(nm||'London'));});tape(x,455,222,3);}
   hand(x,'My London',90,880,760,150,186,'#fff');hand(x,nm?'by '+nm:'',96,1040,420,110,96,'#ffd84d');x.font='700 32px B2, sans-serif';x.fillStyle='#fff';x.textAlign='right';x.fillText(S.date||'',806,1118);x.textAlign='left';},
- async stop(x,S,s){const at=S.at[s.id]||{},bot=fact(x,s.name,s.fact),P=[];for(const k of at.pics||[]){const b=await get(k);if(b)P.push(await img(b));}const pb=s.paper&&at.paper&&await get(s.id+'-paper'),pi=pb?await img(pb):null,t=(at.title||'').trim();
+ async stop(x,S,s){const at=S.at[s.id]||{},bot=fact(x,s.name,s.fact+(s.ask.ok<0&&at.pick!=null?' My guess: '+s.ask.opts[at.pick].replace(/^A/,'a')+'.':'')),P=[];for(const k of at.pics||[]){const b=await get(k);if(b)P.push(await img(b));}const pb=s.paper&&at.paper&&await get(s.id+'-paper'),pi=pb?await img(pb):null,t=(at.title||'').trim()||s.q;
   if(pi){const many=P.length>1,ph=Math.min(many?270:330,bot-560),pw=Math.min(700,ph*2.1);
    const py=bot-ph-16;
    if(P.length){const top=50,hh=py-top+40;
@@ -42,16 +42,13 @@ const DRAW={
    const [w]=photo(x,pi,P.length===1?130:100,py,pw,ph,1.5,.8,2.2);tape(x,(P.length===1?130:100)+pw/2,py+2,-4);}
   else if(P.length===1){const [,h]=photo(x,P[0],50,50,800,t?bot-260:bot-90,1.2);hand(x,t,66,bot-180,780,176,112,'#fff',{mid:1,deg:-1});}
   else if(P.length){const hh=(t?bot-250:bot-80);const two=P.length===2;photo(x,P[0],40,56,two?450:500,hh,-1.6);P.slice(1).forEach((p,i)=>photo(x,p,two?506:560,60+i*(hh/2+6),two?354:300,two?hh:hh/2-16,i?-2:2));hand(x,t,66,bot-176,780,172,104,'#fff',{mid:1,deg:-1});}
-  else hand(x,t||s.q,70,110,760,bot-180,150,'#fff',{mid:1});},
- async lie(x,S){hand(x,LIE.t,60,70,790,110,104,'#fff');x.font='700 33px B2, sans-serif';x.fillStyle='#fff';lines(x,`${(S.name||'').trim()||'I'} told the grown-ups three things about Nelson. One isn’t true.`,770).forEach((l,i)=>x.fillText(l,64,222+i*40));
-  turn(x,450,520,-1,()=>{shadow(x,1);squared(x,780,360);shadow(x,0);LIE.l.forEach((l,i)=>hand(x,`${i+1}. ${l}`,-346,-128+i*100,700,70,66,'#1b2a6b'));});tape(x,450,342,2);
-  (S.lie.who||[]).slice(0,3).forEach((w,i)=>hand(x,`${w.n}: ${w.ok?'got it':'fooled!'}`,66,742+i*86,770,80,82,w.ok?'#fff':'#ffd84d'));fact(x,'The answer',LIE.truth);}
+  else hand(x,t||s.q,70,110,760,bot-180,150,'#fff',{mid:1});}
 };
 const firstPhoto=S=>{for(const s of STOPS){const a=S.at[s.id];if(a&&a.pics&&a.pics.length)return a.pics[0];}return '';};
 const allPhotos=S=>STOPS.flatMap(s=>(S.at[s.id]||{}).pics||[]);
 /* pictures of the pages, made again only when something on them changed */
 const MADE={};
-async function pageOf(id,S){const key=JSON.stringify(id==='cover'?[S.name,S.date,S.cover,firstPhoto(S)]:id==='lie'?[S.name,S.lie]:[S.at[id]]);if(MADE[id]&&MADE[id].key===key)return MADE[id];await FONTS();const [c,x]=sheet(),s=STOPS.find(s=>s.id===id);await (s?DRAW.stop(x,S,s):DRAW[id](x,S));const b=await blob(c,'image/jpeg',.9);if(MADE[id])URL.revokeObjectURL(MADE[id].url);return MADE[id]={key,b,url:URL.createObjectURL(b)};}
+async function pageOf(id,S){const key=JSON.stringify(id==='cover'?[S.name,S.date,S.cover,firstPhoto(S)]:[S.at[id]]);if(MADE[id]&&MADE[id].key===key)return MADE[id];await FONTS();const [c,x]=sheet(),s=STOPS.find(s=>s.id===id);await (s?DRAW.stop(x,S,s):DRAW[id](x,S));const b=await blob(c,'image/jpeg',.9);if(MADE[id])URL.revokeObjectURL(MADE[id].url);return MADE[id]={key,b,url:URL.createObjectURL(b)};}
 /* a PDF with one picture per page */
 async function pdf(list){const en=new TextEncoder(),parts=[],off=[];let n=0;const add=d=>{const b=typeof d==='string'?en.encode(d):d;parts.push(b);n+=b.length;},obj=(i,d)=>{off[i]=n;add(`${i} 0 obj\n`);for(const q of [].concat(d))add(q);add('\nendobj\n');};
   add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${list.length}/Kids[${list.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]>>`);

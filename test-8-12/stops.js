@@ -1,47 +1,66 @@
-// The words of the test for ages 8 to 12, "My book": two stops, one scrapbook page each.
-// Everything in "say" is recorded (audio/<clip>.mp3, made with /home/claude/tts/make4.py): change the words and it must be recorded again.
-// say: [what the voice says, the picture shown meanwhile, its caption, which part of the picture to show]
-const R='../british-museum/photos/',T='../big-sights/photos/';
+// The words of the test for ages 8 to 12: the same four steps as ages 5 to 8 (Story, Spot it, Challenge, Photo), and a scrapbook at the end.
+// Each stop opens with a real question, and the four steps answer it. Any stop can be skipped.
+// Everything in CLIPS is recorded (audio/<clip>.mp3, made with /home/claude/tts/make5.py): change the words and it must be recorded again.
+// a clip is a list of [what the voice says, the photo, its name, a small line under it, which part shows, the short words in the box]
+const B='../british-museum/photos/',T='../big-sights/photos/',I='img/';
 const STOPS=[
-{id:'ros',name:'The Rosetta Stone',where:'British Museum, Room 4',
- q:'Why does everybody crowd round a broken bit of rock?',
- a:[
-  ["You're in the British Museum, and this is the Rosetta Stone. Everybody crowds round it. So what's so special about a broken bit of rock?",'ros-photo','The Rosetta Stone','50% 20%'],
-  ["It comes from Egypt, and it's about two thousand two hundred years old. In those days, the Egyptians wrote with little pictures, called hieroglyphs. They covered their temples and their tombs with them.",'img/karnak.jpg','The temple of Karnak in Egypt, drawn in 1838','50% 60%'],
-  ["Then, little by little, people stopped using them. And everybody forgot how to read them. For about fourteen hundred years, nobody on Earth could read a single word.",'img/karnak.jpg','The temple of Karnak in Egypt, drawn in 1838','10% 75%'],
-  ["In 1799, French soldiers were digging at an old fort in Egypt, near a town called Rosetta. And out of the ground came this stone.",'img/napoleon.jpg','Napoleon. They were his soldiers','50% 8%'],
-  ["Now look at it closely. The writing isn't the same all the way down. It changes. Twice. Can you find where?",'ros-photo','The Rosetta Stone','50% 30%']],
- look:{t:'The writing changes twice. Find where.',n:'Look from the top to the bottom. Go close, but don’t touch the glass.',btn:'I’ve seen it',pic:'img/three.jpg',cap:'It changes at the yellow lines'},
- b:[
-  ["Three kinds of writing. At the top, hieroglyphs. In the middle, everyday Egyptian handwriting. And at the bottom, Greek.",'img/three.jpg','Hieroglyphs, everyday Egyptian, Greek','50% 50%'],
-  ["People could still read Greek! So what if it said the same thing three times? It would be like a secret code, with the answer written underneath.",'img/three.jpg','Hieroglyphs, everyday Egyptian, Greek','50% 90%'],
-  ["It still took more than twenty years. In the end, a Frenchman called Champollion worked it out. Lots of the little pictures are sounds, like our letters. They say he ran to his brother, shouted: I've got it! And fainted.",'img/champollion.jpg','Jean-François Champollion','50% 15%'],
-  ["And what does it say? It's a message from some priests, about how wonderful their king is. He was thirteen.",'img/ring.jpg','The king’s name: Ptolemy','50% 50%'],
-  ["See the ring? Only kings and queens had one round their name. Today, you get one too. Write your own name in hieroglyphs.",'img/ring.jpg','The king’s name: Ptolemy','50% 50%']],
- paper:1,
- photo:'Now a photo. Anything you like here.',
- fact:'Found in Egypt in 1799. It says the same thing in three kinds of writing. That’s how people learned to read hieroglyphs again, after 1,400 years.'},
-{id:'tra',name:'Trafalgar Square',where:'In the middle, by the tall column',
- q:'Who’s the man up there? And why is he so high?',
- a:[
-  ["This is Trafalgar Square, in the middle of London. And the man at the top of that column is Horatio Nelson. He was an admiral. That means he was in charge of a whole fleet of warships.",'tra-photo','Nelson’s Column','50% 15%'],
-  ["Just over two hundred years ago, Napoleon ruled France. He was beating one country after another, and he wanted Britain too. But Britain is an island. To get his army across, he had to win at sea.",'img/napoleon.jpg','Napoleon','50% 8%'],
-  ["In 1805, near a place in Spain called Trafalgar, Nelson met the enemy. He had twenty-seven ships. They had thirty-three. He didn't wait. He sailed straight at them, right into their guns. And he won.",'img/battle.jpg','The Battle of Trafalgar, painted by Turner','55% 50%'],
-  ["Napoleon never did get across to Britain. So London built a whole square, and put Nelson at the top.",'tra-photo','Nelson’s Column','50% 15%'],
-  ["Now look up at him. Zoom in with the camera, if you like. Something's missing. What is it?",'tra-photo','Nelson’s Column','50% 5%']],
- look:{t:'Look up at Nelson. Something’s missing.',n:'You can zoom in with the phone’s camera, from where you are.',btn:'I’ve seen it',pic:T+'traf-close.jpg',cap:'Nelson, close up'},
- b:[
-  ["It's his right arm. He lost it in a battle, eight years before this one. He couldn't see properly with one eye, either. And he still went back to sea.",T+'traf-close.jpg','Nelson, close up','50% 30%'],
-  ["At Trafalgar, he walked up and down on deck, with four big silver stars on his coat. Very easy to see. Somebody high up on a French ship shot him.",'img/nelson.jpg','Nelson','50% 12%'],
-  ["He lived for about three more hours. Long enough to hear that he'd won.",'img/death.jpg','The bronze picture at the bottom of the column','50% 50%'],
-  ["The lions came much later. The artist was a painter, and he'd never made a statue before. So he got a dead lion from London Zoo, to copy. But he was so slow that it began to rot.",'img/landseer.jpg','Edwin Landseer and his lions','60% 50%'],
-  ["Now it's your turn to be the artist. Stay in the square, away from the road. Crouch down low by a lion. And line him up so that he's eating a bus.",'tra-photo','Nelson’s Column','50% 100%']],
- photo:'Crouch down low. Make a lion eat a bus.',alt:'No bus? Take any photo you like here.',
- fact:'Nelson beat Napoleon’s navy at the Battle of Trafalgar in 1805. He was shot in the battle, and died the same day, knowing that he’d won.'}];
-// pictures used more than once, and the ones shown at the start
-const PICS={'ros-photo':R+'rosetta.jpg','tra-photo':T+'traf-2.jpg'};
-// the last page: read these out to a grown-up
-const LIE={t:'Can you catch the lie?',l:['He only had one arm.','He wore a black eye patch.','He sailed straight at the enemy.'],n:2,truth:'Number 2. He couldn’t see properly with one eye, but he never wore a patch. People made that up later.'};
+{id:'tra',name:'Trafalgar Square',where:'By the tall column, between the lions',q:'Who shot Nelson?',photo:T+'traf.jpg',pos:'40% 50%',
+ spot:{btn:'I’ve found them',hint:'It’s on the side of the column that looks towards Big Ben.',pic:I+'death.jpg',ppos:'50% 50%',cap:'It looks like this'},
+ ask:{opts:['Below deck, at a cannon','On the deck of the French ship','High up, on a mast'],ok:2},
+ alt:'No bus? Take any photo you like here.',
+ fact:'Nelson won the Battle of Trafalgar in 1805, but a man high up on a French ship shot him. Nobody knows who it was.'},
+{id:'ros',name:'The Rosetta Stone',where:'British Museum, Room 4',q:'How do you crack a code that nobody can read?',photo:B+'rosetta.jpg',pos:'50% 60%',
+ spot:{btn:'I’ve found one',hint:'It’s long and thin, and lies on its side. Try the last few lines of picture writing, before the writing changes.',pic:I+'ring.jpg',ppos:'50% 50%',cap:'A ring, close up',fit:1},
+ ask:{opts:['P','O','L','T'],ok:2,names:[['Ptolemy','𓊪𓏏𓍯𓃭𓐝𓇌𓋴'],['Cleopatra','𓈎𓃭𓇋𓍯𓊪𓄿𓂧𓂋𓄿']],small:1},paper:1,
+ alt:'Or take any photo you like here.',
+ fact:'The same message, in three kinds of writing. It helped Champollion to read hieroglyphs in 1822, after about 1,400 years.'},
+{id:'che',name:'The Lewis Chessmen',where:'British Museum, Room 40, upstairs',q:'Who buried the chessmen?',photo:B+'chess.jpg',pos:'22% 50%',
+ spot:{btn:'I’ve counted them',hint:'Kings have a crown, and a sword lying across their knees. Queens have a hand on their cheek.',pic:I+'king.jpg',ppos:'50% 20%',cap:'A king. Look at his sword'},
+ ask:{opts:['A king who loved chess','A child with a lot of toys','A trader, on his way to sell them'],ok:-1},
+ alt:'Can’t decide? Take the strangest face.',
+ fact:'More than 800 years old, and found on a Scottish island in 1831. Nobody knows who buried them. Four big pieces are still missing.'}];
+const CLIPS={
+'tra-story':[
+ ["This is Trafalgar Square. And the man at the very top of the column is Horatio Nelson. He was an admiral, in charge of a whole fleet of warships.",T+'traf-2.jpg','Who shot Nelson?','Trafalgar Square','50% 60%','The man at the top is Nelson. He was in charge of a whole fleet of warships.'],
+ ["Just over two hundred years ago, Napoleon ruled France, and he was winning war after war. He wanted Britain too. But Britain is an island. So first, he had to win at sea.",I+'napoleon.jpg','Napoleon','The ruler of France','50% 8%','Napoleon wanted Britain. But Britain is an island, so first he had to win at sea.'],
+ ["In 1805, near a place in Spain called Trafalgar, Nelson sailed straight at the enemy. They had thirty-three ships. He had twenty-seven. And he won.",I+'battle.jpg','The Battle of Trafalgar','Painted by Turner','45% 50%','They had 33 ships. Nelson had 27. He sailed straight at them, and he won.'],
+ ["But he never came home. In the middle of the battle, his ship crashed into a French one. They were so close that they touched. Guns, smoke, shouting. And then, Nelson fell. He'd been shot.",I+'nelson.jpg','Nelson','On his coat: four silver stars','50% 12%','His ship was touching a French one. In all the smoke, Nelson was shot.'],
+ ["So where did that shot come from? There's a clue in this square. Most people walk straight past it.",T+'traf.jpg','Where did it come from?','The clue is in this square','40% 50%','Where did the shot come from? There’s a clue in this square.']],
+'tra-spot':[["There are four big bronze pictures, at the bottom of the column. Find the one where Nelson is being carried. Now look at the three men on the left. They're not looking at Nelson. What are they doing?",T+'traf-2.jpg','Trafalgar Square','The bottom of the column','50% 100%','Find the bronze picture where Nelson is being carried. What are the three men on the left doing?']],
+'tra-spotted':[["One of them is pointing. One has his gun ready. And one is already aiming, up high. They've seen something. Remember that.",I+'death-left.jpg','The three men','Look where the gun is pointing','50% 20%','One is pointing. One is aiming his gun, up high. They’ve seen something!']],
+'tra-ask':[["Here's one more clue. Nelson's doctor found that the shot went in at the top of his shoulder, and then travelled down. So, where was the man who fired it?",I+'nelson.jpg','Where was he?','Use both clues','50% 12%','The shot went in at the top of Nelson’s shoulder, then travelled down. Where was the man who fired it?']],
+'tra-no0':[["From down there, the shot would have to go up. Think about which way it went."]],
+'tra-no1':[["From there, it would come straight at him. Look at the clue again. In at the top, and then down."]],
+'tra-yes':[
+ ["That's it. He was high up on a mast of the French ship, only about fifteen metres away, shooting down through the smoke. Nelson lived for about three more hours. Long enough to hear that he'd won.",I+'death.jpg','Solved','He was high up on a mast','50% 50%','He was high up on a mast, about 15 metres away. Nelson lived just long enough to hear that he’d won.'],
+ ["But who was he? Twenty-one years later, a book came out by a French soldier, who said: it was me! Only, a writer had made that soldier up. To this day, nobody knows who it was.",I+'battle.jpg','But who was he?','Nobody knows','20% 50%','Years later, a French soldier wrote: it was me! But a writer had made him up. Nobody knows who it was.']],
+'tra-pose':[["Now for your photo. Crouch down low, near a lion, and line him up so that he's eating a bus. Stay in the square, away from the road.",'','','','','Crouch down low near a lion, and make him eat a bus! Stay in the square, away from the road.']],
+'ros-story':[
+ ["You're in the British Museum, and this is the Rosetta Stone. It comes from Egypt, and it's about two thousand two hundred years old.",B+'rosetta.jpg','How do you crack a code that nobody can read?','The Rosetta Stone','50% 60%','This stone comes from Egypt. It’s about 2,200 years old.'],
+ ["The Egyptians wrote with little pictures, called hieroglyphs. They covered their temples with them. Then, little by little, people stopped. And everybody forgot how to read them.",I+'karnak.jpg','A temple in Egypt','Karnak, drawn in 1838','50% 60%','The Egyptians wrote with little pictures. Then everybody forgot how to read them.'],
+ ["For about fourteen hundred years, nobody on Earth could read a single word. Imagine all those walls, full of writing, and nobody knowing what it says.",I+'karnak.jpg','A temple in Egypt','Karnak, drawn in 1838','0% 80%','For about 1,400 years, nobody on Earth could read a single word.'],
+ ["Then, in 1799, French soldiers in Egypt found this. The same message, three times, in three kinds of writing. And one of them was Greek, which people could still read!",B+'rosetta-2.jpg','Three kinds of writing','Hieroglyphs are at the top','50% 50%','The same message, three times. And people could still read one of them: Greek!'],
+ ["It still took more than twenty years to crack. The man who did it was called Champollion. And he started with something small. Something you can find too.",I+'champollion.jpg','Jean-François Champollion','He cracked it in 1822','50% 15%','It still took more than 20 years. Champollion started with something small.']],
+'ros-spot':[["Look at the top part of the stone, with the little pictures. Somewhere in there, a few of them have a ring drawn round them. Can you find one?",B+'rosetta.jpg','The Rosetta Stone','The picture writing is at the top','50% 25%','Look at the picture writing, at the top. Some of the signs have a ring drawn round them. Can you find one?']],
+'ros-spotted':[["Only kings and queens had a ring round their name. So Champollion knew that the signs inside had to spell a name. This one is the king, Ptolemy. He was only thirteen.",I+'ring.jpg','King Ptolemy','His name, inside the ring','50% 50%','Only kings and queens had a ring. This one says Ptolemy. He was only thirteen!']],
+'ros-ask':[["Now you crack it. Here are two names: Ptolemy, and Cleopatra. There's a lion in both of them. Which letter is the lion?",I+'champollion.jpg','Crack the code','Each sign is one sound','50% 15%','There’s a lion in both names. Which letter is the lion?']],
+'ros-no':[["Not that one. Count along to the lion in Ptolemy. Then do the same in Cleopatra. Which letter fits both?"]],
+'ros-yes':[["L! And that's how it's done. Every name gave him a few more letters, until he could read whole walls. They say he ran to tell his brother, shouted: I've got it! And fainted.",I+'champollion.jpg','Cracked!','The lion is an L','50% 15%','The lion is an L! They say Champollion ran to his brother, shouted “I’ve got it!”, and fainted.']],
+'ros-name':[["Now write your own name, with a ring round it, like a king or a queen.",'','','','','Now write your own name in hieroglyphs, with a ring round it.']],
+'ros-pose':[["Now for your photo. If you wrote your name on paper, hold it up, with the stone behind you. Or find the best view of the stone.",'','','','','Hold up your name, with the stone behind you. Or find the best view of the stone.']],
+'che-story':[
+ ["You're in the British Museum, and these are the Lewis Chessmen. They're more than eight hundred years old. And most of them were carved out of walrus tusks.",B+'chess.jpg','Who buried the chessmen?','The Lewis Chessmen','22% 50%','These chess pieces are more than 800 years old. Most are made from walrus tusks.'],
+ ["In 1831, they turned up in the sand, on the Isle of Lewis. That's a windy island, off the top of Scotland. Ninety-three pieces, all buried together.",B+'chess-2.jpg','The Lewis Chessmen','Found on a Scottish island in 1831','20% 50%','In 1831, 93 pieces turned up in the sand, on an island off Scotland.'],
+ ["They were probably made in Norway, far away across the sea. Somebody must have spent months carving them. So why would anybody bury them on a beach? And why did nobody come back?",B+'chess-close.jpg','Who are you?','One of the chessmen','50% 15%','Why would anybody bury them on a beach? And why did nobody come back?'],
+ ["Nobody wrote it down. All we've got is the pieces. But if you look hard enough, they'll tell you something.",B+'chess-2.jpg','Look closely','The pieces can tell you','80% 50%','Nobody wrote it down. But the pieces can tell you something.']],
+'che-spot':[["A chess set has two kings. One for each side. Now count the kings in here. They've got a crown, and a sword lying across their knees. How many can you find?",B+'chess.jpg','The Lewis Chessmen','Look on the board and around it','60% 50%','A chess set has two kings. How many can you find here?']],
+'che-spotted':[["Too many for one game! In the end, they found eight kings, and eight queens. So this isn't one chess set. It's pieces from at least four.",B+'chess-2.jpg','Too many kings','Eight were found in all','80% 50%','Eight kings were found in all. So this isn’t one chess set. It’s at least four!']],
+'che-ask':[["So now you're the one who has to work it out. One beach. At least four chess sets, all together. Who do you think they belonged to?",B+'chess.jpg','Who did they belong to?','Think about the four sets','22% 50%','At least four chess sets, all together. Who do you think they belonged to?']],
+'che-yes':[
+ ["Nobody can prove it. But many experts think it was a trader. Four sets is a lot for one person, and just right for somebody who wants to sell them. Ships from Norway to Ireland sailed right past that island.",B+'chess-2.jpg','Still a mystery','Many experts say: a trader','20% 50%','Nobody can prove it. Many experts say a trader: four sets is a lot for one person, but just right for selling.'],
+ ["And it isn't over. Five big pieces were missing. Then, in 2019, one turned up. It had been in a family's drawer for years. They'd bought it for five pounds. It sold for seven hundred and thirty-five thousand. So four are still out there, somewhere.",B+'chess-close.jpg','Four are still missing','Look in your drawers','50% 15%','In 2019, a missing piece turned up in a drawer. It cost £5, and sold for £735,000! Four are still out there.']],
+'che-pose':[["Now for your photo. Find the piece that looks most like somebody in your family. Take its picture, and don't say who it is. They have to guess.",'','','','','Find the piece that looks most like somebody in your family. Take its photo, and let them guess who!']]
+};
 // our letters and the signs: A to Z
 const SIGNS=[['A','𓄿'],['B','𓃀'],['CK','𓎡'],['D','𓂧'],['EI','𓇋'],['FV','𓆑'],['G','𓎼'],['H','𓉔'],['J','𓆓'],['L','𓃭'],['M','𓅓'],['N','𓈖'],['O','𓍯'],['P','𓊪'],['Q','𓈎'],['R','𓂋'],['S','𓋴'],['T','𓏏'],['UW','𓅱'],['Y','𓇌'],['Z','𓊃']];
-const CREDITS=[['Rosetta Stone','APK, CC BY 4.0, Wikimedia Commons (cropped, yellow lines added)'],['Karnak, 1838','David Roberts and Louis Haghe, Wellcome Collection, CC BY 4.0'],['Champollion, 1831','Léon Cogniet, public domain'],['The king’s name','Gary Todd, CC0'],['Napoleon, 1812','Jacques-Louis David, public domain'],['Nelson, about 1800','Lemuel Francis Abbott, public domain'],['The Battle of Trafalgar, 1822 to 1824','J. M. W. Turner, public domain'],['The bronze picture by J. E. Carew','photo by Eluveitie, CC BY-SA 3.0, Wikimedia Commons (cropped)'],['Landseer and his lions, about 1865','John Ballantyne, public domain'],['Nelson’s Column and statue','see the London Big Sights credits'],['Handwriting','Reenie Beanie by James Grieshaber, Open Font License'],['Hieroglyphs','Noto Sans Egyptian Hieroglyphs, Open Font License']];
+const CREDITS=[['The Rosetta Stone, the chessmen and Nelson’s Column','see the credits in the British Museum and Big Sights trails'],['The ring','Gary Todd, CC0'],['Karnak, 1838','David Roberts and Louis Haghe, Wellcome Collection, CC BY 4.0'],['Champollion, 1831','Léon Cogniet, public domain'],['Napoleon, 1812','Jacques-Louis David, public domain'],['Nelson, about 1800','Lemuel Francis Abbott, public domain'],['The Battle of Trafalgar','J. M. W. Turner, public domain'],['The bronze picture by J. E. Carew','photo by Eluveitie, CC BY-SA 3.0, Wikimedia Commons (cropped)'],['The chess king','Nachosan, CC BY-SA 2.5, Wikimedia Commons (cropped)'],['Handwriting','Reenie Beanie by James Grieshaber, Open Font License'],['Hieroglyphs','Noto Sans Egyptian Hieroglyphs, Open Font License']];
