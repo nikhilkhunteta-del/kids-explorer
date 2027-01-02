@@ -3,6 +3,7 @@
    Two kinds of trail: 'walk' (outdoors: map and GPS) and 'place' (one building: photos, and room numbers unless T.norooms).
    The challenges with more than one button are in games.js. */
 const $=s=>document.querySelector(s),app=$('#app'),WALK=T.kind==='walk',RM=!WALK&&!T.norooms;
+const RIDE=!!T.ride; // the stops are far apart: no walking times, no route on the map, and Google Maps opens with the phone's usual way to travel
 const loc=s=>esc(s.es).replace(/ · ([^·]+)$/,' · <bdi>$1</bdi>');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ALL=STOPS.length,pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
@@ -30,6 +31,11 @@ const slug=()=>S.name.trim().toLowerCase().normalize('NFD').replace(/[^a-z]/g,''
 const text=id=>NAMED[id]?NAMED[id].replace('{n}',S.name.trim()||'explorer'):LINES[id];
 const clip=id=>{if(!NAMED[id])return AUDIO.has(id)?id:null;const k=id+'-'+slug();return slug()&&AUDIO.has(k)?k:AUDIO.has(id+'-explorer')?id+'-explorer':null;};
 const says_=id=>text(id)&&!(T.voiced&&NAMED[id]&&!clip(id));
+/* ---------- quiet stops (quiet:1 in content.js): the guide's voice is turned down, and there are no chimes. iPhones don't let a page change the volume of a recording, so the grown-up is asked to turn it down too ---------- */
+const QUIET=()=>{const s=stop();return !!(s&&s.quiet&&!['map','setup','guide','feedback','cert','bye','album','book','quiz'].includes(S.v));};
+const quietBox=s=>s.quiet?`<div class="card warn"><h2>🤫 ${GUIDE} whispers here</h2><p>${S.voice?'Turn the sound right down, and hold the phone close.':`${GUIDE}'s voice is off. Every word shows on the screen: read it softly. The voice comes back at the next stop.`}</p><button class="opt" data-a="quietv">${S.voice?"🔇 Switch the voice off: I'll read it":'🤫 Switch the voice on again'}</button></div>`:'';
+// switched off for a quiet stop: on again at the next stop that isn't one
+function voiceBack(s){if(S.qv&&s&&!s.quiet){S.qv=0;S.voice=true;save();}}
 /* ---------- voice: the recorded clip if there is one, otherwise the phone's own voice ---------- */
 const AU=new Audio();let QUEUE=[],LAST=[],TOK=0,VO=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));VO=v.find(x=>/en.GB/i.test(x.lang)&&/female|libby|sonia|hazel|kate|serena/i.test(x.name))||v.find(x=>/en.GB/i.test(x.lang))||v[0]||null;}catch(e){}}
@@ -42,15 +48,15 @@ function play(ids){hush();LAST=ids;const q=ids.filter(says_);if(!S.voice||!q.len
 function next(t){if(t!==TOK)return;const id=QUEUE.shift();if(!id){talking(false);return unlock();}talking(true);cue(id);
   const f=clip(id);if(!f)return phone(id,t);
   let over=false;const end=()=>{if(over)return;over=true;setTimeout(()=>next(t),220);};
-  AU.onended=end;AU.onerror=()=>{if(over)return;over=true;phone(id,t);};AU.src=`audio/${f}.mp3`;
+  AU.onended=end;AU.onerror=()=>{if(over)return;over=true;phone(id,t);};AU.src=`audio/${f}.mp3`;AU.volume=QUIET()?.4:1;
   const p=AU.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&t===TOK){over=true;talking(false);}});}
 // the story has two parts: the photo and the short words change with the second one
 function cue(id){if(S.v==='how')howCue(id);const n=/^tale(\d)$/.exec(id);if(n&&S.v==='tale'){const k=n[1]-1,b=$('.talkrow.st');document.querySelectorAll('.tl .s4 div').forEach((d,i)=>d.classList.toggle('on',i===k));if(!S.words&&b){b.querySelector('.say').outerHTML=bubble(TALE[k][3]);talking(true);more();}return;}
   if(!/-story2?$/.test(id)||S.v!=='stop')return;const two=id.endsWith('2'),f=$('.pc[data-n]'),s=stop();if(f){const I=[...f.querySelectorAll('img')],k=I.findIndex(i=>i.classList.contains('on')),n=two?1:0;if(k!==n)slide(f,n-k);}
   if(!S.words){const b=$('.talkrow.st');if(b){b.querySelector('.say').outerHTML=bubble(two?s.box.story2:s.box.story);talking(true);more();}}}
 function phone(id,t){if(!('speechSynthesis' in window)||!VO){pickVoice();if(!VO)return talking(false);}
-  try{const u=new SpeechSynthesisUtterance(text(id));u.voice=VO;u.lang=VO.lang;u.rate=.92;u.pitch=T.pitch;u.onend=u.onerror=()=>setTimeout(()=>next(t),150);speechSynthesis.speak(u);}catch(e){talking(false);}}
-let AC;function ding(ns){if(!S.voice)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5);});}catch(e){}}
+  try{const u=new SpeechSynthesisUtterance(text(id));u.voice=VO;u.lang=VO.lang;u.rate=.92;u.pitch=T.pitch;u.volume=QUIET()?.35:1;u.onend=u.onerror=()=>setTimeout(()=>next(t),150);speechSynthesis.speak(u);}catch(e){talking(false);}}
+let AC;function ding(ns){if(!S.voice||QUIET())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();ns.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5);});}catch(e){}}
 /* ---------- GPS (outdoor trails only) ---------- */
 let POS=null,GERR=PREVIEW||!WALK?'none':'',WATCH=null;
 const rad=d=>d*Math.PI/180;
@@ -84,11 +90,11 @@ function gpsBox(s,arrive){if(!s.ll)return '';
   if(v.k==='other')return `<div class="gps bad"><span class="ar">✋</span><div><b>This looks like ${esc(v.o.name)}</b><small>${esc(s.name)} is ${mtxt(v.d)} away.</small></div>${S.done[v.o.id]?'':`<button class="lnk full" style="color:var(--teal2)" data-a="goto" data-id="${v.o.id}">Do ${esc(v.o.name)} now instead</button>`}${poor}</div>`;
   if(v.k==='mid')return `<div class="gps mid"><span class="ar">🤏</span><div><b>Close, but GPS isn't sure</b><small>About ${mtxt(v.d)} from the middle of ${esc(s.name)}. ${acc} Use the photo to decide.</small></div>${poor}</div>`;
   const far=v.d>30000;
-  return `<div class="gps ${arrive&&!far?'bad':''}"><span class="ar">${far?'✈️':'🚶'}</span><div><b>${mtxt(v.d)} away${v.d<6000?` · about ${walkT(v.d)} min walk`:''}</b><small>${far?`GPS is working. It helps once you're in ${PLACE}.`:s.inside?'Follow the words and the photo below.':'Follow Google Maps to get there.'}</small></div>${arrive&&!far?'<small class="full">So this probably isn\'t the right place yet.</small>':''}${poor}</div>${arrive&&!far?gmap(s):''}`;}
+  return `<div class="gps ${arrive&&!far?'bad':''}"><span class="ar">${far?'✈️':RIDE?'🚕':'🚶'}</span><div><b>${mtxt(v.d)} away${!RIDE&&v.d<6000?` · about ${walkT(v.d)} min walk`:''}</b><small>${far?`GPS is working. It helps once you're in ${PLACE}.`:s.inside?'Follow the words and the photo below.':'Follow Google Maps to get there.'}</small></div>${arrive&&!far?'<small class="full">So this probably isn\'t the right place yet.</small>':''}${poor}</div>${arrive&&!far?gmap(s):''}`;}
 function live(force){ // refresh only the GPS parts, so nothing jumps while someone is reading
   const g=$('#gps');if(g){const s=stop(),h=gpsBox(s,S.v==='check');if(force||g.dataset.h!==h){g.dataset.h=h;g.innerHTML=h;}if(S.v==='check')checkBtn();watchOut();}
   {const b=$('#gpsb');if(b&&S.loc&&fresh())b.remove();}
-  document.querySelectorAll('[data-km]').forEach(el=>{const s=find(el.dataset.km);if(!s.ll||!near()){el.textContent='';return;}const d=dist(POS.ll,s.ll);el.innerHTML=`${s.id===T.map.far&&d>900?'🚕 taxi':`🚶 ${walkT(d)} min`}<small>${mtxt(d)}</small>`;});
+  document.querySelectorAll('[data-km]').forEach(el=>{const s=find(el.dataset.km);if(!s.ll||!near()){el.textContent='';return;}const d=dist(POS.ll,s.ll);el.innerHTML=RIDE?`<small>${mtxt(d)}</small>`:`${FAR.includes(s.id)&&d>900?'🚕 taxi':`🚶 ${walkT(d)} min`}<small>${mtxt(d)}</small>`;});
   if(S.v==='map'){const n=suggest(),q=$('#gsel');if(n&&q&&!(S.ui||{}).sel&&(q.dataset.id!==n.id||q.dataset.near!==(near()?'1':'0'))&&$('.main').scrollTop<200&&!$('#sheet'))again();}
   if($('#mslot')){if(GM.st==='ok'&&GM.map)gmMe();else if(Date.now()-MT>8000){MT=Date.now();mapSlot();}}
   const w=$('#where');if(w)w.innerHTML=whereTxt();}
@@ -103,8 +109,8 @@ let RED='',ASK=0;
 function watchOut(){const s=stop();if(!s||!s.ll||!S.loc)return;const v=verdict(s);
   if(S.arr===s.id&&v.d>s.r+v.a+80){S.arr=null;save();}
   if(S.v==='walk'&&v.k==='ok'&&S.arr!==s.id){S.arr=s.id;save();buzz([250,120,250,120,500]);ding([660,880,1175,880,1175]);
-    return s.gps==='poor'?alertBox('mid','🤏','You should be there!',`GPS says you're at <b>${esc(s.name)}</b>, but it can be wrong here. Check it against the photo.`,big('Check the photo','check')+lnk('Keep walking','shut'))
-      :alertBox('ok','✅',"You've arrived!",`GPS says you're at <b>${esc(s.name)}</b>, the right place.`,big('Show me where to stand','check')+lnk('Keep walking','shut'));}
+    return s.gps==='poor'?alertBox('mid','🤏','You should be there!',`GPS says you're at <b>${esc(s.name)}</b>, but it can be wrong here. Check it against the photo.`,big('Check the photo','check')+lnk(RIDE?'Keep going':'Keep walking','shut'))
+      :alertBox('ok','✅',"You've arrived!",`GPS says you're at <b>${esc(s.name)}</b>, the right place.`,big('Show me where to stand','check')+lnk(RIDE?'Keep going':'Keep walking','shut'));}
   if(S.v==='check'){if(ASK&&v.k!=='none')return ACT.here();
     if(v.k==='ok'&&S.arr!==s.id){S.arr=s.id;save();buzz([250,120,250]);ding([660,880,1175]);}
     if(!wrongPlace(s,v))RED='';else if(RED!==s.id){RED=s.id;buzz([500]);ding([440,330]);}}}
@@ -121,7 +127,7 @@ function whereTxt(){if(GERR==='denied')return '❌ Location is blocked for this 
 const SHUT_=typeof CLOSED==='undefined'?{}:CLOSED;
 const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',...(d.slice(0,4)!==day().slice(0,4)?{year:'numeric'}:{})});
-function room(s){const t=day();if((S.shut||{})[s.id]===t)return {k:'shut',t:'Closed today'};const c=(SHUT_[s.id]||[]).find(([a,b])=>t>=a&&t<=b);if(!c)return {k:'open'};if(c[3])return {k:c[2],t:c[3],n:c[4]||''};
+function room(s){const t=day();if((S.shut||{})[s.id]===t)return {k:'shut',t:'Closed today'};const wd=['sun','mon','tue','wed','thu','fri','sat'],c=(SHUT_[s.id]||[]).find(([a,b])=>wd.includes(a)?a===wd[new Date().getDay()]:t>=a&&t<=b);if(!c)return {k:'open'};if(c[3])return {k:c[2],t:c[3],n:c[4]||''};
   if(c[2]==='maybe')return {k:'maybe',t:s.id==='hoo'?'The treasure may be away in France at the moment.':s.id==='chess'?'Some of the pieces may be away in France. There should still be plenty to see.':'Part of this room may be closed at the moment.'};return {k:'shut',t:`${s.id==='hoo'?'The treasure is in France':'Room closed'} until ${nice(c[1])}`};}
 const isShut=s=>room(s).k==='shut'&&!S.done[s.id];
 /* ---------- which stop next? outdoors: the nearest one that's probably open. Indoors, or with no GPS: the suggested order, from where they are ---------- */
@@ -262,20 +268,21 @@ const GMAP={key:'AIzaSyCikHEeG5qJmCdxqY5t8A7ImXATaBFUEzQ',id:'4319e18a05e5096fce
 const GMOK=location.hostname===GMAP.host;let GM={st:'',map:null,el:null,marks:[],q:[]};
 const numOf=s=>ORDER.indexOf(s.id)+1;
 const inTown=()=>fresh()&&STOPS.some(s=>s.ll&&dist(POS.ll,s.ll)<3000);
+const FAR=[].concat(T.map&&T.map.far||[]);
 const MG=T.map&&T.map.merge,inMG=s=>!!MG&&MG.ids.includes(s.id);
 const mapStops=one=>{if(one)return [one];const L=ORDER.map(find).filter(s=>s.ll);if(!MG)return L;const M=L.filter(inMG),k=M.find(s=>!S.done[s.id])||M[M.length-1];return L.filter(s=>!inMG(s)||s===k);};
 const pinT=(s,one)=>inMG(s)&&!one?MG.icon:numOf(s),pinL=(s,one)=>inMG(s)&&!one?MG.name:s.short;
 // the drawn map: real positions, north at the top, no streets
-function drawnMap(sel,tap){const L=mapStops().filter(s=>!T.map.out||s.id!==T.map.far),la=L.map(s=>s.ll[0]),lo=L.map(s=>s.ll[1]),a1=Math.max(...la),a0=Math.min(...la),o0=Math.min(...lo),o1=Math.max(...lo),W=360,H0=440,px=54,pt=40,pb=52,cs=Math.cos(rad(T.map.at.lat));
+function drawnMap(sel,tap){const L=mapStops().filter(s=>!T.map.out||!FAR.includes(s.id)),la=L.map(s=>s.ll[0]),lo=L.map(s=>s.ll[1]),a1=Math.max(...la),a0=Math.min(...la),o0=Math.min(...lo),o1=Math.max(...lo),W=360,H0=440,px=54,pt=40,pb=52,cs=Math.cos(rad(T.map.at.lat));
   const k=Math.min((W-2*px)/((o1-o0)*cs),(H0-pt-pb)/(a1-a0)),H=Math.max(250,(a1-a0)*k+pt+pb+34),x0=(W-(o1-o0)*cs*k)/2,P=ll=>[x0+(ll[1]-o0)*cs*k,pt+(a1-ll[0])*k],mpu=111320/k;
   const n=suggest();let g='';
-  const rt=L.map(s=>P(s.ll).map(v=>v.toFixed(1)).join(' '));g+=`<path d="M${rt.join('L')}" fill="none" stroke="#c9a878" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>`;
+  const rt=L.map(s=>P(s.ll).map(v=>v.toFixed(1)).join(' '));if(!RIDE)g+=`<path d="M${rt.join('L')}" fill="none" stroke="#c9a878" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>`;
   const OFFS=T.map.offs;
   L.forEach(s=>{const [x,y]=P(s.ll),dn=S.done[s.id],on=sel&&sel.id===s.id,o=OFFS[s.id]||[0,36,'middle'];
     g+=`<g ${tap?`class="mp" data-a="pin" data-id="${s.id}" role="button" tabindex="0" aria-label="${esc(s.name)}"`:''}>${tap?`<circle cx="${x}" cy="${y}" r="27" fill="transparent"/>`:''}${on?`<circle cx="${x}" cy="${y}" r="24" fill="#f3b02c"/>`:n&&n.id===s.id?`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#f3b02c" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y}" r="17" fill="${dn?'#1f7a4d':'#fff'}" stroke="${dn?'#1f7a4d':'#137c7b'}" stroke-width="3.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${dn?'#fff':'#0d5c5e'}">${dn?'✓':pinT(s)}</text><text x="${x+o[0]}" y="${y+o[1]}" text-anchor="${o[2]}" font-size="14" font-weight="800" fill="#33201a" stroke="#fdf3e1" stroke-width="4" paint-order="stroke">${esc(pinL(s))}</text></g>`;});
   if(inTown()){const [x,y]=P(POS.ll);if(x>-5&&x<W+5&&y>-5&&y<H+5)g+=`<circle cx="${x}" cy="${y}" r="15" fill="#1a73e833"/><circle cx="${x}" cy="${y}" r="8" fill="#1a73e8" stroke="#fff" stroke-width="3"/>`;}
-  const bar=500/mpu;
-  return `<svg class="dmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the stops"><rect width="${W}" height="${H}" fill="#f6e6c6"/>${g}<g font-size="12" font-weight="700" fill="#5d4534"><path d="M12 ${H-14}v-5h${bar.toFixed(1)}v5" fill="none" stroke="#5d4534" stroke-width="2"/><text x="12" y="${H-24}">500 m, about 10 min walk</text><text x="${W-22}" y="24" text-anchor="middle">N</text><path d="M${W-22} 30l5 13-5-3-5 3z"/></g></svg>`;}
+  const km=RIDE?[1,2,5].find(k=>k*1000/mpu>45)||10:.5,bar=km*1000/mpu;
+  return `<svg class="dmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the stops"><rect width="${W}" height="${H}" fill="#f6e6c6"/>${g}<g font-size="12" font-weight="700" fill="#5d4534"><path d="M12 ${H-14}v-5h${bar.toFixed(1)}v5" fill="none" stroke="#5d4534" stroke-width="2"/><text x="12" y="${H-24}">${RIDE?km+' km':'500 m, about 10 min walk'}</text><text x="${W-22}" y="24" text-anchor="middle">N</text><path d="M${W-22} 30l5 13-5-3-5 3z"/></g></svg>`;}
 function gmLoad(then){if(!GMOK||navigator.onLine===false)return;if(window.google&&google.maps&&google.maps.Map&&google.maps.marker){GM.st='ok';return then();}
   if(GM.st==='err')return;GM.q.push(then);if(GM.st==='loading')return;GM.st='loading';
   window.__gm=()=>{GM.st='ok';const q=GM.q;GM.q=[];q.forEach(f=>{try{f();}catch(e){}});};window.gm_authFailure=()=>{GM.st='err';GM.map=null;mapSlot();};
@@ -284,13 +291,13 @@ function gmLoad(then){if(!GMOK||navigator.onLine===false)return;if(window.google
 function gmDraw(slot){const AM=google.maps.marker.AdvancedMarkerElement,one=slot.dataset.one?find(slot.dataset.one):null,route=slot.dataset.mode==='route';GM.marks.forEach(m=>{m.map=null;});GM.marks=[];
   const B=new google.maps.LatLngBounds(),sel=SEL(),n=suggest();
   mapStops(one).forEach(s=>{const w=document.createElement('div');w.className='gpw';w.innerHTML=`<div class="gpin ${S.done[s.id]?'done':''} ${!one&&!route&&sel&&sel.id===s.id?'sel':n&&n.id===s.id?'sug':''}"><span>${S.done[s.id]?'✓':pinT(s,one)}</span></div><b class="glab">${esc(pinL(s,one))}</b>`;
-    const m=new AM({map:GM.map,position:{lat:s.ll[0],lng:s.ll[1]},content:w,title:s.name,gmpClickable:!one&&!route});if(!one&&!route)m.addListener('gmp-click',()=>pinTap(s.id));GM.marks.push(m);if(one||!farOut()||s.id!==T.map.far)B.extend({lat:s.ll[0],lng:s.ll[1]});});
+    const m=new AM({map:GM.map,position:{lat:s.ll[0],lng:s.ll[1]},content:w,title:s.name,gmpClickable:!one&&!route});if(!one&&!route)m.addListener('gmp-click',()=>pinTap(s.id));GM.marks.push(m);if(one||!farOut()||!FAR.includes(s.id))B.extend({lat:s.ll[0],lng:s.ll[1]});});
   if(GM.line){GM.line.setMap(null);GM.line=null;}
-  if(route)GM.line=new google.maps.Polyline({map:GM.map,path:mapStops().map(s=>({lat:s.ll[0],lng:s.ll[1]})),strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:1,strokeColor:'#0d5c5e',scale:3},offset:'0',repeat:'14px'}]});
+  if(route&&!RIDE)GM.line=new google.maps.Polyline({map:GM.map,path:mapStops().map(s=>({lat:s.ll[0],lng:s.ll[1]})),strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeOpacity:1,strokeColor:'#0d5c5e',scale:3},offset:'0',repeat:'14px'}]});
   GM.me=null;gmMe();if(inTown()&&(!one||dist(POS.ll,one.ll)<3000))B.extend({lat:POS.ll[0],lng:POS.ll[1]});
   if(one&&!inTown()){GM.map.setCenter(B.getCenter());GM.map.setZoom(16);}else GM.map.fitBounds(B,{top:52,bottom:44,left:44,right:44});}
-// a stop far from the rest is left out of the map's frame, unless only that one is left or you're over there
-const farOut=()=>!!T.map.far&&left().some(s=>s.ll&&s.id!==T.map.far)&&!(inTown()&&dist(POS.ll,find(T.map.far).ll)<900);
+// a stop far from the rest (or a few: far can be a list) is left out of the map's frame, unless only that one is left or you're over there
+const farOut=()=>!!FAR.length&&left().some(s=>s.ll&&!FAR.includes(s.id))&&!(inTown()&&FAR.some(f=>dist(POS.ll,find(f).ll)<900));
 function gmMe(){if(!GM.map||!inTown())return;const p={lat:POS.ll[0],lng:POS.ll[1]};if(GM.me){GM.me.position=p;return;}const d=document.createElement('div');d.className='gme';GM.me=new google.maps.marker.AdvancedMarkerElement({map:GM.map,position:p,content:d,title:'You are here',zIndex:999});GM.marks.push(GM.me);}
 // shows the drawn map at once, then Google's on top of it if it loads
 function mapSlot(){const s=$('#mslot');if(!s)return;const one=s.dataset.one?find(s.dataset.one):null,all=s.dataset.mode==='all';
@@ -314,7 +321,7 @@ function vSetup(){const p=Math.min(1,Math.max(0,(S.ui||{}).p|0)),n=suggest()||fi
     ${T.slot?`<div class="gc"><i>🕐</i><div><b>${T.slot}: your ticket time</b>We suggest the stops around it.<input type="time" id="slot" value="${slotM()==null?'':esc(S.slot)}" aria-label="${T.slot}: your ticket time"></div></div>`:''}
     ${WALK?`<div class="gc"><i>📍</i><div><b>Location</b><span id="where">${whereTxt()}</span>${S.loc&&fresh()?'':`<button class="mapb" id="gpsb" data-a="gps">${S.loc?'Try again':'Turn on location'}</button>`}<small>It buzzes when you arrive, and warns you if it's the wrong place. Your position stays on this phone.</small></div></div>`:''}
     <div class="gc"><i>📶</i><div id="off">${offTxt()}</div></div>
-    ${WALK?`<h3>A suggested route (any order works)</h3>${slot('route')}${T.map.note?`<p class="sub">${T.map.note}</p>`:''}`:''}
+    ${WALK?`<h3>${RIDE?'The stops, in any order':'A suggested route (any order works)'}</h3>${slot('route')}${T.map.note?`<p class="sub">${T.map.note}</p>`:''}`:''}
     <div class="two">${lnk('How it works','guide')}${S.met||nDone()?lnk('Start again from the beginning','reset'):''}</div>${dots}`,S.met?big('Back to the stops','map'):big('Next: the first stop','spage','data-p="1"'));if(WALK)mapSlot();return;}
   draw('g',top,cardL(PL(n,'walk',[n.photo,...(n.pics||[])]),n,{kick:'For the grown-up'+(RM?` · Room ${n.room}`:''),title:'Find '+n.name.replace(/^The /,'the ')})+`${RM?roomBox(n):''}<div class="card"><h2>Where to go</h2><p>${esc(n.where)}</p></div>${gc('🤝','Keep the phone until you\'re there',`Then your child gets it, and meets ${GUIDE}.`)}<div class="two">${lnk('Start somewhere else','map')}</div>${dots}`,
     WALK?big('Show me the way','goto',`data-id="${n.id}"`):big(RM?'We\'re in Room '+n.room:"We're here!",'arrived',`data-id="${n.id}"`));}
@@ -338,7 +345,7 @@ function vMapPlace(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):
   <h2 style="margin-top:4px">All the stops</h2>${!RM?Object.keys(AREAS).filter(a=>STOPS.some(s=>s.area===a)).map(a=>`<h3>${AREAS[a]}</h3>`+ORDER.map(find).filter(s=>s.area===a).map(row).join('')).join(''):Object.keys(FLOORS).map(f=>`<h3>${FI[f]} ${FLOORS[f]}</h3>`+ORDER.map(find).filter(s=>s.floor===f).map(row).join('')).join('')}
   ${T.floorplan||''}
   ${mapFoot()}`,'');}
-function vMapWalk(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):S.cur&&S.done[S.cur]?stop():null,A=Object.keys(AREAS),map=(S.pv||'map')==='map',off=STOPS.filter(s=>!S.done[s.id]&&(!s.ll||s.id===T.map.far&&farOut())),sel=map?SEL()||n:n;
+function vMapWalk(){const n=suggest(),last=S.last&&S.done[S.last]?find(S.last):S.cur&&S.done[S.cur]?stop():null,A=Object.keys(AREAS),map=(S.pv||'map')==='map',off=STOPS.filter(s=>!S.done[s.id]&&(!s.ll||FAR.includes(s.id)&&farOut())),sel=map?SEL()||n:n;
   const close=near()&&!map?left().filter(s=>s.ll&&s!==n).sort((a,b)=>dist(POS.ll,a.ll)-dist(POS.ll,b.ll)).slice(0,2):[];
   draw('g',grownTop(`<button class="pill" data-a="book">🐾 ${nDone()} of ${ALL}</button>`),
   `${slotNote()}${askLast(last)}
@@ -355,9 +362,9 @@ const lastAt=()=>{const L=STOPS.filter(s=>s.ll&&S.done[s.id]>Date.now()-432e5).s
 const secret=s=>{if(typeof SECRETS==='undefined'||!s.ll||S.done[s.id])return null;const f=lastAt();return SECRETS.find(x=>x.ways.some(([a,b])=>(a==='*'||a===f)&&(b==='*'||b===s.id)))||null;};
 const secretBox=s=>{const x=secret(s);return x?`<div class="card sec"><small class="kick">${esc(x.kick||'A secret to find on the way')}</small><h2>${x.icon} ${esc(x.name)}</h2><p>Read this out, then put the phone away:</p><blockquote>${esc(x.find)}</blockquote>${x.where?`<p class="wh"><b>Where:</b> ${esc(x.where)}</p>`:''}<details><summary>The secret: open it when you've found it</summary><blockquote>${esc(x.secret)}</blockquote></details><p class="wh">Can't find it? Never mind, tell the secret anyway.</p></div>`:'';};
 const via=s=>{const x=secret(s);return x&&x.via?'&waypoints='+x.via.join(','):'';};
-const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.gm?encodeURIComponent(s.gm[0])+'&destination_place_id='+s.gm[1]:s.ll[0]+','+s.ll[1]}${via(s)}&travelmode=walking">🧭 Directions in Google Maps</a>`:'';
+const gmap=s=>s.ll&&!s.inside?`<a class="mapb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.gm?encodeURIComponent(s.gm[0])+'&destination_place_id='+s.gm[1]:s.ll[0]+','+s.ll[1]}${via(s)}${RIDE?'':'&travelmode=walking'}">🧭 Directions in Google Maps</a>`:'';
 function vWalk(){return WALK?vWalkOut():vWalkIn();}
-function vWalkOut(){const s=stop();draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
+function vWalkOut(){const s=stop();voiceBack(s);draw('g',grownTop(`<button class="pill" data-a="map">‹ Stops</button>`),
   `${cardL(PL(s,'walk',[s.photo,...(s.pics||[])]),s,{kick:nDone()?'Next stop':'Our adventure begins'})}${noteBox(s)}<div id="gps">${gpsBox(s)}</div>${gmap(s)}${s.ll&&S.loc?'<p class="tip">🔔 Come back to this page when you\'re close: it buzzes when you arrive.</p>':''}
   <div class="card"><h2>Where to go</h2><p>${esc(s.where)}</p></div>${secretBox(s)}
   ${s.more?`<div class="card d"><h2>Good to know</h2><p>${esc(s.more)}</p></div>`:''}${s.skipLbl&&!S.done[s.id]?`<div class="two">${lnk(s.skipLbl,'skip')}</div>`:''}
@@ -373,11 +380,11 @@ function vWalkIn(){const s=stop(),r=room(s);draw('g',grownTop(`<button class="pi
   big(RM?`We're in Room ${s.room}`:"We're here!",'check'));}
 /* are we in the right place? GPS for the building, the photo and two things to look for */
 function vCheck(){return WALK?vCheckOut():vCheckIn();}
-function vCheckOut(){const s=stop();S.ui.t=S.ui.t||{};draw('g',grownTop(backP('Back')),
+function vCheckOut(){const s=stop();voiceBack(s);S.ui.t=S.ui.t||{};draw('g',grownTop(backP('Back')),
   `<h1 id="ckh">Are you in the right place?</h1><div id="gps">${gpsBox(s,1)}</div>
   <div><h2 id="ckq">${s.ll?'Does it look like this?':'You need:'}</h2>${card(s.photo,s)}</div>
   ${s.see.map((t,i)=>`<button class="tk ${S.ui.t[i]?'on':''}" data-a="see" data-k="${i}" aria-pressed="${!!S.ui.t[i]}"><i>${S.ui.t[i]?'✓':''}</i>${esc(t)}</button>`).join('')}
-  ${s.wrong?`<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div>`:''}`,`<button class="big" id="ck" data-a="here"></button>`);checkBtn();}
+  ${s.wrong?`<div class="card d"><b>Not the same?</b> ${esc(s.wrong)}</div>`:''}${quietBox(s)}`,`<button class="big" id="ck" data-a="here"></button>`);checkBtn();}
 function vCheckIn(){const s=stop();S.ui.t=S.ui.t||{};draw('g',grownTop(backP('Back')),
   `<h1>Are you in the right place?</h1><div><h2>Can you see this?</h2>${card(s.photo,s,{...(RM?{kick:'Room '+s.room}:{})})}</div>
   ${s.see.map((t,i)=>`<button class="tk ${S.ui.t[i]?'on':''}" data-a="see" data-k="${i}" aria-pressed="${!!S.ui.t[i]}"><i>${S.ui.t[i]?'✓':''}</i>${esc(t)}</button>`).join('')}
@@ -516,7 +523,7 @@ async function vCert(){const n=nDone(),ok=n>0,kid=S.ui.kid,D=ok?DID():[],P=(e,t,
   setTimeout(()=>{if(!c.isConnected)return;confetti();$('.cw').classList.add('shine');},1200+D.length*450);}
 async function share(){const c=$('#cert');if(!c)return;send(await new Promise(r=>c.toBlob(r,'image/png')),'certificate.png');}
 function tone(f,d,l,v,ty='triangle',to){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+.05+d;o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+l*.8);o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+l*.6);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.start(t);o.stop(t+l+.02);}
-function snd(f){if(!S.voice)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();f();}catch(e){}}
+function snd(f){if(!S.voice||QUIET())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();f();}catch(e){}}
 const fanfare=g=>snd(()=>[[523,0,.16],[659,.15,.16],[784,.3,.16],[1047,.45,.7],[g?784:659,.45,.7],...(g?[[1319,.62,.6]]:[])].forEach(([f,d,l])=>tone(f,d,l,.14)));
 const thump=()=>snd(()=>tone(170,0,.16,.4,'sine',60));
 function confetti(g){const d=document.createElement('canvas');d.className='conf';d.setAttribute('aria-hidden','true');document.body.append(d);const W=d.width=innerWidth,H=d.height=innerHeight,c=d.getContext('2d'),C=g?['#f6d36b','#e0b53a','#c9971a','#fff3c4','#ffe08a']:[...T.col,'#5b9bd0','#ffffff'],P=[];
@@ -548,7 +555,7 @@ const ACT={
   zoom(b){const f=b.closest('.pc');if(f&&Date.now()-(f.dataset.sw||0)<400)return;openPic(b.dataset.src,b.dataset.cap);},unzoom(){closeOver();},more(){const m=$('.main');const left=m.scrollHeight-m.clientHeight-m.scrollTop,st=m.clientHeight*.7;m.scrollBy({top:left<st*1.4?left:Math.round(st),behavior:'smooth'});},
   sheet(){over();sheet();},shut(){clearTimeout(ASK);ASK=0;closeOver();},unlock(){unlock();closeOver();},
   words(){grab();S.words=!S.words;save();const o=$('#sheet');again();if(o)sheet();},
-  gps(){grab();askGps();again();},voice(){grab();S.voice=!S.voice;save();if(!S.voice){hush();unlock();}const o=$('#sheet');again();if(o)sheet();},
+  gps(){grab();askGps();again();},quietv(){grab();S.voice=!S.voice;S.qv=S.voice?0:1;save();if(!S.voice)hush();again();},voice(){grab();S.voice=!S.voice;S.qv=0;save();if(!S.voice){hush();unlock();}const o=$('#sheet');again();if(o)sheet();},
   spage(b){go('setup',{ui:{p:+b.dataset.p}});},to(b){go(b.dataset.v,{ui:{}});},
   named(){grab();ding([523,784]);go('how',{ui:{}});},tale(){go('tale',{ui:{}});},retell(){go('tale',{ui:{re:1}});},taletold(){ding([523,659,784,1047]);go(S.certseen?'cert':'book',{ui:{}});},met(){S.met=true;S.sleep=false;S.n++;go('here',{ph:0,ui:{}});},
   map(){go('map',{ui:{}});},setup(){go('setup',{ui:{p:0}});},guide(){go('guide',{ui:{}});},gotit(){APP.set({how:1});go('setup',{ui:{p:0}});},feedback(){go('feedback',{ui:{}});},
