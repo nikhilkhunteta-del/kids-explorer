@@ -1,4 +1,4 @@
-// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version tattie-345d915817
+// Keeps every file of this page on the phone, so it works with no signal. Made by build.py. Version tattie-a0efe9f0fb
 const PRE='tattie-';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{
   const l=await (await fetch('assets.json',{cache:'no-store'})).json(),c=await caches.open(l.cache),old=[];
