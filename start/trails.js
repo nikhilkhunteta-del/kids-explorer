@@ -8,6 +8,7 @@ const TRAILS=[
  {name:'Old Town Walk',city:'Edinburgh',url:'../edinburgh/',photo:'img/edinburgh.webp',char:'../edinburgh/chars/wave.webp'},
  {name:'Big Sights Walk',city:'Paris',url:'../paris/',photo:'img/paris.webp',char:'../paris/chars/wave.webp'},
  {name:'The Louvre',city:'Paris',url:'../louvre/',photo:'img/louvre.webp',char:'../louvre/chars/sniff.webp'},
+ {name:'City Walk',city:'Barcelona',url:'../barcelona/',photo:'img/barcelona.webp',char:'../barcelona/chars/wave.webp'},
  {name:'Old Town',city:'Marrakesh',url:'../marrakesh/',photo:'img/marrakesh.webp',char:'../marrakesh/chars/wave.webp'},
  {name:'Alcázar',city:'Seville',url:'../alcazar/',photo:'img/alcazar.webp',char:'../alcazar/chars/wave.webp'},
  {name:'City Centre',city:'Seville',url:'../seville/',photo:'img/seville.webp',char:'../seville/chars/wave.webp'},
@@ -28,4 +29,4 @@ const EASY=[
  ['img/easy-pace.webp','Go at your own pace','Skip a stop, break for lunch, carry on another day.']
 ];
 // the cities named under the headline: add a new city here too
-const CITIES=['London','Edinburgh','Paris','Seville','Granada','Marrakesh'];
+const CITIES=['London','Edinburgh','Paris','Barcelona','Seville','Granada','Marrakesh'];
